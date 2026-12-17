@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Noordkade order intake service
 
 Certification project (Gapstars AI Academy, Engineers track T3). Order intake for a Benelux
@@ -8,6 +12,25 @@ Client brief: `docs/brief.pdf`. Requirements are final: no further questions to 
 - `docs/PLAN.md`: steps in order, each with a done-check. Work on ONE step at a time.
 - `docs/REQUIREMENTS.md`: brief, all client answers, assumptions A1–A13.
 - `docs/adr/0001-order-intake-architecture.md`: decisions, numbers, accepted failure modes.
+
+## Architecture (big picture)
+Target layout is in `docs/PLAN.md` ("Repo layout"); build it step by step, not ahead of the plan.
+- Flow: client → `src/intake` commits order + lines + outbox row in one Postgres transaction →
+  202 with the order number. `src/worker` relay replicas claim outbox rows with
+  `FOR UPDATE SKIP LOCKED` and a lease (`LEASE_MS` > call timeout; expired leases are reclaimed),
+  call the warehouse and store the outcome. Clients see outcomes only through the status
+  endpoints (`GET /orders/:orderNo`, lists). There is no push.
+- DELAYED is a flag (`delayed_at`) on an unfulfilled order, not a separate queue: retries
+  continue. HELD orders are never claimed by the relay until customer service releases them.
+- Duplicate protection has several layers: per-source idempotency keys (chain retailer+PO kept 13 months;
+  rep tablet order ID kept 96 h; portal has no key) → advisory lock on (retailer, content hash),
+  shared by all sources → hold rule → warehouse 409 for a known order number.
+- The test harness is part of the deliverable. `src/clock` runs every process (service, worker,
+  `sim/warehouse`, `tools/loadgen`, tools) from one `RUN_SCHEDULE`. The load generator writes a
+  JSONL ledger. `tools/reconcile` joins ledger ↔ DB ↔ simulator by identifier and exits non-zero
+  on LOST / DUPLICATED / UNEXPECTED / UNFINISHED.
+- Alert windows run in real time even in compressed segments, so detection and peak results
+  count only from the real-time 16:00–17:00 hour.
 
 ## Must-pass invariants (never break these)
 1. Zero lost orders: every intended order ends fulfilled, or visibly finished with a reason
@@ -33,7 +56,11 @@ Pin exact dependency versions.
   resend. A temporary failure answers 503 for the whole batch after committing the rest; it is
   NEVER reported as "rejected".
 - Warehouse answers: 2xx or 409 → FULFILLED; 422 → FAILED with reason, no retry; 503 and timeout →
-  retry with same order number; 429 → wait Retry-After. Lookup is diagnostics only.
+  retry with same order number; 429 → wait Retry-After (not a circuit-breaker failure; raise a
+  warning). Lookup is diagnostics only.
+- Every timeout behaviour is tested at both `WAREHOUSE_TIMEOUT_RECORDED_SHARE` 0 and 1.
+- Fastify's default 1 MiB body limit is too small for a 50 × ~500-line batch: raise it to the
+  measured size with margin.
 - Never more than 16 concurrent warehouse calls in total (warehouse limit 20; 4 kept for diagnostics).
 - "Failed" is ONLY for warehouse rejections. Unreachable orders become DELAYED and keep retrying.
 - Identical re-entries are HELD per the intake rules in `docs/PLAN.md`; never merged, never rejected.
