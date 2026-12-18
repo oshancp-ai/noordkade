@@ -30,7 +30,7 @@ Target layout is in `docs/PLAN.md` ("Repo layout"); build it step by step, not a
   JSONL ledger. `tools/reconcile` joins ledger ↔ DB ↔ simulator by identifier and exits non-zero
   on LOST / DUPLICATED / UNEXPECTED / UNFINISHED.
 - Alert windows run in real time even in compressed segments, so detection and peak results
-  count only from the real-time 16:00–17:00 hour.
+  count only from the real-time window (day 2, 16:00–17:30).
 
 ## Must-pass invariants (never break these)
 1. Zero lost orders: every intended order ends fulfilled, or visibly finished with a reason
@@ -82,5 +82,21 @@ Pin exact dependency versions.
 - Keep the Commands section below up to date.
 
 ## Commands
-(fill in as created: start stack, tests, certification run, reconciler, outage start/stop,
-list/replay DELAYED, list/release/close HELD, lookup order)
+Node 22.15.0 (`.nvmrc`); the host's default `node` is v12, so run `nvm use` first.
+- Install: `npm ci`. Typecheck: `npm run typecheck`. All tests: `npm test`.
+- One test file: `npx vitest run test/sim/warehouse.test.ts`; one test by name: `npx vitest run -t "429"`.
+  Test log for evidence: `npx vitest run --reporter=verbose`. Step status and open issues: `docs/PROGRESS.md`.
+- Stack (Postgres 18 + warehouse simulator): `docker compose up -d --build`; `docker compose ps`;
+  stop `docker compose down` (`-v` also wipes Postgres and the simulator journals).
+- Scheduled run: set `RUN_SCHEDULE=certification RUN_REAL_START=<ISO, a few seconds ahead> RUN_ID=<id>`
+  for `docker compose up` and the load generator alike, so all processes share one clock.
+- Simulator outage start/stop: `curl -X POST localhost:8090/admin/outage/start` (`/stop`);
+  dump: `curl localhost:8090/admin/dump`; warehouse lookup: `curl localhost:8090/orders/<orderNo>`.
+- Load plan summary: `npm run loadgen -- --plan-only`. Run (needs intake, Step 2): `npm run loadgen`
+  → `runs/<RUN_ID>/ledger.jsonl`.
+- Reconciler: `npm run reconcile -- --ledger runs/<id>/ledger.jsonl
+  --db-url postgres://noordkade:noordkade@localhost:5432/noordkade --sim-url http://localhost:8090
+  --out docs/evidence/<file>.json` (exit 0 OK, 1 NOT OK, 2 bad input). Self-test fixtures:
+  `test/reconcile/fixtures/{planted,ok}` with `--db-file` / `--sim-file`.
+- Timer lag per speed: `npm run clock:lag`.
+- Still to come: certification run, list/replay DELAYED, list/release/close HELD, lookup order.

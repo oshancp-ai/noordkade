@@ -1,0 +1,92 @@
+{
+  "virtualNow": 1798786400000,
+  "outageEvents": [],
+  "lookups": 0,
+  "orders": [
+    {
+      "orderNo": "N-0001",
+      "retailerId": "R-0001",
+      "recordedAt": 1798700009000,
+      "recordedByAttempt": 1,
+      "attempts": [
+        {
+          "n": 1,
+          "at": 1798700000000,
+          "outcome": "recorded"
+        }
+      ],
+      "lateRecordNoops": 0,
+      "rejection": null
+    },
+    {
+      "orderNo": "N-0003",
+      "retailerId": "R-0201",
+      "recordedAt": 1798700009000,
+      "recordedByAttempt": 2,
+      "attempts": [
+        {
+          "n": 1,
+          "at": 1798700000000,
+          "outcome": "hang"
+        },
+        {
+          "n": 2,
+          "at": 1798700001000,
+          "outcome": "recorded"
+        }
+      ],
+      "lateRecordNoops": 0,
+      "rejection": null
+    },
+    {
+      "orderNo": "N-0005",
+      "retailerId": "R-0002",
+      "recordedAt": null,
+      "recordedByAttempt": null,
+      "attempts": [
+        {
+          "n": 1,
+          "at": 1798700000000,
+          "outcome": "rejected"
+        }
+      ],
+      "lateRecordNoops": 0,
+      "rejection": "UNKNOWN_PRODUCT"
+    },
+    {
+      "orderNo": "N-0006",
+      "retailerId": "R-0102",
+      "recordedAt": 1798700009000,
+      "recordedByAttempt": 1,
+      "attempts": [
+        {
+          "n": 1,
+          "at": 1798700000000,
+          "outcome": "recorded"
+        }
+      ],
+      "lateRecordNoops": 0,
+      "rejection": null
+    },
+    {
+      "orderNo": "N-0002",
+      "retailerId": "R-0101",
+      "recordedAt": 1798700009000,
+      "recordedByAttempt": 2,
+      "attempts": [
+        {
+          "n": 1,
+          "at": 1798700000000,
+          "outcome": "unavailable"
+        },
+        {
+          "n": 2,
+          "at": 1798700001000,
+          "outcome": "recorded"
+        }
+      ],
+      "lateRecordNoops": 0,
+      "rejection": null
+    }
+  ]
+}

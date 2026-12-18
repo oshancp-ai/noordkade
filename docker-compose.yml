@@ -1,0 +1,56 @@
+# Local stack. Every Node service reads the same RUN_SCHEDULE / RUN_REAL_START so all
+# processes share one virtual clock (containers share the host's real clock).
+#   Real time:      docker compose up -d
+#   Scheduled run:  RUN_SCHEDULE=certification RUN_REAL_START=<ISO, a few seconds ahead> RUN_ID=<id> docker compose up -d
+
+x-clock-env: &clock-env
+  RUN_SCHEDULE: ${RUN_SCHEDULE:-realtime}
+  RUN_REAL_START: ${RUN_REAL_START:-}
+  SEED: ${SEED:-20261231}
+
+services:
+  postgres:
+    image: postgres:18.1-alpine
+    environment:
+      POSTGRES_USER: noordkade
+      POSTGRES_PASSWORD: noordkade # local Docker only
+      POSTGRES_DB: noordkade
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U noordkade -d noordkade"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  warehouse-sim:
+    build: .
+    command: ["node", "--import", "tsx", "sim/warehouse/main.ts"]
+    environment:
+      <<: *clock-env
+      WAREHOUSE_PORT: "8090"
+      WAREHOUSE_JOURNAL: /data/${RUN_ID:-dev}-journal.jsonl
+      WAREHOUSE_LATENCY_MS: ${WAREHOUSE_LATENCY_MS:-}
+      WAREHOUSE_FAILURE_RATE: ${WAREHOUSE_FAILURE_RATE:-}
+      WAREHOUSE_TIMEOUT_SHARE: ${WAREHOUSE_TIMEOUT_SHARE:-}
+      WAREHOUSE_TIMEOUT_RECORDED_SHARE: ${WAREHOUSE_TIMEOUT_RECORDED_SHARE:-}
+      WAREHOUSE_HANG_MS: ${WAREHOUSE_HANG_MS:-}
+      WAREHOUSE_MAX_CONCURRENT: ${WAREHOUSE_MAX_CONCURRENT:-}
+      WAREHOUSE_RETRY_AFTER_S: ${WAREHOUSE_RETRY_AFTER_S:-}
+      WAREHOUSE_OUTAGE_START: ${WAREHOUSE_OUTAGE_START:-}
+      WAREHOUSE_OUTAGE_MINUTES: ${WAREHOUSE_OUTAGE_MINUTES:-}
+    ports:
+      - "8090:8090"
+    volumes:
+      - warehouse-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8090/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
+  warehouse-data:

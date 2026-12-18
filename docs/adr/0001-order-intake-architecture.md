@@ -67,7 +67,8 @@ Throughput is modest; the hard problems are unknown outcomes and people re-enter
 12. **Timeout 20 s.** Above the 8 s peak so slowness is not treated as failure; short enough that
     hanging calls during an outage free their slots quickly.
 13. **Shared virtual clock** for compressed replays: all components take time from one schedule,
-    so time rules behave as on real days. The 16:00–17:00 hour runs at real speed.
+    so time rules behave as on real days. 16:00–17:30 on day 2 runs at real speed: the stated
+    hour plus the outage's end at 17:00, the replay, the drain and the re-entries around it.
 14. **Retention.** Orders 13 months online, then archive up to 7 years (finance). Logs 30 days:
     incidents and customer queries are investigated within days, and the order history itself
     lives in the database. Metrics 400 days: compare each quarter end with the same quarter last
@@ -110,10 +111,14 @@ retailer ID identifies one outlet (A7).
 - **Orders accepted early in a long warehouse outage** miss the 15-minute window (see numbers).
 - **No ordering guarantee** between orders.
 - **Test-only:** in compressed segments real processing time is stretched by the factor, and alert
-  windows run in real time, so detection and peak results are taken from the real-time hour.
+  windows run in real time, so detection and peak results are taken from the real-time window
+  (day 2, 16:00–17:30).
 
 ## Consequences
 - Intake latency is independent of the warehouse.
+- Every order carries a client ref (the load generator's logical order ID in tests), stored and
+  logged for reconciliation by identifier, including portal orders, which have no key. It is never
+  used in any decision.
 - Correctness rests on the warehouse answering 409 for known order numbers (confirmed by client).
 - Customer service gains a HELD list beside FAILED and a read-only DELAYED list; operations owns
   the outage runbook.

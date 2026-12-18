@@ -1,0 +1,133 @@
+{
+  "inputs": {
+    "ledger": "test/reconcile/fixtures/ok/ledger.jsonl",
+    "database": "test/reconcile/fixtures/ok/db.json",
+    "warehouse": "test/reconcile/fixtures/ok/warehouse-dump.json"
+  },
+  "verdictCounts": {
+    "OK": 7,
+    "LOST": 0,
+    "DUPLICATED": 0,
+    "UNEXPECTED": 0,
+    "UNFINISHED": 0
+  },
+  "logicalOrders": 7,
+  "notOk": [],
+  "findings": [],
+  "judgements": [
+    {
+      "ref": "L-A",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-A",
+      "orderNos": [
+        "N-0001"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-B",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "PO-B",
+      "orderNos": [
+        "N-0002"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-C",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "N-0003"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-D",
+      "source": "rep",
+      "intent": "new",
+      "expected": "warehouse-reject",
+      "clientKey": "T-D",
+      "orderNos": [
+        "N-0005"
+      ],
+      "warehouseRecords": 0,
+      "dbStates": [
+        "FAILED"
+      ],
+      "verdict": "OK",
+      "reason": "FAILED with the warehouse's reason UNKNOWN_PRODUCT"
+    },
+    {
+      "ref": "L-E",
+      "source": "chain",
+      "intent": "new",
+      "expected": "intake-reject",
+      "clientKey": "PO-E",
+      "orderNos": [],
+      "warehouseRecords": 0,
+      "dbStates": [],
+      "verdict": "OK",
+      "reason": "rejected at intake: line 2: quantity must be a positive integer"
+    },
+    {
+      "ref": "L-F",
+      "source": "chain",
+      "intent": "corrected",
+      "expected": "deliver",
+      "clientKey": "PO-F",
+      "orderNos": [
+        "N-0006"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-G",
+      "source": "rep",
+      "intent": "re-entry",
+      "expected": "close-duplicate",
+      "clientKey": "T-G",
+      "orderNos": [
+        "N-0007"
+      ],
+      "warehouseRecords": 0,
+      "dbStates": [
+        "CLOSED_DUPLICATE"
+      ],
+      "verdict": "OK",
+      "reason": "closed as a repeat of N-0001"
+    }
+  ],
+  "totals": {
+    "intendedDeliveries": 4,
+    "warehouseRecords": 4,
+    "dbOrders": 6
+  },
+  "ok": true
+}

@@ -1,0 +1,13 @@
+# IDE
+.idea/
+.vscode/
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Run output (ledgers, simulator journals, reconciler reports); evidence lives in docs/evidence/
+runs/
+*.log
+.env

@@ -112,8 +112,9 @@ open, only half-open probes are sent. When it closes, DELAYED orders become due 
 Tasks
 - `src/clock`: virtual now, sleep and timeouts from `RUN_SCHEDULE` and the real run start, the
   same in every process. Each segment has its own speed.
-- Certification schedule: day 1 and day 2 to 16:00 compressed; day-2 16:00–17:00 at speed 1;
-  tail compressed until the last tablet replay (≤3 days after creation), chain manual resends and
+- Certification schedule: day 1 and day 2 to 16:00 compressed; day-2 16:00–17:30 at speed 1
+  (the stated hour plus the warehouse's return at 17:00, the replay, the drain and the
+  re-entries just after the replay); tail compressed until the last tablet replay (≤3 days after creation), chain manual resends and
   customer-service hours have played out. Pick each factor so that real p99 processing × factor
   stays below the shortest client timeout (15 s), or record which client timeouts fired only
   because of compression. Record the schedule in `docs/evidence/`.
@@ -158,11 +159,13 @@ Done-check
 
 ## Step 2 — Intake (must-pass gate 2)
 Tasks
-- Schema: orders (order number, source, retailer, rep, client key, content hash,
+- Schema: orders (order number, source, retailer, rep, client key, client ref, content hash,
   client_created_at, accepted_at, state, delayed_at, held_of, failure reason code/text,
   attempts, next_attempt_at, lease_until, fulfilled_at), order lines, outbox, idempotency keys
   (scope, key, outcome, order number or rejection reasons, payload hash, expires_at). Unique
   (retailer, PO) for chains; index (retailer, content hash, accepted_at).
+  Client ref (`X-Client-Ref` header, `clientRef` per chain order; see `docs/api.md`) is stored
+  and logged for reconciliation only and never used in any decision.
 - Endpoints: single order (rep, portal); chain batch; `GET /orders/:orderNo`;
   `GET /orders?retailer=` and `?rep=` (what the app and portal list); customer-service lists
   (FAILED, HELD, DELAYED read-only for answering calls, by source).

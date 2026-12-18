@@ -117,6 +117,8 @@ must show the numbers.
 - Compression must not change what the system sees: time rules (10-minute rule, client retry
   intervals, tablet replays up to 3 days later) behave as on the real days.
 - Record what was compressed and how; report peak-hour results from the real-time hour.
+  Our schedule extends real speed to 17:30, so the warehouse's return at 17:00 (A1), the
+  operations replay, the drain and re-entries just after the replay also run in real time.
 - The failure test must include: portal orders with no key; a rep or retailer re-entering an
   order that could not reach the warehouse, around the time operations replays it.
 
@@ -151,6 +153,7 @@ must show the numbers.
 | A11 | Simulated timeline has no weekend; customer service hours apply every simulated day | Not specified | Customer-service actor |
 | A12 | Authentication of reps and retailers is outside this assignment | Not mentioned in the brief | API |
 | A13 | Rest of day 1 and day 2 order distribution is a recorded, configurable profile | Only the peak hour was specified | Load generator |
+| A14 | Source mix and population: reps 50%, chains 30%, portal 20% of orders; 1,400 retailers, of which ~300 outlets belong to 8 chains; 60 reps. Client behaviour rates (re-entries, top-ups, structurally invalid orders, dropped responses, offline replays) are load-generator settings recorded with each run | Not specified; all configurable in `src/config` | Load generator |
 
 ## 8. Elicitation log
 Record the actual send and answer dates when submitting.

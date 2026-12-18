@@ -1,0 +1,74 @@
+[
+  {
+    "orderNo": "N-0001",
+    "source": "rep",
+    "retailerId": "R-0001",
+    "repId": "REP-01",
+    "clientKey": "T-A",
+    "clientRef": "L-A",
+    "state": "FULFILLED",
+    "delayed": false,
+    "heldOf": null,
+    "failureCode": null
+  },
+  {
+    "orderNo": "N-0003",
+    "source": "portal",
+    "retailerId": "R-0201",
+    "repId": null,
+    "clientKey": null,
+    "clientRef": "L-C",
+    "state": "FULFILLED",
+    "delayed": false,
+    "heldOf": null,
+    "failureCode": null
+  },
+  {
+    "orderNo": "N-0005",
+    "source": "rep",
+    "retailerId": "R-0002",
+    "repId": "REP-02",
+    "clientKey": "T-D",
+    "clientRef": "L-D",
+    "state": "FAILED",
+    "delayed": false,
+    "heldOf": null,
+    "failureCode": "UNKNOWN_PRODUCT"
+  },
+  {
+    "orderNo": "N-0006",
+    "source": "chain",
+    "retailerId": "R-0102",
+    "repId": null,
+    "clientKey": "PO-F",
+    "clientRef": "L-F",
+    "state": "FULFILLED",
+    "delayed": false,
+    "heldOf": null,
+    "failureCode": null
+  },
+  {
+    "orderNo": "N-0007",
+    "source": "rep",
+    "retailerId": "R-0001",
+    "repId": "REP-01",
+    "clientKey": "T-G",
+    "clientRef": "L-G",
+    "state": "CLOSED_DUPLICATE",
+    "delayed": false,
+    "heldOf": "N-0001",
+    "failureCode": null
+  },
+  {
+    "orderNo": "N-0002",
+    "source": "chain",
+    "retailerId": "R-0101",
+    "repId": null,
+    "clientKey": "PO-B",
+    "clientRef": "L-B",
+    "state": "FULFILLED",
+    "delayed": false,
+    "heldOf": null,
+    "failureCode": null
+  }
+]
