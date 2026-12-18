@@ -1,7 +1,7 @@
 # ADR 0001 — Order intake architecture
 
 Status: Draft — requirements final; numbers marked "estimate" are replaced with measured values in Step 6
-Last updated: 2026-12-15
+Last updated: 2026-12-18
 
 ## Context
 Quarter end triples volume (~7,000 orders in two days, 900 in the busiest hour, ~300 of them in
@@ -24,7 +24,8 @@ Throughput is modest; the hard problems are unknown outcomes and people re-enter
    because chain staff can resend manually at any time and PO numbers are unique per retailer.
    Rep (rep, tablet order ID) kept 96 h: tablet replays stop after 3 days, plus 1 day margin;
    longer would risk matching a reused tablet ID to an old order. Portal has no key: identical
-   order within 10 minutes = the same order (the client says two real orders are never that close).
+   order within 10 minutes = the same order (the client says two real orders are never that close),
+   whichever source placed the earlier one; only portal orders are merged, keyed orders are held.
 4. **Chain batches per order; 503 for temporary failures.** Each order has its own transaction and
    result; stored outcomes are returned on resends. If any order hits a temporary failure, the
    batch is answered 503 after committing the rest; the chain resends the same batch. A temporary
@@ -120,6 +121,8 @@ retailer ID identifies one outlet (A7).
   logged for reconciliation by identifier, including portal orders, which have no key. It is never
   used in any decision.
 - Correctness rests on the warehouse answering 409 for known order numbers (confirmed by client).
+- The outbox is the relay's work queue (attempts, next attempt, lease). A HELD order has no outbox
+  row, so the relay cannot send it; releasing it adds the row in the same transaction.
 - Customer service gains a HELD list beside FAILED and a read-only DELAYED list; operations owns
   the outage runbook.
 - Cost is hosting only: compute sized for the peak, Postgres including 13 months of orders and

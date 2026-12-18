@@ -12,7 +12,10 @@
     "sim": "tsx sim/warehouse/main.ts",
     "loadgen": "tsx tools/loadgen/main.ts",
     "reconcile": "tsx tools/reconcile/main.ts",
-    "clock:lag": "tsx tools/clock/measure-lag.ts"
+    "clock:lag": "tsx tools/clock/measure-lag.ts",
+    "intake": "tsx src/intake/main.ts",
+    "migrate": "tsx src/db/migrate.ts",
+    "bench:intake": "tsx tools/bench/intake-latency.ts"
   },
   "dependencies": {
     "fastify": "5.12.10",

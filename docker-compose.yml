@@ -1,4 +1,4 @@
-# Local stack. Every Node service reads the same RUN_SCHEDULE / RUN_REAL_START so all
+# Local stack: postgres, warehouse-sim, intake. Every Node service reads the same RUN_SCHEDULE / RUN_REAL_START so all
 # processes share one virtual clock (containers share the host's real clock).
 #   Real time:      docker compose up -d
 #   Scheduled run:  RUN_SCHEDULE=certification RUN_REAL_START=<ISO, a few seconds ahead> RUN_ID=<id> docker compose up -d
@@ -47,6 +47,32 @@ services:
       - warehouse-data:/data
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8090/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  intake:
+    build: .
+    command: ["node", "--import", "tsx", "src/intake/main.ts"]
+    environment:
+      <<: *clock-env
+      DATABASE_URL: postgres://noordkade:noordkade@postgres:5432/noordkade
+      INTAKE_PORT: "8080"
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-}
+      INTAKE_BODY_LIMIT_BYTES: ${INTAKE_BODY_LIMIT_BYTES:-}
+      IDENTICAL_WINDOW_MS: ${IDENTICAL_WINDOW_MS:-}
+      REENTRY_HOLD_LOOKBACK_HOURS: ${REENTRY_HOLD_LOOKBACK_HOURS:-}
+      REP_KEY_RETENTION_HOURS: ${REP_KEY_RETENTION_HOURS:-}
+      BATCH_DEADLINE_MS: ${BATCH_DEADLINE_MS:-}
+      BATCH_INTERNAL_RETRIES: ${BATCH_INTERNAL_RETRIES:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
       interval: 2s
       timeout: 3s
       retries: 30

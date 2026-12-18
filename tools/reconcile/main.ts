@@ -2,7 +2,8 @@
 //   npm run reconcile -- --ledger <ledger.jsonl>
 //       (--db-url <postgres url> | --db-file <orders.json>)
 //       (--sim-url <http://...> | --sim-file <dump.json>)
-//       [--out <report.json>]
+//       [--out <report.json>] [--intake-only]
+// --intake-only (Step 2, no relay): judges intake alone; the warehouse is optional.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { readLedger } from '../loadgen/ledger.ts';
@@ -48,16 +49,22 @@ async function main(): Promise<number> {
   const dbFile = arg('db-file');
   const simUrl = arg('sim-url');
   const simFile = arg('sim-file');
-  if (!ledgerPath || !(dbUrl || dbFile) || !(simUrl || simFile)) {
-    console.error('usage: reconcile --ledger <file> (--db-url <url> | --db-file <file>) (--sim-url <url> | --sim-file <file>) [--out <file>]');
+  const intakeOnly = process.argv.includes('--intake-only');
+  if (!ledgerPath || !(dbUrl || dbFile) || !(simUrl || simFile || intakeOnly)) {
+    console.error('usage: reconcile --ledger <file> (--db-url <url> | --db-file <file>) (--sim-url <url> | --sim-file <file>) [--out <file>] [--intake-only]');
     return 2;
   }
   const ledger = readLedger(ledgerPath);
   const db = dbUrl ? await readDbPostgres(dbUrl) : readDbFile(dbFile!);
-  const sim = simUrl ? await readSimUrl(simUrl) : readSimFile(simFile!);
-  const report = reconcile(ledger, db, sim.orders);
+  const sim = simUrl ? await readSimUrl(simUrl) : simFile ? readSimFile(simFile) : { orders: [] };
+  const report = reconcile(ledger, db, sim.orders, { intakeOnly });
 
-  const inputs = { ledger: ledgerPath, database: dbUrl ? 'postgres' : dbFile!, warehouse: simUrl ?? simFile! };
+  const inputs = {
+    mode: intakeOnly ? 'intake-only (no relay: accepted orders are not expected to be fulfilled)' : 'full',
+    ledger: ledgerPath,
+    database: dbUrl ? 'postgres' : dbFile!,
+    warehouse: simUrl ?? simFile ?? 'not read',
+  };
   console.log(formatReport(report, inputs));
   const out = arg('out');
   if (out) {

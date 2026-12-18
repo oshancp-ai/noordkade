@@ -149,3 +149,34 @@ describe('verdicts', () => {
     expect(report.ok).toBe(false);
   });
 });
+
+describe('intake-only mode (Step 2, no relay)', () => {
+  const intakeVerdicts = (ledger: LedgerEntry[], db: DbOrder[]) =>
+    reconcile(ledger, db, [], { intakeOnly: true }).judgements.map((j) => [j.verdict, j.reason]);
+
+  it('OK: accepted and waiting for the relay; expected intake rejection answered with a reason', () => {
+    const rejected: LedgerEntry = { ...acc('b', 'x'), answer: { httpStatus: 200, outcome: 'rejected', reasons: ['line 1: quantity must be a positive integer'] } } as LedgerEntry;
+    const r = reconcile([lo('a', 'deliver'), acc('a', 'N1'), lo('b', 'intake-reject', { source: 'chain' }), rejected], [row('N1', 'a', 'RECEIVED')], [], { intakeOnly: true });
+    expect(r.judgements.map((j) => j.verdict)).toEqual(['OK', 'OK']);
+    expect(r.ok).toBe(true);
+  });
+
+  it('OK: a top-up HELD; UNEXPECTED: a plain new order HELD', () => {
+    expect(intakeVerdicts([lo('t', 'deliver', { intent: 'top-up' }), acc('t', 'N2')], [row('N2', 't', 'HELD', { heldOf: 'N1' })])[0]![0]).toBe('OK');
+    expect(intakeVerdicts([lo('n', 'deliver'), acc('n', 'N3')], [row('N3', 'n', 'HELD', { heldOf: 'N1' })])[0]![0]).toBe('UNEXPECTED');
+  });
+
+  it('LOST: answered with a number that is not in the database, or no order and no answer', () => {
+    expect(intakeVerdicts([lo('a', 'deliver'), acc('a', 'N9')], [])[0]![0]).toBe('LOST');
+    expect(intakeVerdicts([lo('a', 'deliver')], [])[0]![0]).toBe('LOST');
+  });
+
+  it('DUPLICATED: two orders for one logical order (by ref or key)', () => {
+    expect(intakeVerdicts([lo('a', 'deliver'), acc('a', 'N1')], [row('N1', 'a', 'RECEIVED'), row('N2', 'a', 'RECEIVED')])[0]![0]).toBe('DUPLICATED');
+  });
+
+  it('a warehouse record in an intake-only run is a finding', () => {
+    const r = reconcile([lo('a', 'deliver'), acc('a', 'N1')], [row('N1', 'a', 'RECEIVED')], [recd('N1')], { intakeOnly: true });
+    expect(r.ok).toBe(false);
+  });
+});

@@ -1,0 +1,50 @@
+{
+  "label": "warehouse-outage-and-20-hanging-calls",
+  "url": "http://localhost:8080",
+  "measuredAtReal": "2026-12-18T11:37:10.175Z",
+  "concurrencySingles": 4,
+  "single": {
+    "n": 300,
+    "p50": 3,
+    "p95": 13,
+    "p99": 17,
+    "max": 18,
+    "statuses": {
+      "202": 300
+    },
+    "maxBytes": 1679
+  },
+  "batch50Small": {
+    "n": 30,
+    "p50": 126,
+    "p95": 217,
+    "p99": 225,
+    "max": 225,
+    "statuses": {
+      "200": 30
+    },
+    "maxBytes": 35672
+  },
+  "batch50x500": {
+    "n": 30,
+    "p50": 456,
+    "p95": 565,
+    "p99": 615,
+    "max": 615,
+    "statuses": {
+      "200": 30
+    },
+    "maxBytes": 2026153
+  },
+  "batch50Resend": {
+    "n": 30,
+    "p50": 51,
+    "p95": 87,
+    "p99": 96,
+    "max": 96,
+    "statuses": {
+      "200": 30
+    },
+    "maxBytes": 35672
+  }
+}

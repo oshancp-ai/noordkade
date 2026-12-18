@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadConfig, virtualAt } from '../../src/config/index.ts';
 import { Catalogue } from '../../sim/warehouse/catalogue.ts';
-import { buildPlan, summarisePlan } from '../../tools/loadgen/plan.ts';
+import { buildPlan, intakeArrival, sliceByArrival, summarisePlan } from '../../tools/loadgen/plan.ts';
 
 const config = loadConfig({});
 const catalogue = new Catalogue(config.seed, config.warehouse.catalogueSize, config.warehouse.discontinuedShare);
@@ -113,5 +113,19 @@ describe('load plan shape', () => {
     expect(again.orders.map((o) => [o.ref, o.createdAt, o.lines.length])).toEqual(plan.orders.map((o) => [o.ref, o.createdAt, o.lines.length]));
     const other = buildPlan({ load: config.load, seed: config.seed + 1, catalogue });
     expect(other.orders.map((o) => o.createdAt)).not.toEqual(plan.orders.map((o) => o.createdAt));
+  });
+});
+
+describe('slice by arrival (intake-only runs)', () => {
+  it('keeps exactly the orders and batches that reach intake in the window, batches whole', () => {
+    const from = virtualAt('2026-12-31', '16:00');
+    const to = virtualAt('2026-12-31', '17:00');
+    const slice = sliceByArrival(plan, from, to);
+    const arrival = intakeArrival(plan);
+    const expected = plan.orders.filter((o) => arrival.get(o.ref)! >= from && arrival.get(o.ref)! < to).map((o) => o.ref).sort();
+    expect(slice.orders.map((o) => o.ref).sort()).toEqual(expected);
+    expect(slice.batches.every((b) => b.sendAt >= from && b.sendAt < to)).toBe(true);
+    const sliceRefs = new Set(slice.orders.map((o) => o.ref));
+    expect(slice.batches.every((b) => b.refs.every((r) => sliceRefs.has(r)))).toBe(true);
   });
 });

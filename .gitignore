@@ -11,3 +11,5 @@ coverage/
 runs/
 *.log
 .env
+# Evidence logs are part of the deliverable
+!docs/evidence/*.log

@@ -1,0 +1,50 @@
+{
+  "label": "normal",
+  "url": "http://localhost:8080",
+  "measuredAtReal": "2026-12-18T11:36:22.584Z",
+  "concurrencySingles": 4,
+  "single": {
+    "n": 300,
+    "p50": 4,
+    "p95": 6,
+    "p99": 9,
+    "max": 11,
+    "statuses": {
+      "202": 300
+    },
+    "maxBytes": 1679
+  },
+  "batch50Small": {
+    "n": 30,
+    "p50": 131,
+    "p95": 251,
+    "p99": 256,
+    "max": 256,
+    "statuses": {
+      "200": 30
+    },
+    "maxBytes": 35672
+  },
+  "batch50x500": {
+    "n": 30,
+    "p50": 497,
+    "p95": 647,
+    "p99": 700,
+    "max": 700,
+    "statuses": {
+      "200": 30
+    },
+    "maxBytes": 2026153
+  },
+  "batch50Resend": {
+    "n": 30,
+    "p50": 31,
+    "p95": 88,
+    "p99": 103,
+    "max": 103,
+    "statuses": {
+      "200": 30
+    },
+    "maxBytes": 35672
+  }
+}

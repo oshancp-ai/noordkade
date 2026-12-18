@@ -83,20 +83,29 @@ Pin exact dependency versions.
 
 ## Commands
 Node 22.15.0 (`.nvmrc`); the host's default `node` is v12, so run `nvm use` first.
-- Install: `npm ci`. Typecheck: `npm run typecheck`. All tests: `npm test`.
+- Install: `npm ci`. Typecheck: `npm run typecheck`. All tests: `npm test` (needs Postgres:
+  `docker compose up -d postgres`; each DB test file makes its own `nk_test_*` database, or set
+  `TEST_DATABASE_URL`).
 - One test file: `npx vitest run test/sim/warehouse.test.ts`; one test by name: `npx vitest run -t "429"`.
   Test log for evidence: `npx vitest run --reporter=verbose`. Step status and open issues: `docs/PROGRESS.md`.
-- Stack (Postgres 18 + warehouse simulator): `docker compose up -d --build`; `docker compose ps`;
-  stop `docker compose down` (`-v` also wipes Postgres and the simulator journals).
+- Stack (Postgres 18, warehouse simulator :8090, intake :8080): `docker compose up -d --build`;
+  `docker compose ps`; stop `docker compose down` (`-v` also wipes Postgres and the simulator journals).
+  Intake runs migrations at start; by hand: `npm run migrate`. Local intake: `npm run intake`.
+- Order status: `curl localhost:8080/orders/<orderNo>`; lists `curl 'localhost:8080/orders?retailer=R-0001'`;
+  customer service `curl 'localhost:8080/cs/orders?state=HELD&source=rep'` (FAILED | HELD | DELAYED).
+- Intake latency (p50/p95/p99): `npm run bench:intake -- --out <file>`; add
+  `--warehouse-pressure http://localhost:8090` to run it during a simulator outage with 20 hanging calls.
 - Scheduled run: set `RUN_SCHEDULE=certification RUN_REAL_START=<ISO, a few seconds ahead> RUN_ID=<id>`
   for `docker compose up` and the load generator alike, so all processes share one clock.
 - Simulator outage start/stop: `curl -X POST localhost:8090/admin/outage/start` (`/stop`);
   dump: `curl localhost:8090/admin/dump`; warehouse lookup: `curl localhost:8090/orders/<orderNo>`.
-- Load plan summary: `npm run loadgen -- --plan-only`. Run (needs intake, Step 2): `npm run loadgen`
-  → `runs/<RUN_ID>/ledger.jsonl`.
+- Load plan summary: `npm run loadgen -- --plan-only`. Run: `npm run loadgen` → `runs/<RUN_ID>/ledger.jsonl`.
+  Slice: `-- --from <virtual ISO> --to <virtual ISO> --stop-at <virtual ISO>` (orders reaching intake
+  in the window). A schedule can be inline JSON: `RUN_SCHEDULE='{"name":"x","segments":[{"from":"2026-12-31T15:58:00+01:00","speed":5}]}'`.
 - Reconciler: `npm run reconcile -- --ledger runs/<id>/ledger.jsonl
   --db-url postgres://noordkade:noordkade@localhost:5432/noordkade --sim-url http://localhost:8090
   --out docs/evidence/<file>.json` (exit 0 OK, 1 NOT OK, 2 bad input). Self-test fixtures:
-  `test/reconcile/fixtures/{planted,ok}` with `--db-file` / `--sim-file`.
+  `test/reconcile/fixtures/{planted,ok}` with `--db-file` / `--sim-file`. Without a relay (Step 2):
+  `--intake-only` (no `--sim-*` needed).
 - Timer lag per speed: `npm run clock:lag`.
-- Still to come: certification run, list/replay DELAYED, list/release/close HELD, lookup order.
+- Still to come: certification run, replay DELAYED, release/close HELD, lookup order (Step 3+).

@@ -47,13 +47,16 @@ under the key) and single orders rejected at intake (400 with reasons).
    decimal; promotion code optional; at most `MAX_LINES_PER_ORDER` lines (≥2× the ~500 stated).
    Product codes, prices and promotions are NOT checked: the warehouse owns them.
 3. Advisory lock on (retailer, content hash); all sources share it.
-4. Portal (no key): identical order accepted within the last 10 minutes → return that order
-   (double click; never two real orders within 10 minutes).
+4. Portal (no key): identical order from any source (not FAILED, not CLOSED_DUPLICATE) accepted
+   within the last 10 minutes → return that order (double click; never two real orders within
+   10 minutes). Only portal orders are merged; keyed orders are held (rule 5a).
 5. Hold rule → HELD if an identical earlier order (not FAILED, not CLOSED_DUPLICATE):
-   a. was accepted within the last 10 minutes and this order has a different key (keyed sources); or
+   a. was accepted within the last 10 minutes and this order has a different key (keyed sources;
+      an earlier portal order has no key, so it counts as a different key); or
    b. is not yet fulfilled (accepted more than 10 minutes ago, so it is or will be DELAYED); or
    c. was ever DELAYED and was fulfilled within `REENTRY_HOLD_LOOKBACK_HOURS`.
 6. Otherwise accept: insert order + lines + outbox entry; return 202 with the order number.
+   A HELD order is stored without an outbox entry; releasing it adds the entry (Step 3).
 Content hash = retailer + multiset of lines (product code, quantity, unit price, promotion code),
 canonicalised: lines sorted, fixed decimal formatting, empty promotion code normalised.
 
@@ -161,7 +164,8 @@ Done-check
 Tasks
 - Schema: orders (order number, source, retailer, rep, client key, client ref, content hash,
   client_created_at, accepted_at, state, delayed_at, held_of, failure reason code/text,
-  attempts, next_attempt_at, lease_until, fulfilled_at), order lines, outbox, idempotency keys
+  fulfilled_at), order lines, outbox = the relay's work queue (order number, attempts,
+  next_attempt_at, lease_until; no row for a HELD order), idempotency keys
   (scope, key, outcome, order number or rejection reasons, payload hash, expires_at). Unique
   (retailer, PO) for chains; index (retailer, content hash, accepted_at).
   Client ref (`X-Client-Ref` header, `clientRef` per chain order; see `docs/api.md`) is stored

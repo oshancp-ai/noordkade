@@ -1,0 +1,203 @@
+# npx vitest run --reporter=verbose  (v22.15.0, Postgres 18.1 via docker compose, baf73cb + working tree, 2026-12-18)
+
+ RUN  v5.1.2 /home/oshan/localhost/noordkade
+
+ ✓ test/guard.test.ts > time guard > no source file outside src/clock/real-source.ts reads real time or uses real timers 12ms
+ ✓ test/guard.test.ts > time guard > intake never calls the warehouse: no worker, simulator or warehouse URL in src/intake 7ms
+ ✓ test/guard.test.ts > time guard > catches each forbidden pattern (self-test) 1ms
+ ✓ test/clock/timing-rules.test.ts > 10-minute rule > gives the expected virtual outcome at speed 1 4ms
+ ✓ test/clock/timing-rules.test.ts > 10-minute rule > gives the same virtual outcome in the certification schedule from day 1 10:00 (speed 60) 1ms
+ ✓ test/clock/timing-rules.test.ts > 10-minute rule > gives the same virtual outcome in the certification schedule from day 1 18:55 (60 -> 600) 0ms
+ ✓ test/clock/timing-rules.test.ts > 10-minute rule > gives the same virtual outcome in the certification schedule from day 2 15:55 (60 -> 1) 0ms
+ ✓ test/clock/timing-rules.test.ts > 10-minute rule > gives the same virtual outcome in the certification schedule from day 2 17:25 (1 -> 60) 0ms
+ ✓ test/clock/timing-rules.test.ts > rep retry every minute after 15 s > gives the expected virtual outcome at speed 1 0ms
+ ✓ test/clock/timing-rules.test.ts > rep retry every minute after 15 s > gives the same virtual outcome in the certification schedule from day 1 10:00 (speed 60) 0ms
+ ✓ test/clock/timing-rules.test.ts > rep retry every minute after 15 s > gives the same virtual outcome in the certification schedule from day 1 18:55 (60 -> 600) 1ms
+ ✓ test/clock/timing-rules.test.ts > rep retry every minute after 15 s > gives the same virtual outcome in the certification schedule from day 2 15:55 (60 -> 1) 1ms
+ ✓ test/clock/timing-rules.test.ts > rep retry every minute after 15 s > gives the same virtual outcome in the certification schedule from day 2 17:25 (1 -> 60) 1ms
+ ✓ test/clock/timing-rules.test.ts > chain resend 2 min apart, 3 times > gives the expected virtual outcome at speed 1 1ms
+ ✓ test/clock/timing-rules.test.ts > chain resend 2 min apart, 3 times > gives the same virtual outcome in the certification schedule from day 1 10:00 (speed 60) 0ms
+ ✓ test/clock/timing-rules.test.ts > chain resend 2 min apart, 3 times > gives the same virtual outcome in the certification schedule from day 1 18:55 (60 -> 600) 0ms
+ ✓ test/clock/timing-rules.test.ts > chain resend 2 min apart, 3 times > gives the same virtual outcome in the certification schedule from day 2 15:55 (60 -> 1) 0ms
+ ✓ test/clock/timing-rules.test.ts > chain resend 2 min apart, 3 times > gives the same virtual outcome in the certification schedule from day 2 17:25 (1 -> 60) 0ms
+ ✓ test/clock/timing-rules.test.ts > 3-day tablet replay > gives the expected virtual outcome at speed 1 25ms
+ ✓ test/clock/timing-rules.test.ts > 3-day tablet replay > gives the same virtual outcome in the certification schedule from day 1 10:00 (speed 60) 2ms
+ ✓ test/clock/timing-rules.test.ts > 3-day tablet replay > gives the same virtual outcome in the certification schedule from day 1 18:55 (60 -> 600) 1ms
+ ✓ test/clock/timing-rules.test.ts > 3-day tablet replay > gives the same virtual outcome in the certification schedule from day 2 15:55 (60 -> 1) 1ms
+ ✓ test/clock/timing-rules.test.ts > 3-day tablet replay > gives the same virtual outcome in the certification schedule from day 2 17:25 (1 -> 60) 1ms
+ ✓ test/clock/mapping.test.ts > schedule parsing > loads the certification schedule with the real-time window at speed 1 3ms
+ ✓ test/clock/mapping.test.ts > schedule parsing > rejects a schedule with empty 1ms
+ ✓ test/clock/mapping.test.ts > schedule parsing > rejects a schedule with gap between segments 0ms
+ ✓ test/clock/mapping.test.ts > schedule parsing > rejects a schedule with closed last segment 0ms
+ ✓ test/clock/mapping.test.ts > schedule parsing > rejects a schedule with zero speed 0ms
+ ✓ test/clock/mapping.test.ts > schedule parsing > rejects a schedule with no UTC offset 0ms
+ ✓ test/clock/mapping.test.ts > time mapping > maps real to virtual and back at every segment, both ways 30ms
+ ✓ test/clock/mapping.test.ts > time mapping > is continuous and monotonic across segment boundaries 1ms
+ ✓ test/clock/mapping.test.ts > time mapping > runs each segment at its own speed 1ms
+ ✓ test/clock/mapping.test.ts > time mapping > holds virtual time at the start before the real start 1ms
+ ✓ test/clock/mapping.test.ts > time mapping > real time throughout is the identity from the real start on 0ms
+ ✓ test/clock/mapping.test.ts > time mapping > records how long the provisional certification run takes in real time 0ms
+ ✓ test/intake/pure.test.ts > structural validation > accepts a 1,000-line order and rejects 1,001 lines 5ms
+ ✓ test/intake/pure.test.ts > structural validation > rejects an order without lines 1ms
+ ✓ test/intake/pure.test.ts > structural validation > reports { productCode: '' } by line number 1ms
+ ✓ test/intake/pure.test.ts > structural validation > reports { quantity: 0 } by line number 1ms
+ ✓ test/intake/pure.test.ts > structural validation > reports { quantity: -3 } by line number 0ms
+ ✓ test/intake/pure.test.ts > structural validation > reports { quantity: 1.5 } by line number 0ms
+ ✓ test/intake/pure.test.ts > structural validation > reports { unitPrice: '-1.00' } by line number 0ms
+ ✓ test/intake/pure.test.ts > structural validation > reports { unitPrice: 'abc' } by line number 1ms
+ ✓ test/intake/pure.test.ts > structural validation > never checks product codes, prices or promotions against anything 1ms
+ ✓ test/intake/pure.test.ts > structural validation > keeps the price as sent, accepts a JSON number, and treats an empty promotion code as none 1ms
+ ✓ test/intake/pure.test.ts > structural validation > requires rep ID and tablet order ID for reps, nothing for the portal 1ms
+ ✓ test/intake/pure.test.ts > structural validation > reads the tablet time but requires an offset 0ms
+ ✓ test/intake/pure.test.ts > structural validation > checks the batch envelope and each chain order on its own 0ms
+ ✓ test/intake/pure.test.ts > content hash > ignores line order 1ms
+ ✓ test/intake/pure.test.ts > content hash > treats "4.3" and "4.30" as the same price, and no promotion as "" 1ms
+ ✓ test/intake/pure.test.ts > content hash > differs by retailer, quantity, price, promotion code and multiplicity 1ms
+ ✓ test/intake/pure.test.ts > status texts > shows internal states as ACCEPTED, or DELAYED once flagged 0ms
+ ✓ test/intake/pure.test.ts > status texts > uses "failed" only for warehouse rejections and names the order a hold may repeat 0ms
+ ✓ test/intake/pure.test.ts > rule decision (rules 4 and 5) > accepts when nothing identical exists 0ms
+ ✓ test/intake/pure.test.ts > rule decision (rules 4 and 5) > rule 4: portal merges into an identical order from any source within 10 minutes (9:59 yes, 10:00 no) 0ms
+ ✓ test/intake/pure.test.ts > rule decision (rules 4 and 5) > rule 5a: keyed order with a different key within 10 minutes is held, even if the first is already fulfilled 1ms
+ ✓ test/intake/pure.test.ts > rule decision (rules 4 and 5) > rule 5b: identical order unfulfilled after 10 minutes holds any source (10:00 and 10:01) 0ms
+ ✓ test/intake/pure.test.ts > rule decision (rules 4 and 5) > a genuine top-up after a normal fulfilled order (never delayed) is accepted after 10 minutes 0ms
+ ✓ test/intake/pure.test.ts > rule decision (rules 4 and 5) > rule 5c: ever DELAYED and fulfilled within 96 h is held; at 96 h it is not 0ms
+ ✓ test/intake/pure.test.ts > rule decision (rules 4 and 5) > ignores FAILED and CLOSED_DUPLICATE originals 0ms
+ ✓ test/intake/pure.test.ts > rule decision (rules 4 and 5) > points a hold at the original rather than at an earlier held repeat 0ms
+ ✓ test/clock/clock.test.ts > virtual clock with a fake real-time source > a sleep that spans a segment boundary wakes at the exact virtual time 3ms
+ ✓ test/clock/clock.test.ts > virtual clock with a fake real-time source > before the real start, virtual time waits at the schedule start 1ms
+ ✓ test/clock/clock.test.ts > virtual clock with a fake real-time source > timeoutSignal aborts after the virtual delay, not the real one 1ms
+ ✓ test/clock/clock.test.ts > virtual clock with a fake real-time source > an aborted sleep rejects with AbortError 1ms
+ ✓ test/clock/clock.test.ts > virtual clock with a fake real-time source > every() ticks at fixed virtual times across a speed change 2ms
+ ✓ test/clock/clock.test.ts > virtual clock with real timers > fires real timers at the virtual time and never early (speed 600) 101ms
+ ✓ test/loadgen/runner.test.ts > load generator run (stub intake) > sends every planned order and records the expected answers 122ms
+ ✓ test/loadgen/clients.test.ts > rep app: waits 15 s, then retries every minute (same key) > at speed 1 6ms
+ ✓ test/loadgen/clients.test.ts > rep app: waits 15 s, then retries every minute (same key) > in the certification schedule from day 1 10:00 (speed 60) 2ms
+ ✓ test/loadgen/clients.test.ts > rep app: waits 15 s, then retries every minute (same key) > in the certification schedule from day 1 18:55 (60 -> 600) 3ms
+ ✓ test/loadgen/clients.test.ts > rep app: waits 15 s, then retries every minute (same key) > in the certification schedule from day 2 15:55 (60 -> 1) 3ms
+ ✓ test/loadgen/clients.test.ts > rep app: waits 15 s, then retries every minute (same key) > in the certification schedule from day 2 17:25 (1 -> 60) 9ms
+ ✓ test/loadgen/clients.test.ts > rep app: waits 15 s, then retries every minute (same key) > keeps the same tablet order ID on every retry 1ms
+ ✓ test/loadgen/clients.test.ts > rep app: waits 15 s, then retries every minute (same key) > treats a 503 like no answer (A6) and stops at the first real answer 3ms
+ ✓ test/loadgen/clients.test.ts > chain integration: resends the same batch 3 times, 2 minutes apart, then manually (A9) > at speed 1 30ms
+ ✓ test/loadgen/clients.test.ts > chain integration: resends the same batch 3 times, 2 minutes apart, then manually (A9) > in the certification schedule from day 1 10:00 (speed 60) 2ms
+ ✓ test/loadgen/clients.test.ts > chain integration: resends the same batch 3 times, 2 minutes apart, then manually (A9) > in the certification schedule from day 1 18:55 (60 -> 600) 2ms
+ ✓ test/loadgen/clients.test.ts > chain integration: resends the same batch 3 times, 2 minutes apart, then manually (A9) > in the certification schedule from day 2 15:55 (60 -> 1) 3ms
+ ✓ test/loadgen/clients.test.ts > chain integration: resends the same batch 3 times, 2 minutes apart, then manually (A9) > in the certification schedule from day 2 17:25 (1 -> 60) 3ms
+ ✓ test/loadgen/clients.test.ts > chain integration: resends the same batch 3 times, 2 minutes apart, then manually (A9) > resends the identical batch, including orders already accepted 1ms
+ ✓ test/loadgen/clients.test.ts > chain integration: resends the same batch 3 times, 2 minutes apart, then manually (A9) > corrects a rejected order and sends it with a new PO number after the correction delay 1ms
+ ✓ test/loadgen/clients.test.ts > tablet replay 3 days after creation (rep time kept as clientCreatedAt) > at speed 1 54ms
+ ✓ test/loadgen/clients.test.ts > tablet replay 3 days after creation (rep time kept as clientCreatedAt) > in the certification schedule from day 1 10:00 (speed 60) 3ms
+ ✓ test/loadgen/clients.test.ts > tablet replay 3 days after creation (rep time kept as clientCreatedAt) > in the certification schedule from day 1 18:55 (60 -> 600) 3ms
+ ✓ test/loadgen/clients.test.ts > tablet replay 3 days after creation (rep time kept as clientCreatedAt) > in the certification schedule from day 2 15:55 (60 -> 1) 3ms
+ ✓ test/loadgen/clients.test.ts > tablet replay 3 days after creation (rep time kept as clientCreatedAt) > in the certification schedule from day 2 17:25 (1 -> 60) 3ms
+ ✓ test/loadgen/clients.test.ts > tablet replay 3 days after creation (rep time kept as clientCreatedAt) > a lost answer is replayed later with the same key and gets the stored outcome 2ms
+ ✓ test/loadgen/clients.test.ts > portal: no key; clicks again while the page hangs (A8) > re-clicks after a hang, all within 10 minutes, with the same client ref 2ms
+ ✓ test/loadgen/clients.test.ts > portal: no key; clicks again while the page hangs (A8) > a double click sends the same order twice within seconds 1ms
+ ✓ test/loadgen/clients.test.ts > re-entry after seeing DELAYED > rep: re-enters identical contents as a new logical order 4ms
+ ✓ test/loadgen/clients.test.ts > re-entry after seeing DELAYED > portal: re-enters identical contents as a new logical order 2ms
+ ✓ test/clock/clock.test.ts > virtual clock with real timers > real time throughout behaves like the wall clock 51ms
+ ✓ test/reconcile/reconcile.test.ts > reconciler self-test > the planted fixture has the same totals as the clean one 4ms
+ ✓ test/reconcile/reconcile.test.ts > reconciler self-test > reports the planted lost order and the planted duplicate by identifier 1ms
+ ✓ test/reconcile/reconcile.test.ts > reconciler self-test > passes the clean fixture with every logical order OK 1ms
+ ✓ test/reconcile/reconcile.test.ts > reconciler self-test > CLI exits 1 on the planted fixture and names both orders 168ms
+ ✓ test/loadgen/plan.test.ts > load plan volumes > creates exactly 7,000 new orders over the two days (A10) 2ms
+ ✓ test/loadgen/plan.test.ts > load plan volumes > creates 900 in day 2 16:00-17:00 with 300 in the last 15 minutes 0ms
+ ✓ test/loadgen/plan.test.ts > load plan volumes > reaches intake with roughly the same peak shape once chain batching is applied 0ms
+ ✓ test/loadgen/plan.test.ts > load plan volumes > plants ~1% warehouse rejections and some structurally invalid chain orders 1ms
+ ✓ test/loadgen/plan.test.ts > load plan volumes > every planted warehouse fault is one the simulator actually rejects, and no valid order is 89ms
+ ✓ test/loadgen/plan.test.ts > load plan volumes > follows the source mix (A14) 0ms
+ ✓ test/loadgen/plan.test.ts > load plan shape > chain batches hold at most 50 orders of one chain, and two full batches land in the last 15 minutes 5ms
+ ✓ test/loadgen/plan.test.ts > load plan shape > never sends more than ~500 lines in one order 0ms
+ ✓ test/loadgen/plan.test.ts > load plan shape > client keys are unique per scope (PO per retailer, tablet ID per rep) 3ms
+ ✓ test/db/migrate.test.ts > migrations > creates the Step 2 schema on a fresh database 16ms
+ ✓ test/db/migrate.test.ts > migrations > has the columns the reconciler reads 3ms
+ ✓ test/db/migrate.test.ts > migrations > running again changes nothing 14ms
+ ✓ test/intake/hold.test.ts > hold rule > 5a: an identical keyed order with a new key within 10 minutes is HELD, with heldOf and no outbox entry 46ms
+ ✓ test/intake/single.test.ts > POST /orders: answers and storage > accepts an order with 202, its order number and status text, and commits order + lines + outbox entry 32ms
+ ✓ test/intake/single.test.ts > POST /orders: answers and storage > keeps unit prices exactly as sent and the tablet time apart from accepted_at 8ms
+ ✓ test/intake/single.test.ts > POST /orders: answers and storage > rejects a structurally invalid order with 400 and reasons, storing nothing 2ms
+ ✓ test/intake/single.test.ts > POST /orders: answers and storage > accepts a legitimate 500-line order 16ms
+ ✓ test/intake/single.test.ts > rep key (rep, tablet order ID) > a sequential retry returns the stored outcome unchanged: one order, one outbox entry 10ms
+ ✓ test/loadgen/plan.test.ts > load plan shape > top-ups repeat an earlier order of the same retailer exactly, more than 10 minutes later 4ms
+ ✓ test/loadgen/plan.test.ts > load plan shape > offline tablets replay within 3 days of creation 1ms
+ ✓ test/loadgen/plan.test.ts > load plan shape > is deterministic for a seed and changes with it 138ms
+ ✓ test/loadgen/plan.test.ts > slice by arrival (intake-only runs) > keeps exactly the orders and batches that reach intake in the window, batches whole 3ms
+ ✓ test/intake/lists.test.ts > customer-service lists > lists FAILED, HELD and DELAYED orders oldest first, filtered by source 54ms
+ ✓ test/intake/lists.test.ts > rep key purge (96 h) > keeps a rep key at 95:59 h, purges it after 96 h, and never purges chain keys 19ms
+ ✓ test/intake/lists.test.ts > rep key purge (96 h) > runs on the clock 56ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > records a new order (201) and answers 409 to the same order number again 253ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > takes the configured latency in virtual time 96ms
+ ✓ test/intake/hold.test.ts > hold rule > 5a concurrent: 10 identical orders under 10 different keys at once give one accepted and nine HELD 85ms
+ ✓ test/intake/hold.test.ts > hold rule > 5a: a keyed order identical to a portal order within 10 minutes is HELD (no key = a different key) 9ms
+ ✓ test/intake/hold.test.ts > hold rule > 5b: an identical order while the original is DELAYED is HELD (keyed and portal) 14ms
+ ✓ test/reconcile/reconcile.test.ts > reconciler self-test > CLI exits 0 on the clean fixture 208ms
+ ✓ test/intake/batch.test.ts > chain batches > answers one result per order in request order, each accepted with its order number 56ms
+ ✓ test/intake/single.test.ts > rep key (rep, tablet order ID) > 20 concurrent requests with the same key give one order and the same order number in every answer 96ms
+ ✓ test/intake/single.test.ts > rep key (rep, tablet order ID) > same key with different contents is a conflict (409) and the stored outcome is unchanged 11ms
+ ✓ test/intake/single.test.ts > rep key (rep, tablet order ID) > the same tablet order ID from two reps is two orders 11ms
+ ✓ test/intake/single.test.ts > rep key (rep, tablet order ID) > a tablet replay 3 days later (lost answer) returns the stored outcome 8ms
+ ✓ test/intake/single.test.ts > portal (no key): double click and the 10-minute rule > a sequential double click is one order 6ms
+ ✓ test/intake/single.test.ts > portal (no key): double click and the 10-minute rule > 10 concurrent clicks are one order 27ms
+ ✓ test/intake/single.test.ts > portal (no key): double click and the 10-minute rule > a re-click at 9:59 is still the first order 7ms
+ ✓ test/intake/single.test.ts > portal (no key): double click and the 10-minute rule > an identical portal order after 10:01, the first already fulfilled normally, is a new order 10ms
+ ✓ test/intake/single.test.ts > portal (no key): double click and the 10-minute rule > a portal order identical to a rep order within 10 minutes is that order (rule 4, any source) 8ms
+ ✓ test/intake/single.test.ts > status endpoints > GET /orders/:orderNo shows the state and text; 404 for an unknown number 8ms
+ ✓ test/intake/single.test.ts > status endpoints > shows DELAYED once flagged, then FAILED with the warehouse reason 9ms
+ ✓ test/intake/single.test.ts > status endpoints > lists a retailer's and a rep's orders newest first 14ms
+ ✓ test/reconcile/reconcile.test.ts > reconciler self-test > CLI exits 2 on missing arguments 179ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > LOST: database says FULFILLED but the warehouse has no record 1ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > LOST: no order in the database and no answer 0ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > LOST: a genuine top-up closed as a duplicate 1ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > DUPLICATED: a re-entry released and delivered 0ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > DUPLICATED: two order numbers under one client key 0ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > UNEXPECTED: a valid order FAILED 0ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > UNEXPECTED: a structurally invalid order was accepted 0ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > UNEXPECTED: intake rejected an order only the warehouse may judge 0ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > UNFINISHED: still HELD or retrying at the end of the run 0ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > keeps rep keys apart per rep (same tablet ID, two reps = two orders) 0ms
+ ✓ test/reconcile/reconcile.test.ts > verdicts > reports orders nobody intended and warehouse records we do not know 0ms
+ ✓ test/reconcile/reconcile.test.ts > intake-only mode (Step 2, no relay) > OK: accepted and waiting for the relay; expected intake rejection answered with a reason 1ms
+ ✓ test/reconcile/reconcile.test.ts > intake-only mode (Step 2, no relay) > OK: a top-up HELD; UNEXPECTED: a plain new order HELD 0ms
+ ✓ test/reconcile/reconcile.test.ts > intake-only mode (Step 2, no relay) > LOST: answered with a number that is not in the database, or no order and no answer 0ms
+ ✓ test/reconcile/reconcile.test.ts > intake-only mode (Step 2, no relay) > DUPLICATED: two orders for one logical order (by ref or key) 0ms
+ ✓ test/reconcile/reconcile.test.ts > intake-only mode (Step 2, no relay) > a warehouse record in an intake-only run is a finding 0ms
+ ✓ test/intake/hold.test.ts > hold rule > 5b concurrent: 10 re-entries of a DELAYED order at once are all HELD, none sent 46ms
+ ✓ test/intake/hold.test.ts > hold rule > 5c: a re-entry after the DELAYED original was fulfilled (within 96 h) is HELD 12ms
+ ✓ test/intake/batch.test.ts > chain batches > one invalid order does not block the other 49 239ms
+ ✓ test/intake/batch.test.ts > chain batches > a resent batch returns identical per-PO results, rejections included, with no new orders 79ms
+ ✓ test/intake/batch.test.ts > chain batches > the same batch resent concurrently 5 times gives one order per PO 111ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > a hung call that recorded answers 409 to our retry after the timeout 293ms
+ ✓ test/intake/hold.test.ts > hold rule > a re-entry racing the DELAYED original becoming FULFILLED is HELD every time (50 races) 399ms
+ ✓ test/intake/batch.test.ts > chain batches > the same PO twice in one batch is one order; both results carry its number 6ms
+ ✓ test/intake/batch.test.ts > chain batches > the same PO at two retailers stays two orders 10ms
+ ✓ test/intake/batch.test.ts > chain batches > a PO reused with different contents is rejected and the stored outcome stays 16ms
+ ✓ test/intake/batch.test.ts > chain batches > a corrected order with a new PO within 10 minutes of an identical one is HELD (5a), never merged 21ms
+ ✓ test/intake/hold.test.ts > orders that must go through > a genuine identical top-up more than 10 minutes after a normally fulfilled order is accepted and sent 9ms
+ ✓ test/intake/hold.test.ts > orders that must go through > an identical re-entry after a FAILED original is accepted (keyed, and portal within 10 minutes) 18ms
+ ✓ test/intake/hold.test.ts > orders that must go through > an identical order after a CLOSED_DUPLICATE is not held because of the closed one 10ms
+ ✓ test/intake/batch.test.ts > chain batches > a forced temporary failure on order 30 commits 1-29, answers 503, and the resend completes all 50 without duplicates 285ms
+ ✓ test/intake/batch.test.ts > chain batches > never answers "rejected" for an unexpected error: the batch gets 503 6ms
+ ✓ test/intake/batch.test.ts > chain batches > answers 503 at BATCH_DEADLINE_MS when an order stalls; the late commit is returned unchanged on the resend 68ms
+ ✓ test/intake/batch.test.ts > chain batches > rejects a malformed envelope as a whole (400) 2ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > a hung call that records LATE, after our retry recorded, leaves exactly one record 496ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > a hung call that never records lets our retry record it (201) 287ms
+ ✓ test/intake/batch.test.ts > body limit > accepts the largest stated batch: 50 orders of 500 lines (~2 MB), above Fastify's 1 MiB default 596ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > a quick 503 records nothing 88ms
+ ✓ test/intake/batch.test.ts > body limit > answers 413 above INTAKE_BODY_LIMIT_BYTES 41ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > rejects UNKNOWN_PRODUCT deterministically: same order, retry and identical re-entry 250ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > rejects PRICE_MISMATCH deterministically: same order, retry and identical re-entry 249ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > rejects PROMOTION_INVALID deterministically: same order, retry and identical re-entry 252ms
+ ✓ test/intake/latency.test.ts > intake latency > answers a 50 x 500-line batch in under 2 s, every time (5 runs) 2945ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > answers 429 with Retry-After to the 21st concurrent call, and frees slots of abandoned calls (A5) 1041ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > records nothing during an outage, the lookup is down, and orders go through after it 592ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > runs the scheduled outage window by the clock (A1) 996ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > lookup finds recorded orders (200) and not others (404) 259ms
+ ✓ test/sim/warehouse.test.ts > warehouse simulator > keeps its records across a restart (journal replay) 94ms
+ ✓ test/sim/warehouse.test.ts > fault draw > matches the configured rates (10% failures, half timeouts, A2/A3) 55ms
+ ✓ test/sim/warehouse.test.ts > fault draw > with WAREHOUSE_TIMEOUT_RECORDED_SHARE=0 every hang never records 7ms
+ ✓ test/sim/warehouse.test.ts > fault draw > with WAREHOUSE_TIMEOUT_RECORDED_SHARE=1 every hang records 6ms
+
+ Test Files  16 passed (16)
+      Tests  193 passed (193)
+   Start at  17:31:47
+   Duration  5.54s (tests 90%, import 8%, transform 2%, worker 1%)
+

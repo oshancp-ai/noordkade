@@ -103,12 +103,30 @@ export interface LoadProfileConfig {
   topUpsAfterDelayed: number;
 }
 
+export interface IntakeConfig {
+  port: number;
+  bodyLimitBytes: number;
+  maxOrdersPerBatch: number;
+  maxLinesPerOrder: number;
+  batchDeadlineMs: number;
+  batchInternalRetries: number;
+  repKeyRetentionMs: number;
+  chainKeyRetentionMs: number;
+  reentryHoldLookbackMs: number;
+  keyPurgeIntervalMs: number;
+  orderListLimit: number;
+}
+
 export interface Config {
   runRealStart: number;
   schedule: Schedule;
   seed: number;
   identicalWindowMs: number;
   delayedAfterMs: number;
+  databaseUrl: string;
+  dbPoolSize: number;
+  logLevel: string;
+  intake: IntakeConfig;
   warehouse: WarehouseConfig;
   clients: ClientBehaviourConfig;
   load: LoadProfileConfig;
@@ -132,6 +150,24 @@ export function loadConfig(env: Env = process.env, realNowForDefault?: () => num
     seed: num(env, 'SEED', 20261231),
     identicalWindowMs: num(env, 'IDENTICAL_WINDOW_MS', 600_000), // client: never two real orders within 10 min
     delayedAfterMs: num(env, 'DELAYED_AFTER_MS', 600_000), // 10 min, before customers phone at 15
+    databaseUrl: str(env, 'DATABASE_URL', 'postgres://noordkade:noordkade@localhost:5432/noordkade'),
+    dbPoolSize: num(env, 'DB_POOL_SIZE', 20),
+    logLevel: str(env, 'LOG_LEVEL', 'info'),
+    intake: {
+      port: num(env, 'INTAKE_PORT', 8080),
+      // Measured 2026-12-18: ~82 bytes per line (1,856,187 B for 22,523 lines). The protection
+      // limits (100 orders x 1,000 lines) need ~8.2 MB; the stated 50 x 500 needs ~2.1 MB.
+      bodyLimitBytes: num(env, 'INTAKE_BODY_LIMIT_BYTES', 10 * 1024 * 1024),
+      maxOrdersPerBatch: num(env, 'MAX_ORDERS_PER_BATCH', 100), // >= 2x the stated 50; protection only
+      maxLinesPerOrder: num(env, 'MAX_LINES_PER_ORDER', 1000), // >= 2x the stated ~500; protection only
+      batchDeadlineMs: num(env, 'BATCH_DEADLINE_MS', 20_000), // answer before the chain's 30 s
+      batchInternalRetries: num(env, 'BATCH_INTERNAL_RETRIES', 3),
+      repKeyRetentionMs: num(env, 'REP_KEY_RETENTION_HOURS', 96) * 3_600_000, // 3-day replay + 1 day (ADR 3)
+      chainKeyRetentionMs: num(env, 'CHAIN_KEY_RETENTION_DAYS', 395) * 86_400_000, // while online: 13 months (ADR 3)
+      reentryHoldLookbackMs: num(env, 'REENTRY_HOLD_LOOKBACK_HOURS', 96) * 3_600_000, // ADR 10
+      keyPurgeIntervalMs: num(env, 'KEY_PURGE_INTERVAL_MS', 3_600_000),
+      orderListLimit: num(env, 'ORDER_LIST_LIMIT', 200),
+    },
     warehouse: {
       latencyMs: num(env, 'WAREHOUSE_LATENCY_MS', 8000), // client: fixed in every test
       failureRate: num(env, 'WAREHOUSE_FAILURE_RATE', 0.1), // brief

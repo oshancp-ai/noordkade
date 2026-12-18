@@ -14,6 +14,10 @@ All times are ISO 8601 with offset. Amounts are decimal strings ("12.40").
   with `statusText` from `src/status`. Internal states (RECEIVED, SUBMITTING, RETRY_WAIT) are
   shown as `ACCEPTED`; DELAYED is shown when the delayed flag is set on an unfulfilled order.
 - Temporary failure on our side: `503` with `{ "error": "TEMPORARILY_UNAVAILABLE" }`. Never a rejection.
+- Order number: `NK-<year>-<6+ digit sequence>` (e.g. `NK-2026-000812`), made once at intake and
+  reused on every warehouse attempt.
+- Request body limit: `INTAKE_BODY_LIMIT_BYTES` (10 MiB; the largest stated batch, 50 × 500 lines,
+  is ~2 MB). Above it: `413 { "error": "PAYLOAD_TOO_LARGE", "reasons" }`. Malformed JSON: `400`.
 
 ## POST /orders: one order (reps' app, portal)
 Request body:
@@ -58,15 +62,29 @@ Answers:
   ] }
   ```
   `outcome` is `accepted` (including HELD, shown in `state`) or `rejected` (structural, or the PO
-  reused with different contents). A resend returns the stored outcomes unchanged.
-- `503` for the whole batch when any order hit a temporary failure; the orders that were
-  committed keep their outcome and are returned unchanged on the resend.
+  reused with different contents). A resend returns the stored outcomes unchanged, structural
+  rejections included (stored under (retailer, PO)). The same PO twice in one batch gives the
+  same order number in both results.
+- `400` for the whole batch only when the envelope is unusable (no chain ID, no orders, more than
+  `MAX_ORDERS_PER_BATCH`).
+- `503` for the whole batch when an order still fails after `BATCH_INTERNAL_RETRIES`, or the
+  batch reaches `BATCH_DEADLINE_MS` (20 s, before the chain's 30 s); intake stops at that order.
+  The orders that were committed keep their outcome and are returned unchanged on the resend.
 
 ## GET /orders/:orderNo
 `200 { "orderNo", "state", "statusText", "retailerId", "acceptedAt", "fulfilledAt"?, "heldOf"?, "failure"?: { "code", "text" } }`, or `404`.
 
 ## GET /orders?retailer=R-0412 and GET /orders?rep=REP-07
-`200 { "orders": [ <as GET /orders/:orderNo> ] }`, newest first. What the app and portal list.
+`200 { "orders": [ <as GET /orders/:orderNo> ] }`, newest first (at most `ORDER_LIST_LIMIT`).
+What the app and portal list. Exactly one of the two parameters, else `400`.
+
+## GET /cs/orders?state=FAILED|HELD|DELAYED[&source=rep|portal|chain]
+Customer-service work lists, oldest first: `200 { "orders": [ <as GET /orders/:orderNo>, plus
+"repId", "clientKey" ] }`. DELAYED is read-only (for answering calls). Releasing or closing a
+HELD order comes with the relay (Step 3).
+
+## GET /health
+`200 { "status": "ok" }` when the database answers, else `503`.
 
 ---
 

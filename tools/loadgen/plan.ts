@@ -346,6 +346,18 @@ export function intakeArrival(plan: LoadPlan): Map<string, number> {
   return new Map(plan.orders.map((o) => [o.ref, o.batchId ? batchAt.get(o.batchId)! : o.sendAt]));
 }
 
+/**
+ * The part of a plan that reaches intake in [from, to): single orders by their first send,
+ * chain batches by their send time (with all their orders). Corrections stay reactive.
+ */
+export function sliceByArrival(plan: LoadPlan, from: number, to: number): LoadPlan {
+  const inWindow = (t: number) => t >= from && t < to;
+  const batches = plan.batches.filter((b) => inWindow(b.sendAt));
+  const batchRefs = new Set(batches.flatMap((b) => b.refs));
+  const orders = plan.orders.filter((o) => (o.batchId ? batchRefs.has(o.ref) : inWindow(o.sendAt)));
+  return { seed: plan.seed, orders, batches, reactive: plan.reactive };
+}
+
 export function summarisePlan(plan: LoadPlan) {
   const count = <T extends string>(xs: T[]) => xs.reduce<Record<string, number>>((acc, x) => ((acc[x] = (acc[x] ?? 0) + 1), acc), {});
   const news = plan.orders.filter((o) => o.intent === 'new');

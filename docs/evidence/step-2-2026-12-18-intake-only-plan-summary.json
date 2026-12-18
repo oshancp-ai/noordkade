@@ -1,0 +1,45 @@
+{
+  "seed": 20261231,
+  "newOrders": 874,
+  "logicalOrders": 875,
+  "reactiveCorrections": 26,
+  "bySource": {
+    "chain": 327,
+    "rep": 386,
+    "portal": 162
+  },
+  "byIntent": {
+    "new": 874,
+    "top-up": 1
+  },
+  "byExpected": {
+    "deliver": 864,
+    "warehouse-reject": 8,
+    "intake-reject": 3
+  },
+  "plantedFaults": {
+    "UNKNOWN_PRODUCT": 2,
+    "PRODUCT_CODE_MISSING": 2,
+    "PROMOTION_INVALID": 1,
+    "PRICE_MISMATCH": 1,
+    "QUANTITY_NOT_ALLOWED": 3,
+    "DISCONTINUED_PRODUCT": 1,
+    "QUANTITY_NOT_POSITIVE": 1
+  },
+  "peakHour": {
+    "createdInPeakHour": 846,
+    "createdInLast15Min": 272,
+    "reachingIntakeInPeakHour": 874,
+    "reachingIntakeInLast15Min": 309
+  },
+  "offlineReplays": 0,
+  "lostResponseReplays": 2,
+  "portalDoubleClicks": 3,
+  "chainBatches": {
+    "count": 18,
+    "maxOrders": 50,
+    "meanOrders": 18.2
+  },
+  "maxLinesPerOrder": 499,
+  "lastSendAt": "2027-01-02T14:24:21.252Z"
+}

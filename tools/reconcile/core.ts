@@ -63,7 +63,16 @@ function keyOf(source: string, retailerId: string, repId: string | null | undefi
   return source === 'rep' ? `rep|${repId ?? ''}|${key}` : `${source}|${retailerId}|${key}`;
 }
 
-export function reconcile(ledger: LedgerEntry[], db: DbOrder[], warehouse: WarehouseOrder[]): Report {
+export interface ReconcileOptions {
+  /**
+   * Intake-only (Step 2, no relay yet): judges what intake did. Each logical order must have
+   * exactly one live order (accepted, or HELD for a top-up / re-entry) or its expected rejection
+   * with a reason. Nothing is sent to the warehouse, so open states are OK here, not UNFINISHED.
+   */
+  intakeOnly?: boolean;
+}
+
+export function reconcile(ledger: LedgerEntry[], db: DbOrder[], warehouse: WarehouseOrder[], options: ReconcileOptions = {}): Report {
   const orders = ledger.filter((e): e is LedgerOrder => e.type === 'order');
   const attemptsByRef = new Map<string, LedgerAttempt[]>();
   for (const e of ledger) {
@@ -115,6 +124,7 @@ export function reconcile(ledger: LedgerEntry[], db: DbOrder[], warehouse: Wareh
     const missing = [...answeredNos].filter((no) => !dbByNo.has(no));
     if (missing.length) return judge('LOST', `answered with order number(s) ${missing.join(', ')} that are not in the database`);
     if (records > 1) return judge('DUPLICATED', `${records} warehouse records for one intended order`);
+    if (options.intakeOnly) return judgeIntake(lo, rows, attempts, rejectedAnswer, judge);
 
     switch (lo.expected) {
       case 'deliver': {
@@ -166,12 +176,17 @@ export function reconcile(ledger: LedgerEntry[], db: DbOrder[], warehouse: Wareh
   });
 
   const findings: Finding[] = [];
+  if (options.intakeOnly) {
+    for (const w of recorded.values()) {
+      findings.push({ kind: 'ORPHAN_WAREHOUSE_RECORD', orderNo: w.orderNo, verdict: 'UNEXPECTED', reason: 'the warehouse has a record, but intake-only runs have no relay' });
+    }
+  }
   for (const o of db) {
     if (!claimedOrderNos.has(o.orderNo)) {
       findings.push({ kind: 'ORPHAN_DB_ORDER', orderNo: o.orderNo, verdict: 'UNEXPECTED', reason: `order in the database (${o.state}, ref ${o.clientRef ?? 'none'}) that no logical order intended` });
     }
   }
-  for (const w of recorded.values()) {
+  for (const w of options.intakeOnly ? [] : recorded.values()) {
     if (!dbByNo.has(w.orderNo)) {
       findings.push({ kind: 'ORPHAN_WAREHOUSE_RECORD', orderNo: w.orderNo, verdict: 'DUPLICATED', reason: 'the warehouse recorded an order number our database does not have' });
     }
@@ -193,4 +208,36 @@ export function reconcile(ledger: LedgerEntry[], db: DbOrder[], warehouse: Wareh
     },
     ok: notOk.length === 0 && findings.length === 0,
   };
+}
+
+/** Intake-only verdict for one logical order (see ReconcileOptions.intakeOnly). */
+function judgeIntake(
+  lo: LedgerOrder,
+  rows: DbOrder[],
+  attempts: LedgerAttempt[],
+  rejectedAnswer: LedgerAttempt | undefined,
+  judge: (verdict: Verdict, reason: string) => Judgement,
+): Judgement {
+  const conflict = attempts.find((a) => a.answer.outcome === 'conflict');
+  if (lo.expected === 'intake-reject') {
+    if (rows.length > 0) return judge('UNEXPECTED', `structurally invalid order was accepted (${rows.map((r) => r.state).join(', ')})`);
+    if (rejectedAnswer) return judge('OK', `rejected at intake: ${rejectedAnswer.answer.reasons!.join('; ')}`);
+    return judge('LOST', 'never got an answer with a reason');
+  }
+  if (rows.length === 0) {
+    if (rejectedAnswer) return judge('UNEXPECTED', `rejected at intake: ${rejectedAnswer.answer.reasons!.join('; ')}`);
+    if (conflict) return judge('UNEXPECTED', `key conflict: ${(conflict.answer.reasons ?? []).join('; ')}`);
+    return judge('LOST', 'no order in the database and no rejection answer');
+  }
+  const live = rows.filter((r) => r.state !== 'CLOSED_DUPLICATE');
+  if (live.length > 1) return judge('DUPLICATED', `${live.length} orders in the database for one intended order`);
+  const row = live[0] ?? rows[0]!;
+  if (conflict) return judge('UNEXPECTED', `key conflict on a retry of the same order: ${(conflict.answer.reasons ?? []).join('; ')}`);
+  if (row.state === 'HELD') {
+    return lo.intent === 'top-up' || lo.intent === 're-entry'
+      ? judge('OK', `HELD (repeats ${row.heldOf ?? '?'}): no relay yet, so its original is still unfulfilled`)
+      : judge('UNEXPECTED', `a new order was HELD (repeats ${row.heldOf ?? '?'})`);
+  }
+  if (OPEN_STATES.has(row.state)) return judge('OK', `accepted as ${row.orderNo}, waiting for the relay`);
+  return judge('UNEXPECTED', `state ${row.state} in an intake-only run`);
 }

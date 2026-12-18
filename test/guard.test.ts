@@ -60,6 +60,17 @@ describe('time guard', () => {
     expect(findViolations(files)).toEqual([]);
   });
 
+  it('intake never calls the warehouse: no worker, simulator or warehouse URL in src/intake', () => {
+    const files = listFiles(join(ROOT, 'src/intake')).map((full) => ({ path: relative(ROOT, full), text: readFileSync(full, 'utf8') }));
+    expect(files.length).toBeGreaterThan(0);
+    const offending = files.flatMap(({ path, text }) =>
+      [/from\s+['"][^'"]*\/worker\//, /from\s+['"][^'"]*\/sim\//, /warehouseUrl|WAREHOUSE_URL/, /\bfetch\s*\(/]
+        .filter((p) => p.test(text))
+        .map((p) => `${path} matches ${p}`),
+    );
+    expect(offending).toEqual([]);
+  });
+
   it('catches each forbidden pattern (self-test)', () => {
     const planted = [
       'const t = Date.now();',

@@ -1,4 +1,4 @@
-# One image for every Node component (simulator now; intake, worker and tools later).
+# One image for every Node component (simulator, intake; worker and tools later).
 # The command is chosen per service in docker-compose.yml. TypeScript runs through tsx.
 FROM node:22.15.0-slim
 
