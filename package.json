@@ -15,7 +15,11 @@
     "clock:lag": "tsx tools/clock/measure-lag.ts",
     "intake": "tsx src/intake/main.ts",
     "migrate": "tsx src/db/migrate.ts",
-    "bench:intake": "tsx tools/bench/intake-latency.ts"
+    "bench:intake": "tsx tools/bench/intake-latency.ts",
+    "worker": "tsx src/worker/main.ts",
+    "ops": "tsx tools/ops/main.ts",
+    "csactor": "tsx tools/csactor/main.ts",
+    "run:summary": "tsx tools/run/summary.ts"
   },
   "dependencies": {
     "fastify": "5.12.10",

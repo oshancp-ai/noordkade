@@ -7,6 +7,7 @@ import type { Config } from '../config/index.ts';
 import type { Pool } from '../db/pool.ts';
 import { withTransaction } from '../db/pool.ts';
 import { handleBatch } from './batch.ts';
+import { decideHeld } from './cs.ts';
 import { customerServiceList, getOrder, listOrders, type CsList } from './orders.ts';
 import { runWithRetries } from './retry.ts';
 import { submitOrder, type BeforeCommit, type SubmitSettings } from './submit.ts';
@@ -141,6 +142,18 @@ export function buildIntake(deps: IntakeDeps) {
       return reply.status(400).send({ error: 'VALIDATION', reasons: ['source must be rep, portal or chain'] });
     }
     return { orders: await customerServiceList(pool, state as CsList, source, config.intake.orderListLimit) };
+  });
+
+  app.post<{ Params: { orderNo: string; decision: string } }>('/cs/orders/:orderNo/:decision', async (req, reply) => {
+    const { orderNo, decision } = req.params;
+    if (decision !== 'release' && decision !== 'close') return reply.status(404).send({ error: 'NOT_FOUND' });
+    const result = await decideHeld(pool, orderNo, decision, clock.now());
+    if (!result.ok) {
+      req.log.info({ orderNo, decision, reason: result.reason }, 'customer-service decision refused');
+      return reply.status(result.status).send({ error: result.status === 404 ? 'NOT_FOUND' : 'NOT_HELD', reasons: [result.reason] });
+    }
+    req.log.info({ orderNo, decision, heldOf: result.order.heldOf, state: result.order.state }, `HELD order ${decision === 'release' ? 'released' : 'closed as duplicate'}`);
+    return result.order;
   });
 
   return app;

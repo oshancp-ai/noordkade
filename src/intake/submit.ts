@@ -53,6 +53,11 @@ function keyColumn(key: string): string {
   return key.slice(key.indexOf(':') + 1);
 }
 
+/** Wakes idle relay slots (delivered when the transaction commits). */
+export async function notifyOutbox(client: PoolClient): Promise<void> {
+  await client.query(`SELECT pg_notify('outbox_due', '')`);
+}
+
 const amsterdamYear = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', year: 'numeric' });
 
 async function nextOrderNo(client: PoolClient, now: number): Promise<string> {
@@ -193,7 +198,8 @@ export async function submitOrder(
   );
   // A HELD order gets no outbox row: the relay can never claim it. Release adds the row (Step 3).
   if (!held) {
-    await client.query(`INSERT INTO outbox (order_no, created_at, next_attempt_at) VALUES ($1, $2, $2)`, [orderNo, new Date(now)]);
+    await client.query(`INSERT INTO outbox (order_no, created_at, next_attempt_at, priority_at) VALUES ($1, $2, $2, $2)`, [orderNo, new Date(now)]);
+    await notifyOutbox(client);
   }
   if (key !== null) await saveKey(client, key, hash, { orderNo }, now, retentionFor(key, s));
   if (beforeCommit) await beforeCommit(input);

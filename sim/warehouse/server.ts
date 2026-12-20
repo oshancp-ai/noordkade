@@ -28,6 +28,8 @@ export interface Warehouse {
   app: FastifyInstance;
   outage: Outage;
   inFlight: () => number;
+  /** Highest number of concurrent calls seen (order calls and lookups share the limit). */
+  peakInFlight: () => number;
   /** Resolves when all late records scheduled by hung calls have run (for tests). */
   settled: () => Promise<void>;
   stopWatchers: () => void;
@@ -40,11 +42,13 @@ export function buildWarehouse(deps: WarehouseDeps): Warehouse {
   const outage = new Outage(clock, cfg, state);
   const stopOutageWatch = outage.watch();
   let inFlight = 0;
+  let peakInFlight = 0;
   const lateRecords = new Set<Promise<void>>();
 
   /** Take a concurrency slot; it is freed when the response finishes or the client goes away (A5). */
   function takeSlot(reply: FastifyReply): { gone: AbortSignal; release: () => void } {
     inFlight++;
+    if (inFlight > peakInFlight) peakInFlight = inFlight;
     let released = false;
     const release = () => {
       if (!released) {
@@ -90,7 +94,7 @@ export function buildWarehouse(deps: WarehouseDeps): Warehouse {
     void p.finally(() => lateRecords.delete(p));
   }
 
-  app.get('/health', async () => ({ ok: true, virtualNow: clock.now(), outage: outage.isActive(), inFlight }));
+  app.get('/health', async () => ({ ok: true, virtualNow: clock.now(), outage: outage.isActive(), inFlight, peakInFlight }));
 
   app.post('/orders', async (request, reply) => {
     const body = (request.body ?? {}) as OrderBody;
@@ -198,6 +202,7 @@ export function buildWarehouse(deps: WarehouseDeps): Warehouse {
     app,
     outage,
     inFlight: () => inFlight,
+    peakInFlight: () => peakInFlight,
     settled: async () => {
       while (lateRecords.size) await Promise.all([...lateRecords]);
     },

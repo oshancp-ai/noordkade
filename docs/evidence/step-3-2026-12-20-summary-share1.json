@@ -1,0 +1,80 @@
+{
+  "runId": "step3-share1-20261220-105539",
+  "orders": {
+    "byState": {
+      "FAILED": 84,
+      "FULFILLED": 6955
+    },
+    "bySource": {
+      "chain": 2184,
+      "portal": 1415,
+      "rep": 3440
+    }
+  },
+  "delayedEver": 0,
+  "heldEver": 0,
+  "customerService": {
+    "decisions": {},
+    "released": 0
+  },
+  "failedByCode": {
+    "DISCONTINUED_PRODUCT": 16,
+    "UNKNOWN_PRODUCT": 20,
+    "QUANTITY_NOT_ALLOWED": 15,
+    "PRICE_MISMATCH": 22,
+    "PROMOTION_INVALID": 11
+  },
+  "fulfilmentSeconds": {
+    "n": 6955,
+    "p50": 9.06,
+    "p95": 30.51,
+    "p99": 35.63,
+    "max": 78.6
+  },
+  "warehouseCallsPerOrder": {
+    "outboxRows": 7039,
+    "mean": 1.1154993607046455,
+    "distribution": {
+      "1": 6313,
+      "2": 651,
+      "3": 66,
+      "4": 7,
+      "5": 1,
+      "6": 1
+    }
+  },
+  "warehouse": {
+    "callsByOutcome": {
+      "rejected": 84,
+      "recorded": 6757,
+      "hang": 417,
+      "known": 198,
+      "unavailable": 396
+    },
+    "ordersRecorded": 6955,
+    "lateRecordNoops": 212,
+    "outageEvents": 0
+  },
+  "ledger": {
+    "logicalOrders": 7065,
+    "byIntent": {
+      "new": 7000,
+      "top-up": 39,
+      "corrected": 26
+    },
+    "byExpected": {
+      "warehouse-reject": 84,
+      "deliver": 6955,
+      "intake-reject": 26
+    },
+    "clientAnswers": {
+      "202 accepted": 5056,
+      "200 accepted": 2238,
+      "200 rejected": 26
+    },
+    "events": [
+      "run-started",
+      "run-finished"
+    ]
+  }
+}

@@ -117,6 +117,28 @@ export interface IntakeConfig {
   orderListLimit: number;
 }
 
+export interface RelayConfig {
+  workerId: string;
+  replicas: number;
+  concurrency: number;
+  callTimeoutMs: number;
+  leaseMs: number;
+  retryBaseMs: number;
+  retryMaxMs: number;
+  retryMinMs: number;
+  delayedRetryIntervalMs: number;
+  delayedSweepIntervalMs: number;
+  idlePollMs: number;
+  idleMinRealMs: number;
+  circuitWindow: number;
+  circuitMinCalls: number;
+  circuitFailureRatio: number;
+  circuitConsecutiveTimeouts: number;
+  circuitOpenMs: number;
+  lookupTimeoutMs: number;
+  healthPort: number;
+}
+
 export interface Config {
   runRealStart: number;
   schedule: Schedule;
@@ -127,9 +149,11 @@ export interface Config {
   dbPoolSize: number;
   logLevel: string;
   intake: IntakeConfig;
+  relay: RelayConfig;
   warehouse: WarehouseConfig;
   clients: ClientBehaviourConfig;
   load: LoadProfileConfig;
+  customerService: { startHour: number; endHour: number; timezone: string; pollIntervalMs: number };
   intakeUrl: string;
   warehouseUrl: string;
   runDir: string;
@@ -167,6 +191,27 @@ export function loadConfig(env: Env = process.env, realNowForDefault?: () => num
       reentryHoldLookbackMs: num(env, 'REENTRY_HOLD_LOOKBACK_HOURS', 96) * 3_600_000, // ADR 10
       keyPurgeIntervalMs: num(env, 'KEY_PURGE_INTERVAL_MS', 3_600_000),
       orderListLimit: num(env, 'ORDER_LIST_LIMIT', 200),
+    },
+    relay: {
+      workerId: str(env, 'WORKER_ID', `worker-${env.HOSTNAME ?? 'local'}-${process.pid}`),
+      replicas: num(env, 'WORKER_REPLICAS', 2), // 2 x 8 = 16 calls <= 20; 4 left for lookups (ADR 8)
+      concurrency: num(env, 'WORKER_CONCURRENCY', 8),
+      callTimeoutMs: num(env, 'WAREHOUSE_CALL_TIMEOUT_MS', 20_000), // above the 8 s latency; frees slots in an outage (ADR 12)
+      leaseMs: num(env, 'LEASE_MS', 60_000), // > call timeout + writes, 3x margin; a dead worker's order resumes within 1 min
+      retryBaseMs: num(env, 'RETRY_BASE_MS', 5_000), // full jitter: random in [min, min(max, base * 2^(n-1))]
+      retryMaxMs: num(env, 'RETRY_MAX_MS', 60_000),
+      retryMinMs: num(env, 'RETRY_MIN_MS', 1_000),
+      delayedRetryIntervalMs: num(env, 'DELAYED_RETRY_INTERVAL_MS', 60_000), // DELAYED: every minute while the circuit is closed
+      delayedSweepIntervalMs: num(env, 'DELAYED_SWEEP_INTERVAL_MS', 10_000), // flag set 10:00-10:10 after the clock starts
+      idlePollMs: num(env, 'WORKER_IDLE_POLL_MS', 5_000), // fallback look when idle; new work wakes slots via NOTIFY
+      idleMinRealMs: num(env, 'WORKER_IDLE_MIN_REAL_MS', 200), // ...but never more often than this in real time (fast segments)
+      circuitWindow: num(env, 'CIRCUIT_WINDOW', 20),
+      circuitMinCalls: num(env, 'CIRCUIT_MIN_CALLS', 10),
+      circuitFailureRatio: num(env, 'CIRCUIT_FAILURE_RATIO', 0.5), // normal 10%: P(>=50% of 20) ~ 7e-6
+      circuitConsecutiveTimeouts: num(env, 'CIRCUIT_CONSECUTIVE_TIMEOUTS', 5), // normal: ~3e-7 per sequence
+      circuitOpenMs: num(env, 'CIRCUIT_OPEN_MS', 30_000), // then half-open: one probe at a time per replica
+      lookupTimeoutMs: num(env, 'LOOKUP_TIMEOUT_MS', 20_000),
+      healthPort: num(env, 'WORKER_HEALTH_PORT', 8081), // internal: compose healthcheck (and metrics in Step 4)
     },
     warehouse: {
       latencyMs: num(env, 'WAREHOUSE_LATENCY_MS', 8000), // client: fixed in every test
@@ -223,6 +268,12 @@ export function loadConfig(env: Env = process.env, realNowForDefault?: () => num
       peakFullBatches: num(env, 'LOAD_PEAK_FULL_BATCHES', 2), // batches of exactly 50 in the last 15 min; the first at max lines
       correctionDelayMs: num(env, 'LOAD_CORRECTION_DELAY_MS', 30 * 60_000), // chain corrects a rejected order
       topUpsAfterDelayed: num(env, 'LOAD_TOPUPS_AFTER_DELAYED', 5), // genuine top-ups of orders delayed by the outage
+    },
+    customerService: {
+      startHour: num(env, 'CS_START_HOUR', 8), // client: customer service works 08:00-18:00
+      endHour: num(env, 'CS_END_HOUR', 18),
+      timezone: str(env, 'CS_TIMEZONE', 'Europe/Amsterdam'),
+      pollIntervalMs: num(env, 'CS_POLL_INTERVAL_MS', 5 * 60_000), // the actor looks at the HELD list this often
     },
     intakeUrl: str(env, 'INTAKE_URL', 'http://localhost:8080'),
     warehouseUrl: str(env, 'WAREHOUSE_URL', 'http://localhost:8090'),

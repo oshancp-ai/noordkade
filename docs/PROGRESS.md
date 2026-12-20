@@ -5,7 +5,8 @@
 | 0: Plan, requirements, ADR | done (`7a96949`) | n/a |
 | 1: Virtual clock and test harness | **done** (2026-12-18) | `evidence/step-1-2026-12-17-schedule.md`, `evidence/step-1-2026-12-18-done-check.md` |
 | 2: Intake (gate 2) | **done** (2026-12-18) | `evidence/step-2-2026-12-18-done-check.md` (+ tests log, latency JSON, intake-only reconcile report) |
-| 3: Relay (gate 1) | next | n/a |
+| 3: Relay (gate 1) | **done** (2026-12-20) | `evidence/step-3-2026-12-20-done-check.md`, `evidence/step-3-2026-12-20-replays.md` (+ 2 reconcile reports, 2 run summaries, tests log) |
+| 4: Detection | next | n/a |
 
 ## Step 1: what was built
 - **Toolchain:** Node 22.15.0 (`.nvmrc`), TypeScript 7.0.2, Vitest 5.1.2, Fastify 5.12.10,
@@ -107,15 +108,81 @@ Still open from Step 1:
   - idempotency_keys: about 400 B per key;
   - outbox: about 235 B per row.
 
-## Open issues / carried into Step 3
-1. **The relay sets `delayed_at`** at `DELAYED_AFTER_MS`. Until then, DELAYED is never shown.
-   Intake rule 5b already uses order age, not the flag.
-2. **Customer-service release and close of HELD orders** (release inserts the outbox row in the
-   same transaction), and the ops commands (list or replay DELAYED, lookup).
-3. **Re-measure "intake unaffected by a slow or hanging warehouse"** with the relay running.
+## Step 2 open issues (status after Step 3)
+1. **Resolved in Step 3:** the relay sets `delayed_at` (the sweep in `src/worker/delayed.ts`).
+2. **Resolved in Step 3:** customer-service release and close of HELD orders, and the ops commands.
+3. **Still open (Step 5):** re-measure "intake unaffected by a slow or hanging warehouse" with the relay running.
 4. **Wrong `accepted_at` order between racing identical requests.** `now` is read before the
    advisory lock is taken, so of two such requests, the one that waited for the lock can get the
    earlier `accepted_at`. The rules still decide correctly, as the race tests show. Move the clock
    read after the lock if exact ordering is ever needed.
 5. **Pino's `time` field is real time.** Adding the virtual time to log lines belongs with Step 4
    (observability).
+
+## Step 3: what was built
+- **Decisions agreed 2026-12-18**, recorded in PLAN.md, REQUIREMENTS.md §5, the ADR and CLAUDE.md:
+  - a released HELD order's clock (DELAYED, age) starts at `released_at`; the hold rule still
+    uses `accepted_at`;
+  - a minimal customer-service actor now (`tools/csactor`);
+  - the Step 3 runs use the `replay` schedule (day 2 16:00–17:30 at speed 10).
+- **`0002_relay.sql`:** `orders.released_at`; `outbox.priority_at`, `done_at` and `last_outcome`;
+  the due index over open rows; lease and in-flight indexes. Finished outbox rows are kept.
+- **`src/worker`:**
+  - `store.ts` claims with `FOR UPDATE SKIP LOCKED` and a lease, oldest `priority_at` first. A
+    retry is only recorded by the lease owner; a success is recorded whoever owns it;
+  - `warehouse-client.ts` sends the stored lines unchanged, and does lookup;
+  - `backoff.ts` (full jitter) and `circuit.ts` (per replica, half-open probes);
+  - `relay.ts`: 8 slot loops per replica, LISTEN/NOTIFY wake-up, a fallback poll, 429 →
+    Retry-After plus a warning;
+  - `delayed.ts`: the DELAYED sweep;
+  - `main.ts`: a `/health` endpoint on :8081 showing the circuit state.
+- **Intake:** `POST /cs/orders/:orderNo/release|close` (row lock; 409 if the order is not HELD).
+  A release inserts the outbox row in the same transaction. The CS list shows `clientRef`.
+- **Tools:**
+  - `npm run ops` (DELAYED list and replay; HELD list, release and close; lookup);
+  - `npm run csactor`;
+  - `tools/run/replay.sh <share>`;
+  - `npm run run:summary`.
+- **Compose:** a `worker` service with 2 replicas. Postgres runs with `max_connections=300`.
+- **Simulator:** reports `peakInFlight`, so the 16-call budget can be checked.
+- **Tests:** 225 in total (32 new in `test/worker`).
+
+## Measured numbers (Step 3; for the ADR / COST.md / later steps)
+- **Replays without the outage (`replay` schedule):** both reconciled OK 7,065 of 7,065, with 6,955
+  FULFILLED and 84 FAILED. Each took about 53 real minutes.
+- **Warehouse calls per order:** 1.115 (7,852 calls for 7,039 orders) at both shares. At most
+  4 calls per order at share 0, and 6 at share 1.
+- **Fulfilment time from acceptance (virtual):**
+  - p50 9.1 s, p95 30.6 s, p99 36–37 s, max 79–82 s;
+  - no order reached 10 minutes (0 DELAYED).
+- **Share 1:** 198 retries got a 409, and 212 late records were no-ops. In both cases there was
+  one record per order.
+- **Client timeouts caused only by compression:** 1, a relay call at night speed 600; the retry
+  got 409. No client timeout and no 503.
+- **Database connections at runtime:** 46, made up of intake 20 plus 2 workers × (12 pool + 1
+  LISTEN). That is under the default of 100. The limit of 300 is only for running the parallel test
+  databases alongside the stack.
+- **Database size after a full replay** (7,039 orders, 315,377 lines at 44.8 per order;
+  including indexes):
+  - orders: about 493 B per order;
+  - order_lines: about 118 B per line;
+  - outbox (finished rows kept): about 169 B per row;
+  - idempotency_keys: about 797 B per key (only 2,210 keys, so indexes dominate).
+
+## Open issues / carried into Step 4 and Step 5
+1. **Step 4 metrics and alerts:**
+   - circuit state per replica: it is in `/health` today, but there is no metric;
+   - a 429 counter: today there is only a warning log;
+   - the DELAYED count, the oldest unconfirmed age measured from
+     `coalesce(released_at, accepted_at)`, and calls per order.
+2. **Step 4: pino's `time` field is still real time.** Add virtual time to log lines (Step 2 issue 5).
+3. **Step 5: DELAYED, HELD, the customer-service actor and the circuit have only run in tests.**
+   The no-outage replays never triggered them. The certification runs with the 20-minute outage
+   must show them in real runs, including the actor releasing top-ups and closing re-entries.
+4. **Step 5: compression-only timeouts.** At night speed 600, a 20 s virtual call timeout is
+   33 ms in real time, so a few relay timeouts and 409s are expected. They are harmless (same
+   order number), but count them and report them separately.
+5. **The circuit is per replica, in memory** (ADR 8). After a restart a replica starts closed and
+   re-learns from its own calls.
+6. **Still open from Step 2:** issue 3 (intake latency during a hanging warehouse with the relay
+   running) and issue 4 (`accepted_at` order between racing identical requests).

@@ -106,6 +106,8 @@ must show the numbers.
 - Retailers phone when an order has no fulfilled status 15 minutes after we accepted it. For a
   tablet replay the 15 minutes run from when it reaches us. "Before a customer notices" = within
   that window. Thresholds and what pages at night are our call, justified against it.
+  Our reading (2026-12-18): an order HELD for customer service was visibly "on hold" until a person
+  released it, so for a released order the window runs from its release.
 
 ## 6. Test, retention and cost requirements
 ### Replay

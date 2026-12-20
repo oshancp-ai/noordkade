@@ -96,11 +96,16 @@ open, only half-open probes are sent. When it closes, DELAYED orders become due 
 | `WAREHOUSE_OUTAGE_START` / `_MINUTES` | day-2 16:40 / 20 | A1; outage = hang, lookup down, nothing recorded |
 | `WAREHOUSE_CALL_TIMEOUT_MS` | 20000 | Above 8 s so slow is not failed; bounds slot time in an outage |
 | `WORKER_REPLICAS` / `WORKER_CONCURRENCY` | 2 / 8 | 16 calls ≤ 20 |
-| `RETRY_BASE_MS` / `RETRY_MAX_MS` | decide in Step 3 | Exponential backoff with full jitter |
+| `RETRY_BASE_MS` / `RETRY_MAX_MS` | 5000 / 60000 (floor `RETRY_MIN_MS` 1000) | Full jitter: random in [1 s, min(max, base × 2^(n−1))]; 3 failures in a row (p ≈ 0.001) still settle in ~2.5 min, under the 5-min page |
 | `DELAYED_AFTER_MS` | 600000 | 10 min, before customers phone at 15 |
-| `DELAYED_RETRY_INTERVAL_MS` | decide in Step 3 | Slow retry while circuit closed; probes while open |
-| `LEASE_MS` | decide in Step 3 | Must exceed call timeout |
-| `CIRCUIT_*` | decide in Step 3 | Show numbers in ADR |
+| `DELAYED_RETRY_INTERVAL_MS` | 60000 | Slow retry while circuit closed; probes while open |
+| `DELAYED_SWEEP_INTERVAL_MS` | 10000 | DELAYED flag set 10:00–10:10 after the order's clock starts |
+| `LEASE_MS` | 60000 | > 20 s call timeout + writes, 3× margin; a dead worker's order resumes within 1 min |
+| `CIRCUIT_WINDOW` / `_MIN_CALLS` / `_FAILURE_RATIO` | 20 / 10 / 0.5 | Normal 10%: P(≥ 50% of 20 fail) ≈ 7×10⁻⁶ per window |
+| `CIRCUIT_CONSECUTIVE_TIMEOUTS` | 5 | Normal ≈ 3×10⁻⁷ per sequence; an outage trips it ~20 s in |
+| `CIRCUIT_OPEN_MS` | 30000 | Then half-open: one probe at a time per replica; success closes (DELAYED due now) |
+| `WORKER_IDLE_POLL_MS` / `WORKER_IDLE_MIN_REAL_MS` | 5000 / 200 | Idle slots wake on NOTIFY from intake; this is the fallback poll, never faster than 200 ms real |
+| `CS_START_HOUR` / `CS_END_HOUR` / `CS_POLL_INTERVAL_MS` | 8 / 18 / 300000 | Customer-service hours; scripted actor in automated runs |
 | `REP_KEY_RETENTION_HOURS` | 96 | 3-day tablet replay + 1 day margin |
 | `CHAIN_KEY_RETENTION` | while the order is online (13 months) | Manual resends have no time limit; PO unique per retailer |
 | `IDENTICAL_WINDOW_MS` | 600000 | 10-minute rule |
@@ -194,7 +199,8 @@ Done-check (tests)
 Tasks
 - Claim outbox work with `FOR UPDATE SKIP LOCKED` and a lease; expired leases are reclaimed.
 - Warehouse relay rules and concurrency budget as above; at least 2 replicas.
-- DELAYED flag at 10 min (status text changes; retries continue).
+- DELAYED flag at 10 min (status text changes; retries continue). The clock starts at acceptance,
+  or at release for a released HELD order (`released_at`; agreed 2026-12-18): it waited visibly.
 - HELD orders are never claimed. Customer service release → accepted; close → CLOSED_DUPLICATE.
 - Ops commands: list DELAYED, force replay of DELAYED (sets them due now; the relay sends them
   within the budget), lookup one order (diagnostics).

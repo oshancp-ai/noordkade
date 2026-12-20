@@ -1,4 +1,4 @@
-# Local stack: postgres, warehouse-sim, intake. Every Node service reads the same RUN_SCHEDULE / RUN_REAL_START so all
+# Local stack: postgres, warehouse-sim, intake, worker (2 replicas). Every Node service reads the same RUN_SCHEDULE / RUN_REAL_START so all
 # processes share one virtual clock (containers share the host's real clock).
 #   Real time:      docker compose up -d
 #   Scheduled run:  RUN_SCHEDULE=certification RUN_REAL_START=<ISO, a few seconds ahead> RUN_ID=<id> docker compose up -d
@@ -11,6 +11,9 @@ x-clock-env: &clock-env
 services:
   postgres:
     image: postgres:18.1-alpine
+    # Room for intake (DB_POOL_SIZE 20), 2 workers (12 + LISTEN each), tools, and parallel test
+    # files that each create their own database and pool.
+    command: ["postgres", "-c", "max_connections=300"]
     environment:
       POSTGRES_USER: noordkade
       POSTGRES_PASSWORD: noordkade # local Docker only
@@ -73,6 +76,39 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  worker:
+    build: .
+    command: ["node", "--import", "tsx", "src/worker/main.ts"]
+    deploy:
+      replicas: 2 # WORKER_REPLICAS: 2 x WORKER_CONCURRENCY 8 = 16 calls <= 20 (ADR 8)
+    environment:
+      <<: *clock-env
+      DATABASE_URL: postgres://noordkade:noordkade@postgres:5432/noordkade
+      WAREHOUSE_URL: http://warehouse-sim:8090
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-}
+      WAREHOUSE_CALL_TIMEOUT_MS: ${WAREHOUSE_CALL_TIMEOUT_MS:-}
+      LEASE_MS: ${LEASE_MS:-}
+      RETRY_BASE_MS: ${RETRY_BASE_MS:-}
+      RETRY_MAX_MS: ${RETRY_MAX_MS:-}
+      DELAYED_AFTER_MS: ${DELAYED_AFTER_MS:-}
+      DELAYED_RETRY_INTERVAL_MS: ${DELAYED_RETRY_INTERVAL_MS:-}
+      CIRCUIT_FAILURE_RATIO: ${CIRCUIT_FAILURE_RATIO:-}
+      CIRCUIT_CONSECUTIVE_TIMEOUTS: ${CIRCUIT_CONSECUTIVE_TIMEOUTS:-}
+      CIRCUIT_OPEN_MS: ${CIRCUIT_OPEN_MS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      intake:
+        condition: service_healthy
+      warehouse-sim:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
       interval: 2s
       timeout: 3s
       retries: 30

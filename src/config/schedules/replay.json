@@ -1,0 +1,19 @@
+{
+  "name": "replay-step3-2026-12-20",
+  "segments": [
+    { "from": "2026-12-30T06:00:00+01:00", "to": "2026-12-30T07:00:00+01:00", "speed": 120, "note": "day 1 before trading" },
+    { "from": "2026-12-30T07:00:00+01:00", "to": "2026-12-30T19:00:00+01:00", "speed": 60, "note": "day 1 trading" },
+    { "from": "2026-12-30T19:00:00+01:00", "to": "2026-12-31T07:00:00+01:00", "speed": 600, "note": "night 1" },
+    { "from": "2026-12-31T07:00:00+01:00", "to": "2026-12-31T16:00:00+01:00", "speed": 60, "note": "day 2 before the peak hour" },
+    { "from": "2026-12-31T16:00:00+01:00", "to": "2026-12-31T17:30:00+01:00", "speed": 10, "note": "peak hour and after, compressed x10 (Step 3: no outage, no detection timing measured; certification runs use speed 1)" },
+    { "from": "2026-12-31T17:30:00+01:00", "to": "2026-12-31T19:00:00+01:00", "speed": 60, "note": "day 2 after the peak" },
+    { "from": "2026-12-31T19:00:00+01:00", "to": "2027-01-01T07:00:00+01:00", "speed": 600, "note": "night 2" },
+    { "from": "2027-01-01T07:00:00+01:00", "to": "2027-01-01T19:00:00+01:00", "speed": 120, "note": "tail day 3: tablet replays, chain manual resends (A9), customer service" },
+    { "from": "2027-01-01T19:00:00+01:00", "to": "2027-01-02T07:00:00+01:00", "speed": 600, "note": "night 3" },
+    { "from": "2027-01-02T07:00:00+01:00", "to": "2027-01-02T19:00:00+01:00", "speed": 120, "note": "tail day 4" },
+    { "from": "2027-01-02T19:00:00+01:00", "to": "2027-01-03T07:00:00+01:00", "speed": 600, "note": "night 4" },
+    { "from": "2027-01-03T07:00:00+01:00", "to": "2027-01-03T19:00:00+01:00", "speed": 120, "note": "tail day 5: last tablet replays (3 days after day-2 creation)" },
+    { "from": "2027-01-03T19:00:00+01:00", "to": "2027-01-04T07:00:00+01:00", "speed": 600, "note": "night 5" },
+    { "from": "2027-01-04T07:00:00+01:00", "speed": 120, "note": "tail day 6: customer service decides the last HELD orders; run ends when the load generator is done" }
+  ]
+}

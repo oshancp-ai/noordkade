@@ -1,7 +1,7 @@
 # ADR 0001 — Order intake architecture
 
 Status: Draft — requirements final; numbers marked "estimate" are replaced with measured values in Step 6
-Last updated: 2026-12-18
+Last updated: 2026-12-20
 
 ## Context
 Quarter end triples volume (~7,000 orders in two days, 900 in the busiest hour, ~300 of them in
@@ -61,7 +61,7 @@ Throughput is modest; the hard problems are unknown outcomes and people re-enter
     Rejected alternatives: merging (a genuine top-up never goes through), rejecting (reads as
     failed and invites another re-entry), hold without a lookback (misses late tablet re-entries).
 11. **Thresholds from the 15-minute window** (from our acceptance; for tablet replays, from when
-    they reach us). Page when the circuit is open > 1 min or the oldest unconfirmed order is
+    they reach us; for a released HELD order, from its release, since it was visibly on hold). Page when the circuit is open > 1 min or the oldest unconfirmed order is
     > 5 min old; DELAYED status at 10 min; customers would phone at 15. Normal peak behaviour
     (8 s calls, 10% failures, retries) confirms orders in well under 5 min, so these do not fire
     on an ordinary quarter end.
@@ -74,6 +74,20 @@ Throughput is modest; the hard problems are unknown outcomes and people re-enter
     incidents and customer queries are investigated within days, and the order history itself
     lives in the database. Metrics 400 days: compare each quarter end with the same quarter last
     year; metrics carry no order IDs, so this stays cheap. All data in eu-central-1 (EU residency).
+
+## Relay numbers (decided in Step 3)
+- Call timeout 20 s; lease 60 s (call + writes with 3× margin, so a slow write never causes a
+  double claim; a dead worker's order resumes within 1 min, inside the 10-min DELAYED threshold).
+- Retry after 503 or timeout: full jitter in [1 s, min(60 s, 5 s × 2^(n−1))]. Three failures in a
+  row (p ≈ 0.001) settle in ~2.5 min, under the 5-min page. DELAYED orders: every 60 s while the
+  circuit is closed.
+- Circuit per replica: opens at ≥ 50% failures over the last 20 calls (min 10) or 5 consecutive
+  timeouts. At the normal 10% (half timeouts) these happen with probability ≈ 7×10⁻⁶ per window
+  and ≈ 3×10⁻⁷ per sequence; in an outage the first wave of hung calls opens it ~20 s in. Open
+  30 s, then one probe at a time; a successful probe closes it and makes DELAYED orders due now.
+  429 is not counted: the slot waits Retry-After and a warning is logged.
+- Oldest first (accepted or released time). Finished outbox rows are kept (calls per order are
+  measured from them).
 
 ## Capacity and backlog numbers (estimates; measured in Steps 3–5)
 - Average warehouse slot time per attempt ≈ 0.9 × 8 s + 0.05 × 20 s (timeout) + 0.05 × ~0 s
@@ -123,6 +137,8 @@ retailer ID identifies one outlet (A7).
 - Correctness rests on the warehouse answering 409 for known order numbers (confirmed by client).
 - The outbox is the relay's work queue (attempts, next attempt, lease). A HELD order has no outbox
   row, so the relay cannot send it; releasing it adds the row in the same transaction.
+- Customer service decides HELD orders (release → sent, clock restarts; close → CLOSED_DUPLICATE);
+  in automated runs a scripted actor stands in for the phone call, deciding from the ledger.
 - Customer service gains a HELD list beside FAILED and a read-only DELAYED list; operations owns
   the outage runbook.
 - Cost is hosting only: compute sized for the peak, Postgres including 13 months of orders and

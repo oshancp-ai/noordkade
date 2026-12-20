@@ -8,6 +8,7 @@ export interface OrderRow {
   retailer_id: string;
   rep_id: string | null;
   client_key: string | null;
+  client_ref: string | null;
   state: string;
   accepted_at: Date;
   delayed_at: Date | null;
@@ -30,7 +31,7 @@ export interface OrderView {
 }
 
 export const ORDER_COLUMNS =
-  'order_no, source, retailer_id, rep_id, client_key, state, accepted_at, delayed_at, fulfilled_at, held_of, failure_code, failure_text';
+  'order_no, source, retailer_id, rep_id, client_key, client_ref, state, accepted_at, delayed_at, fulfilled_at, held_of, failure_code, failure_text';
 
 export function toView(r: OrderRow): OrderView {
   const state = apiState(r.state, r.delayed_at !== null);
@@ -79,5 +80,5 @@ export async function customerServiceList(db: Pool, list: CsList, source: string
     `SELECT ${ORDER_COLUMNS} FROM orders WHERE ${where}${sourceClause} ORDER BY accepted_at, order_no LIMIT $1`,
     params,
   );
-  return rows.map((r) => ({ ...toView(r), repId: r.rep_id, clientKey: r.client_key }));
+  return rows.map((r) => ({ ...toView(r), repId: r.rep_id, clientKey: r.client_key, clientRef: r.client_ref }));
 }

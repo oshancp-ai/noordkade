@@ -80,8 +80,14 @@ What the app and portal list. Exactly one of the two parameters, else `400`.
 
 ## GET /cs/orders?state=FAILED|HELD|DELAYED[&source=rep|portal|chain]
 Customer-service work lists, oldest first: `200 { "orders": [ <as GET /orders/:orderNo>, plus
-"repId", "clientKey" ] }`. DELAYED is read-only (for answering calls). Releasing or closing a
-HELD order comes with the relay (Step 3).
+"repId", "clientKey" ] }`. DELAYED is read-only (for answering calls).
+
+## POST /cs/orders/:orderNo/release and POST /cs/orders/:orderNo/close
+Customer service decides a HELD order after phoning the rep or retailer.
+- `release`: the order is sent after all (`ACCEPTED`; its 10-minute DELAYED clock starts now).
+- `close`: a repeat of `heldOf`, which is being delivered (`CLOSED_DUPLICATE`; never sent).
+`200 <as GET /orders/:orderNo>`; `409 { "error": "NOT_HELD" }` if the order is not HELD (e.g. it
+was already decided: a release racing a close has one winner); `404` for an unknown number.
 
 ## GET /health
 `200 { "status": "ok" }` when the database answers, else `503`.

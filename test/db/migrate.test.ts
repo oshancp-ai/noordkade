@@ -25,6 +25,6 @@ describe('migrations', () => {
   it('running again changes nothing', async () => {
     expect(await migrate(db.url)).toEqual([]);
     const { rows } = await db.pool.query('SELECT version FROM schema_migrations');
-    expect(rows).toHaveLength(1);
+    expect(rows).toHaveLength(2); // 0001_init, 0002_relay
   });
 });
