@@ -32,7 +32,7 @@ export interface SubmitSettings extends RuleSettings {
 export type SubmitResult =
   | { kind: 'accepted' | 'held' | 'merged' | 'stored'; order: OrderView; rule?: string }
   | { kind: 'conflict'; orderNo: string | null; reasons: string[] }
-  | { kind: 'rejected'; reasons: string[]; stored: boolean };
+  | { kind: 'rejected'; reasons: string[]; stored: boolean; known?: true };
 
 /** Hook for tests only: throw inside the transaction, just before commit. */
 export type BeforeCommit = (input: OrderInput) => void | Promise<void>;
@@ -90,7 +90,7 @@ async function storedOutcome(client: PoolClient, key: string, payloadHash: strin
       reasons: [`${what} with different contents${stored.order_no ? ` (order ${stored.order_no})` : ''}`],
     };
   }
-  if (stored.outcome === 'rejected') return { kind: 'rejected', reasons: stored.reasons ?? [], stored: true };
+  if (stored.outcome === 'rejected') return { kind: 'rejected', reasons: stored.reasons ?? [], stored: true, known: true };
   const order = await getOrder(client, stored.order_no!);
   if (!order) throw new Error(`idempotency key points at missing order ${stored.order_no}`);
   return { kind: 'stored', order };

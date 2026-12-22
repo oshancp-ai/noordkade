@@ -1,0 +1,107 @@
+# Shared parts of the scripted runs (replay.sh, peak.sh). Source after setting RUN_ID,
+# RUN_SCHEDULE and the WAREHOUSE_* variables. Needs: docker compose, node/npm on PATH.
+DB_URL=postgres://noordkade:noordkade@localhost:5432/noordkade
+OUT=docs/evidence
+DAY="$(date +%F)"
+mkdir -p "runs/$RUN_ID"
+LOG="runs/$RUN_ID/run.log"
+say() { echo "[$(date +%T)] $*" | tee -a "$LOG"; }
+
+# Empty the order tables and restart the given services on a clock that starts in 60 s.
+# WARNING: empties the orders/outbox/keys tables of the local Compose Postgres.
+start_stack() {
+  docker compose build >>"$LOG" 2>&1 # images always match the code under test
+  docker compose stop worker intake >/dev/null
+  docker compose exec -T postgres psql -q -U noordkade -d noordkade -c "TRUNCATE idempotency_keys, outbox, order_lines, orders" >>"$LOG"
+  RUN_REAL_START="$(node -e 'console.log(new Date(Date.now() + 60000).toISOString())')"
+  export RUN_REAL_START
+  say "RUN_REAL_START=$RUN_REAL_START"
+  docker compose up -d --force-recreate --wait "$@" >>"$LOG" 2>&1
+  say "stack up: $(docker compose ps --format '{{.Name}}={{.Status}}' | tr '\n' ' ')"
+}
+
+# Background helpers run in their own process group (setsid), so stopping one stops npm, tsx and
+# node together. (Killing only npm's PID left actors running after the Step 3 runs.)
+CS_PID=""
+LG_PID=""
+WD_PID=""
+stop_group() { [ -n "$1" ] && kill -TERM -- "-$1" 2>/dev/null || true; }
+cleanup() {
+  stop_group "$CS_PID"
+  stop_group "$LG_PID"
+  [ -n "$WD_PID" ] && kill "$WD_PID" 2>/dev/null || true
+}
+trap cleanup EXIT
+
+start_csactor() {
+  setsid npm run -s csactor >"runs/$RUN_ID/csactor.log" 2>&1 &
+  CS_PID=$!
+}
+
+# Run the load generator (args passed through) in its own group and wait for it. If the
+# watchdog sees a suspend, the run is aborted and marked INVALID.
+run_loadgen() {
+  setsid npm run -s loadgen -- "$@" >"runs/$RUN_ID/loadgen.log" 2>&1 &
+  LG_PID=$!
+  wait "$LG_PID"
+}
+
+abort_run() {
+  say "ABORT: $1"
+  echo "$1" >"runs/$RUN_ID/INVALID"
+  cleanup
+  exit 3
+}
+
+# Watchdog: `sleep` does not count time suspended, wall-clock time does. A wall-clock step much
+# larger than the sleep means the machine was suspended (or the clock was set): the shared
+# virtual clock has jumped, so the run is no longer valid.
+start_watchdog() {
+  local main=$$
+  (
+    last=$(date +%s)
+    while sleep 5; do
+      now=$(date +%s)
+      if [ $((now - last)) -gt 30 ]; then
+        echo "$((now - last))" >"runs/$RUN_ID/.clock-jump"
+        kill -USR1 "$main"
+        exit 0
+      fi
+      last=$now
+    done
+  ) &
+  WD_PID=$!
+  trap 'abort_run "real time jumped $(cat "runs/$RUN_ID/.clock-jump" 2>/dev/null) s between two 5 s checks (suspend?): the shared clock is broken"' USR1
+}
+
+open_orders() {
+  docker compose exec -T postgres psql -At -U noordkade -d noordkade \
+    -c "SELECT count(*) FROM orders WHERE state IN ('RECEIVED','SUBMITTING','RETRY_WAIT','HELD')"
+}
+
+# Wait (10 s steps, at most $1 steps) until no order is open.
+wait_until_settled() {
+  local n
+  for i in $(seq 1 "$1"); do
+    n="$(open_orders)"
+    [ "$n" = "0" ] && break
+    [ $((i % 6)) = 1 ] && say "waiting: $n order(s) still open"
+    sleep 10
+  done
+  say "open orders at the end: $(open_orders)"
+}
+
+save_circuit_events() {
+  docker compose logs worker --no-log-prefix 2>/dev/null | grep -E '"msg":"circuit (open|half-open|closed)"' >"runs/$RUN_ID/circuit-events.jsonl" || true
+  say "circuit transitions: $(wc -l <"runs/$RUN_ID/circuit-events.jsonl")"
+}
+
+# reconcile <report path>; sets RC to the reconciler's exit code.
+reconcile() {
+  set +e
+  npm run -s reconcile -- --ledger "runs/$RUN_ID/ledger.jsonl" --db-url "$DB_URL" --sim-url http://localhost:8090 \
+    --out "$1" | tee "runs/$RUN_ID/reconcile.txt"
+  RC=${PIPESTATUS[0]}
+  set -e
+  say "reconciler exit code: $RC"
+}

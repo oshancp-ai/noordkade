@@ -1,0 +1,18 @@
+
+> noordkade-order-intake@0.1.0 test:alerts
+> docker run --rm -v "$PWD/ops:/ops:ro" --entrypoint /bin/sh prom/prometheus:v3.17.0 -c "promtool check rules /ops/prometheus/alerts.yml && promtool test rules /ops/prometheus/alerts.test.yml" && docker run --rm -v "$PWD/ops:/ops:ro" --entrypoint amtool prom/alertmanager:v0.35.1 check-config /ops/alertmanager/alertmanager.yml
+
+Checking /ops/prometheus/alerts.yml
+  SUCCESS: 13 rules found
+
+Processing test file: /ops/prometheus/alerts.test.yml
+  SUCCESS
+
+Checking '/ops/alertmanager/alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 2 receivers
+ - 0 templates
+

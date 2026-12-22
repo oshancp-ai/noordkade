@@ -9,7 +9,24 @@ import type { Pool } from '../db/pool.ts';
 import { nextAttemptDelay } from './backoff.ts';
 import { Circuit, type Transition } from './circuit.ts';
 import { claimNext, makeDelayedDue, nextDueAt, recordFailed, recordFulfilled, recordRetry, type Claimed } from './store.ts';
+import { noRelayMetrics, type AnswerClass, type RelayMetrics } from '../metrics/relay.ts';
 import { classOf, outcomeLabel, sendOrder, type CallResult } from './warehouse-client.ts';
+
+/** The metric class of a warehouse answer (bounded label set). */
+export function answerClass(r: CallResult): AnswerClass {
+  switch (r.kind) {
+    case 'success':
+      return r.status === 409 ? '409' : '2xx';
+    case 'rejected':
+      return '422';
+    case 'unavailable':
+      return '503'; // 503, another 5xx, or no connection: quick, not recorded
+    case 'timeout':
+      return 'timeout';
+    case 'too-many':
+      return '429';
+  }
+}
 
 export interface RelayLog {
   info: (o: object, m: string) => void;
@@ -28,6 +45,7 @@ export interface RelayDeps {
   random?: () => number;
   /** Seen by tests: every warehouse answer. */
   onCall?: (orderNo: string, result: CallResult) => void;
+  metrics?: RelayMetrics;
 }
 
 export class Relay {
@@ -38,9 +56,11 @@ export class Relay {
   private slots: Promise<void>[] = [];
   private listener: pg.Client | null = null;
   private readonly random: () => number;
+  private readonly metrics: RelayMetrics;
 
   constructor(private readonly d: RelayDeps) {
     this.random = d.random ?? Math.random;
+    this.metrics = d.metrics ?? noRelayMetrics;
     this.circuit = new Circuit(d.cfg, (t) => this.onCircuit(t));
   }
 
@@ -126,7 +146,14 @@ export class Relay {
     }
 
     const log = { orderNo: job.orderNo, clientKey: job.clientKey, clientRef: job.clientRef, attempt: job.attempts, probe: gate.probe || undefined };
-    const result = await sendOrder(this.d.warehouseUrl, { orderNo: job.orderNo, retailerId: job.retailerId, lines: job.lines }, clock, cfg.callTimeoutMs, this.stopCtl.signal);
+    const startedAt = clock.now();
+    this.metrics.callStarted();
+    let result: CallResult | undefined;
+    try {
+      result = await sendOrder(this.d.warehouseUrl, { orderNo: job.orderNo, retailerId: job.retailerId, lines: job.lines }, clock, cfg.callTimeoutMs, this.stopCtl.signal);
+    } finally {
+      this.metrics.callEnded(result ? answerClass(result) : '503', (clock.now() - startedAt) / 1000);
+    }
     if (this.stopped) return; // shutting down: the lease expires and another slot retries
     const at = clock.now();
     this.circuit.record(classOf(result), at, gate.probe);
@@ -135,11 +162,11 @@ export class Relay {
 
     switch (result.kind) {
       case 'success':
-        await recordFulfilled(pool, job.orderNo, at, outcome);
+        if (await recordFulfilled(pool, job.orderNo, at, outcome)) this.metrics.finished('FULFILLED');
         this.d.log.info({ ...log, outcome }, 'order fulfilled');
         return;
       case 'rejected':
-        await recordFailed(pool, job.orderNo, at, result.code, result.text);
+        if (await recordFailed(pool, job.orderNo, at, result.code, result.text)) this.metrics.finished('FAILED');
         this.d.log.info({ ...log, outcome, failureCode: result.code }, 'order failed: rejected by the warehouse');
         return;
       case 'too-many': {
@@ -160,6 +187,7 @@ export class Relay {
   }
 
   private onCircuit(t: Transition): void {
+    this.metrics.circuit(t.to);
     const level = t.to === 'open' ? 'warn' : 'info';
     this.d.log[level]({ circuit: t.to, from: t.from, reason: t.reason, workerId: this.d.cfg.workerId }, `circuit ${t.to}`);
     if (t.to === 'closed') {

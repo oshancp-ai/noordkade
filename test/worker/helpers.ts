@@ -3,6 +3,9 @@
 import { loadConfig, type Config, type RelayConfig, type WarehouseConfig } from '../../src/config/index.ts';
 import { buildIntake, type IntakeApp } from '../../src/intake/app.ts';
 import { Relay } from '../../src/worker/relay.ts';
+import { newRegistry, type Registry } from '../../src/metrics/registry.ts';
+import { relayMetrics } from '../../src/metrics/relay.ts';
+import { parseMetrics, type Sample } from '../metrics/parse.ts';
 import type { CallResult } from '../../src/worker/warehouse-client.ts';
 import type { Fault } from '../../sim/warehouse/behaviour.ts';
 import { createTestDb, type TestDb } from '../db/helpers.ts';
@@ -22,6 +25,10 @@ export interface RelayHarness {
   logs: LogEntry[];
   calls: Array<{ orderNo: string; result: CallResult; at: number }>;
   relays: Relay[];
+  /** One metrics registry per started relay, in start order; plus intake's. */
+  registries: Registry[];
+  relayMetrics: (index: number) => Promise<Sample[]>;
+  intakeMetrics: () => Promise<Sample[]>;
   startRelay: (over?: Partial<RelayConfig>) => Promise<Relay>;
   order: (retailerId: string, opts?: { lines?: unknown[]; source?: 'portal' | 'rep'; tabletOrderId?: string }) => Promise<{ orderNo: string; state: string }>;
   state: (orderNo: string) => Promise<{ state: string; delayed_at: Date | null; failure_code: string | null; fulfilled_at: Date | null }>;
@@ -39,7 +46,8 @@ export async function startRelayHarness(opts: {
   const db = await createTestDb(40);
   const sim = await startSim({ speed: opts.speed ?? 100, ...(opts.warehouse ? { warehouse: opts.warehouse } : {}), ...(opts.faultOverride ? { faultOverride: opts.faultOverride } : {}) });
   const config = loadConfig({});
-  const intake = buildIntake({ config, pool: db.pool, clock: sim.clock });
+  const intakeRegistry = newRegistry();
+  const intake = buildIntake({ config, pool: db.pool, clock: sim.clock, registry: intakeRegistry });
   await intake.ready();
   const logs: LogEntry[] = [];
   const log = {
@@ -49,6 +57,7 @@ export async function startRelayHarness(opts: {
   };
   const calls: RelayHarness['calls'] = [];
   const relays: Relay[] = [];
+  const registries: Registry[] = [];
   let n = 0;
 
   const h: RelayHarness = {
@@ -59,11 +68,21 @@ export async function startRelayHarness(opts: {
     logs,
     calls,
     relays,
+    registries,
+    relayMetrics: async (index) => parseMetrics(await registries[index]!.metrics()),
+    intakeMetrics: async () => {
+      const res = await intake.inject({ method: 'GET', url: '/metrics' });
+      return parseMetrics(res.body);
+    },
     startRelay: async (over = {}) => {
+      const cfg = { ...config.relay, workerId: `test-worker-${++n}`, ...over };
+      const registry = newRegistry();
+      registries.push(registry);
       const relay = new Relay({
+        metrics: relayMetrics(registry, cfg.concurrency),
         pool: db.pool,
         clock: sim.clock,
-        cfg: { ...config.relay, workerId: `test-worker-${++n}`, ...over },
+        cfg,
         warehouseUrl: sim.url,
         log,
         listenUrl: db.url,

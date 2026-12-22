@@ -1,0 +1,206 @@
+# promtool unit tests for the generated rules (alerts.yml), with synthetic series.
+# Run: npm run test:alerts   (promtool from the pinned Prometheus image)
+rule_files:
+  - alerts.yml
+evaluation_interval: 5s
+
+tests:
+  # Circuit not closed (open or half-open) in a replica: 55 s does not page, 60 s does.
+  - interval: 5s
+    input_series:
+      - series: 'nk_circuit_state{instance="worker-a"}'
+        values: '0 2 2 2 2 2 2 1 1 2 2 2 2 2 2 2 2 2 2 2'
+      - series: 'nk_circuit_state{instance="worker-b"}'
+        values: '0x20'
+    alert_rule_test:
+      - eval_time: 60s
+        alertname: CircuitNotClosed
+        exp_alerts: []
+      - eval_time: 65s
+        alertname: CircuitNotClosed
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: "Warehouse circuit breaker open or half-open in a relay replica for 60 s: the warehouse is not answering"
+
+  # A circuit that closes again before 60 s never pages.
+  - interval: 5s
+    input_series:
+      - series: 'nk_circuit_state{instance="worker-a"}'
+        values: '0 2 2 2 2 2 2 2 2 0 0 0 0 0 0 0 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 95s
+        alertname: CircuitNotClosed
+        exp_alerts: []
+
+  # Oldest unconfirmed order over 5 minutes (virtual seconds) pages at once.
+  - interval: 5s
+    input_series:
+      - series: 'nk_oldest_unconfirmed_age_seconds{instance="intake"}'
+        values: '290 300 301'
+    alert_rule_test:
+      - eval_time: 5s
+        alertname: OldestUnconfirmedOrder
+        exp_alerts: []
+      - eval_time: 10s
+        alertname: OldestUnconfirmedOrder
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: "An accepted order is unconfirmed for more than 300 s (virtual); customers phone at 15 min"
+
+  # One DELAYED order pages; HELD never does.
+  - interval: 5s
+    input_series:
+      - series: 'nk_orders_open{instance="intake",state="DELAYED"}'
+        values: '0 1'
+      - series: 'nk_orders_open{instance="intake",state="HELD"}'
+        values: '7 9'
+    alert_rule_test:
+      - eval_time: 0s
+        alertname: OrdersDelayed
+        exp_alerts: []
+      - eval_time: 5s
+        alertname: OrdersDelayed
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: "Orders are shown DELAYED to reps and retailers"
+
+  # Intake p99 above 2 s pages only after 2 minutes; 5xx likewise.
+  - interval: 5s
+    input_series:
+      - series: 'nk_http_request_duration_seconds_bucket{instance="intake",route="/chain-batches",method="POST",le="1"}'
+        values: '0x60'
+      - series: 'nk_http_request_duration_seconds_bucket{instance="intake",route="/chain-batches",method="POST",le="5"}'
+        values: '0+10x60'
+      - series: 'nk_http_request_duration_seconds_bucket{instance="intake",route="/chain-batches",method="POST",le="+Inf"}'
+        values: '0+10x60'
+      - series: 'nk_http_requests_total{instance="intake",route="/orders",method="POST",code="503"}'
+        values: '0+1x60'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: IntakeSlow
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: IntakeSlow
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: "Intake p99 above 2 s for 120 s"
+      - eval_time: 2m
+        alertname: IntakeErrors
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: IntakeErrors
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: "Intake answers 5xx for 120 s: clients see errors"
+
+  # Invariant: any violation pages at once.
+  - interval: 5s
+    input_series:
+      - series: 'nk_invariant_violations{instance="intake",kind="open_without_outbox"}'
+        values: '0 1'
+      - series: 'nk_invariant_violations{instance="intake",kind="held_with_outbox"}'
+        values: '0 0'
+    alert_rule_test:
+      - eval_time: 5s
+        alertname: InvariantViolated
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: "An order is in no valid state (open without outbox row, HELD with one, or finished with one)"
+
+  # Normal 10% warehouse failures (half timeouts) do not warn; 25% does, while the circuit is closed.
+  - interval: 5s
+    input_series:
+      - series: 'nk_warehouse_answers_total{instance="worker-a",class="2xx"}'
+        values: '0+18x120'
+      - series: 'nk_warehouse_answers_total{instance="worker-a",class="503"}'
+        values: '0+1x120'
+      - series: 'nk_warehouse_answers_total{instance="worker-a",class="timeout"}'
+        values: '0+1x120'
+      - series: 'nk_warehouse_answers_total{instance="worker-a",class="429"}'
+        values: '0x120'
+      - series: 'nk_circuit_state{instance="worker-a"}'
+        values: '0x120'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: WarehouseFailuresAboveNormal
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: WarehouseTooManyRequests
+        exp_alerts: []
+  - interval: 5s
+    input_series:
+      - series: 'nk_warehouse_answers_total{instance="worker-a",class="2xx"}'
+        values: '0+6x120'
+      - series: 'nk_warehouse_answers_total{instance="worker-a",class="503"}'
+        values: '0+1x120'
+      - series: 'nk_warehouse_answers_total{instance="worker-a",class="timeout"}'
+        values: '0+1x120'
+      - series: 'nk_circuit_state{instance="worker-a"}'
+        values: '0x120'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: WarehouseFailuresAboveNormal
+        exp_alerts:
+          - exp_labels: { severity: warn }
+            exp_annotations:
+              summary: "Warehouse failures above 20% (normal 10%) while the circuit stayed closed"
+
+  # Just after an outage (circuit open in the window) the outage's timeouts do not warn.
+  - interval: 5s
+    input_series:
+      - series: 'nk_warehouse_answers_total{instance="worker-a",class="2xx"}'
+        values: '0+1x120'
+      - series: 'nk_warehouse_answers_total{instance="worker-a",class="timeout"}'
+        values: '0+1x120'
+      - series: 'nk_circuit_state{instance="worker-a"}'
+        values: '0x60 2x20 0x40'
+    alert_rule_test:
+      - eval_time: 9m
+        alertname: WarehouseFailuresAboveNormal
+        exp_alerts: []
+
+  # Any 429 warns (our budget is wrong); never pages.
+  - interval: 5s
+    input_series:
+      - series: 'nk_warehouse_answers_total{instance="worker-a",class="429"}'
+        values: '0 0 0 1 1 1'
+    alert_rule_test:
+      - eval_time: 25s
+        alertname: WarehouseTooManyRequests
+        exp_alerts:
+          - exp_labels: { severity: warn }
+            exp_annotations:
+              summary: "The warehouse answered 429: our concurrency budget is wrong"
+
+  # Known-key repeats: 3% normal does not warn; 30% does.
+  - interval: 1m
+    input_series:
+      - series: 'nk_intake_orders_total{instance="intake",source="rep",outcome="accepted"}'
+        values: '0+10x30'
+      - series: 'nk_intake_known_key_total{instance="intake",source="rep"}'
+        values: '0+0.3x30'
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: KnownKeyRepeatsHigh
+        exp_alerts: []
+  - interval: 1m
+    input_series:
+      - series: 'nk_intake_orders_total{instance="intake",source="rep",outcome="accepted"}'
+        values: '0+7x30'
+      - series: 'nk_intake_orders_total{instance="intake",source="rep",outcome="known"}'
+        values: '0+3x30'
+      - series: 'nk_intake_known_key_total{instance="intake",source="rep"}'
+        values: '0+3x30'
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: KnownKeyRepeatsHigh
+        exp_alerts:
+          - exp_labels: { severity: warn }
+            exp_annotations:
+              summary: "Repeats of known keys above 15% of keyed submissions: our answers may not reach clients"

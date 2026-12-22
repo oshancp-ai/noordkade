@@ -5,6 +5,7 @@
 import type { Clock } from '../clock/index.ts';
 import type { Pool } from '../db/pool.ts';
 import { withTransaction } from '../db/pool.ts';
+import { outcomeOf, type IntakeMetrics } from '../metrics/intake.ts';
 import { rejectChainOrder, submitOrder, type BeforeCommit, type SubmitResult, type SubmitSettings } from './submit.ts';
 import { runWithRetries } from './retry.ts';
 import { validateBatchEnvelope, validateChainOrder, type Limits } from './validate.ts';
@@ -27,6 +28,7 @@ export interface BatchDeps {
   internalRetries: number;
   log: { info: (o: object, m: string) => void; warn: (o: object, m: string) => void; error: (o: object, m: string) => void };
   beforeCommit?: BeforeCommit;
+  metrics?: IntakeMetrics;
 }
 
 export type BatchAnswer =
@@ -63,6 +65,7 @@ export async function handleBatch(deps: BatchDeps, body: unknown): Promise<Batch
     if (!validated.ok && (retailerId === null || poNumber === null)) {
       // No key to store the rejection under; the same answer is computed again on a resend.
       results.push({ poNumber, retailerId, outcome: 'rejected', reasons: validated.reasons });
+      deps.metrics?.order('chain', 'rejected');
       continue;
     }
 
@@ -102,6 +105,7 @@ export async function handleBatch(deps: BatchDeps, body: unknown): Promise<Batch
       return { status: 503, body: { error: 'TEMPORARILY_UNAVAILABLE' } };
     }
     results.push(toResult(poNumber, retailerId, result));
+    deps.metrics?.order('chain', outcomeOf(result));
     logOutcome(deps, logCtx, result);
   }
   return { status: 200, body: { results } };

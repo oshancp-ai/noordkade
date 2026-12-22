@@ -1,6 +1,7 @@
 // Leases: a worker that dies mid-call is replaced after LEASE_MS, with no duplicate (recorded
 // share 0 and 1). Circuit breaker: an outage opens it, only probes go out, and when the
 // warehouse answers again DELAYED orders are sent at once, each recorded once.
+import { value } from '../metrics/parse.ts';
 import { afterEach, describe, expect, it } from 'vitest';
 import { startDelayedSweep } from '../../src/worker/delayed.ts';
 import { claimNext, recordRetry } from '../../src/worker/store.ts';
@@ -51,6 +52,7 @@ describe('circuit breaker in the relay', () => {
 
     await h.waitFor('circuit open', async () => h!.logs.some((l) => l.msg === 'circuit open'));
     const openedAt = h.sim.clock.now();
+    expect(value(await h.relayMetrics(0), 'nk_circuit_state')).toBe(2);
     // Hung calls from before the circuit opened end at our 20 s timeout; after that only probes.
     await h.waitFor('first wave over', async () => h!.sim.clock.now() > openedAt + 25_000);
     let maxInFlight = 0;
@@ -80,5 +82,10 @@ describe('circuit breaker in the relay', () => {
     // probe wait (<= 30 s open period + one 20 s hung probe).
     expect(doneAt - stoppedAt).toBeLessThan(120_000);
     expect(relay.circuit.state(doneAt)).toBe('closed');
+    // The circuit gauge went closed -> open -> half-open -> closed, and is back at 0.
+    const m = await h.relayMetrics(0);
+    expect(value(m, 'nk_circuit_state')).toBe(0);
+    for (const to of ['open', 'half-open', 'closed']) expect(value(m, 'nk_circuit_transitions_total', { to })).toBeGreaterThanOrEqual(1);
+    expect(value(m, 'nk_warehouse_answers_total', { class: 'timeout' })).toBeGreaterThanOrEqual(5);
   });
 });

@@ -6,6 +6,7 @@ import { Clock, FakeSource } from '../../src/clock/index.ts';
 import { buildIntake, type IntakeApp } from '../../src/intake/app.ts';
 import type { BeforeCommit } from '../../src/intake/submit.ts';
 import { createTestDb, type TestDb } from '../db/helpers.ts';
+import { parseMetrics, type Sample } from '../metrics/parse.ts';
 
 export const T0 = Date.parse('2026-12-31T16:00:00+01:00');
 export const MIN = 60_000;
@@ -21,6 +22,8 @@ export interface Harness {
   post: (body: unknown, clientRef?: string) => Promise<{ status: number; body: any }>;
   batch: (body: unknown) => Promise<{ status: number; body: any }>;
   get: (url: string) => Promise<{ status: number; body: any }>;
+  /** GET /metrics, parsed. */
+  metrics: () => Promise<Sample[]>;
   close: () => Promise<void>;
 }
 
@@ -53,6 +56,11 @@ export async function startIntake(overrides: Partial<Config['intake']> = {}): Pr
     post: (body, clientRef) => call('POST', '/orders', body, clientRef ? { 'x-client-ref': clientRef } : {}),
     batch: (body) => call('POST', '/chain-batches', body),
     get: (url) => call('GET', url),
+    metrics: async () => {
+      const res = await app.inject({ method: 'GET', url: '/metrics' });
+      if (res.statusCode !== 200) throw new Error(`/metrics answered ${res.statusCode}`);
+      return parseMetrics(res.body);
+    },
     close: async () => {
       await app.close();
       await db.drop();

@@ -6,7 +6,8 @@
 | 1: Virtual clock and test harness | **done** (2026-12-18) | `evidence/step-1-2026-12-17-schedule.md`, `evidence/step-1-2026-12-18-done-check.md` |
 | 2: Intake (gate 2) | **done** (2026-12-18) | `evidence/step-2-2026-12-18-done-check.md` (+ tests log, latency JSON, intake-only reconcile report) |
 | 3: Relay (gate 1) | **done** (2026-12-20) | `evidence/step-3-2026-12-20-done-check.md`, `evidence/step-3-2026-12-20-replays.md` (+ 2 reconcile reports, 2 run summaries, tests log) |
-| 4: Detection | next | n/a |
+| 4: Detection | **done** (2026-12-22) | `evidence/step-4-2026-12-22-done-check.md`, `evidence/step-4-2026-12-21-detection.{md,json}` (+ alerts JSONL, schedule, reconcile report, tests log, alert-rules log) |
+| 5: Certification runs | next | n/a |
 
 ## Step 1: what was built
 - **Toolchain:** Node 22.15.0 (`.nvmrc`), TypeScript 7.0.2, Vitest 5.1.2, Fastify 5.12.10,
@@ -111,7 +112,9 @@ Still open from Step 1:
 ## Step 2 open issues (status after Step 3)
 1. **Resolved in Step 3:** the relay sets `delayed_at` (the sweep in `src/worker/delayed.ts`).
 2. **Resolved in Step 3:** customer-service release and close of HELD orders, and the ops commands.
-3. **Still open (Step 5):** re-measure "intake unaffected by a slow or hanging warehouse" with the relay running.
+3. **Measured in Step 4:** intake during the outage with the relay running. p99 for `/orders` was
+   unchanged at 25 ms, and `/chain-batches` rose to 965 ms; there were no 5xx responses (see the
+   Step 4 numbers).
 4. **Wrong `accepted_at` order between racing identical requests.** `now` is read before the
    advisory lock is taken, so of two such requests, the one that waited for the lock can get the
    earlier `accepted_at`. The rules still decide correctly, as the race tests show. Move the clock
@@ -169,13 +172,15 @@ Still open from Step 1:
   - outbox (finished rows kept): about 169 B per row;
   - idempotency_keys: about 797 B per key (only 2,210 keys, so indexes dominate).
 
-## Open issues / carried into Step 4 and Step 5
-1. **Step 4 metrics and alerts:**
-   - circuit state per replica: it is in `/health` today, but there is no metric;
-   - a 429 counter: today there is only a warning log;
-   - the DELAYED count, the oldest unconfirmed age measured from
-     `coalesce(released_at, accepted_at)`, and calls per order.
-2. **Step 4: pino's `time` field is still real time.** Add virtual time to log lines (Step 2 issue 5).
+## Step 3 open issues (status after Step 4)
+
+1. **Resolved in Step 4:** metrics and alerts:
+   - circuit state per replica: `nk_circuit_state`;
+   - 429s: `nk_warehouse_answers_total{class="429"}`, plus a WARN alert;
+   - `nk_orders_open{state="DELAYED"}`, and `nk_oldest_unconfirmed_age_seconds` measured from
+     `coalesce(released_at, accepted_at)`;
+   - calls per order: warehouse answers divided by finished orders.
+2. **Resolved in Step 4:** log lines carry real `time` and virtual `vtime` (Step 2 issue 5).
 3. **Step 5: DELAYED, HELD, the customer-service actor and the circuit have only run in tests.**
    The no-outage replays never triggered them. The certification runs with the 20-minute outage
    must show them in real runs, including the actor releasing top-ups and closing re-entries.
@@ -184,5 +189,81 @@ Still open from Step 1:
    order number), but count them and report them separately.
 5. **The circuit is per replica, in memory** (ADR 8). After a restart a replica starts closed and
    re-learns from its own calls.
-6. **Still open from Step 2:** issue 3 (intake latency during a hanging warehouse with the relay
-   running) and issue 4 (`accepted_at` order between racing identical requests).
+6. **Still open from Step 2:** issue 4 (`accepted_at` order between racing identical requests).
+   Issue 3 (intake latency during an outage with the relay running) was measured in Step 4.
+   Item 3 above is partly shown by the Step 4 run: DELAYED, HELD, the actor closing re-entries
+   and the circuit all happened in a real run, but no top-up was released.
+
+## Step 4: what was built
+- **Decisions agreed 2026-12-21**, recorded in PLAN.md and the ADR ("Detection (decided in Step 4)"):
+  - the proof is a peak-hour run;
+  - the first user-visible problem is the earlier of (a), what the load generator's users saw, and
+    (b), what the database says users could have seen;
+  - alert thresholds are generated from `src/config`;
+  - HELD is excluded from age and 15-minute checks.
+  REQUIREMENTS.md is unchanged: no requirement-driven default moved.
+- **`src/metrics`:**
+  - `registry.ts`, with process metrics;
+  - `intake.ts`: HTTP counters and a histogram in real seconds by route template, intake outcomes
+    and known-key repeats;
+  - `db-gauges.ts`: one SQL snapshot per scrape, giving the oldest unconfirmed age (virtual, HELD
+    excluded, released orders from `released_at`), open orders by state, three invariant checks,
+    `nk_db_gauges_ok` and virtual time;
+  - `relay.ts`: answers by class, call duration in virtual seconds, in-flight calls against the
+    budget, circuit state and transitions, finished orders.
+  No label carries a per-order id.
+- **`0003_metrics.sql`:** a partial index over open orders, for the gauges.
+- **`src/logging.ts`:** pino with real `time` and virtual `vtime`, used by intake and the workers.
+  Intake serves `/metrics`, and each worker serves it on :8081.
+- **Alerts:**
+  - `tools/ops/gen-alerts.ts` renders `ops/prometheus/{alerts,prometheus}.yml` and
+    `ops/alertmanager/alertmanager.yml` from `src/config`;
+  - promtool unit tests are in `ops/prometheus/alerts.test.yml` (`npm run test:alerts`);
+  - 7 PAGE rules: circuit not closed for 1 min, oldest unconfirmed > 5 min, DELAYED > 0, intake
+    5xx, intake p99 > 2 s, intake down, invariant;
+  - 6 WARN rules: failure ratio above normal, 429, known-key repeats, HELD rising, a relay replica
+    down, DB gauges unavailable.
+- **Compose:** Prometheus 3.17.0 (scrape and evaluation every 5 s; the simulator is never
+  scraped), Alertmanager 0.35.1, Grafana 13.3.3 (the provisioned dashboard "Noordkade order
+  intake", 18 panels) and `tools/alertsink`. The sink writes `runs/<id>/alerts.jsonl`. That makes
+  9 containers.
+- **Load generator:** writes user-visible problems to `runs/<id>/problems.jsonl`: intake errors,
+  DELAYED seen (fixed so it fires on any change to DELAYED), and unfulfilled 15 minutes after the
+  202. It also writes `first-user-visible-problem` to the ledger.
+- **Run tooling:**
+  - `tools/run/peak.sh`, with the `peak` schedule;
+  - `tools/run/detection.ts` and `judge.ts` (`npm run run:detection`);
+  - `tools/run/common.sh`, shared with `replay.sh`: process groups, so no leftover customer-service
+    actors, and a suspend watchdog (a real-time jump over 30 s → exit 3, `INVALID`);
+  - `tools/run/awake.sh`: the systemd and GNOME sleep inhibitors.
+- **Tests:** 262 in total (37 new).
+
+## Measured numbers (Step 4; for the ADR / COST.md / later steps)
+- **Detection** (peak run at share 0, outage 16:40–17:00):
+  - the first page (`CircuitNotClosed`, Prometheus `startsAt` 16:41:59) reached the sink at
+    16:42:04, 124 s after the outage started;
+  - then `OldestUnconfirmedOrder` paged at 16:45:04, and `OrdersDelayed` at 16:50:09;
+  - the first DELAYED order was at 16:50:00, and the first user saw a problem at 16:54:54;
+  - the page lead was 476 s, with no false pages.
+- **Intake during the outage, with the relay running** (Step 2 issue 3):
+  - p99 for `/orders`: 25 ms during the outage (25 ms before);
+  - p99 for `/chain-batches`: 965 ms during the outage (248 ms before);
+  - 0 responses with a 5xx status.
+- **Outage cost** (1,213 warehouse orders):
+  - 1.17 warehouse calls per order, and up to 19 for one order;
+  - 121 orders DELAYED: 118 then FULFILLED, 3 FAILED with a 422;
+  - 11 HELD, all closed by the actor;
+  - reconcile OK 1,227 of 1,227 (information only; the run was cut short).
+- **Real duration of a peak run:** about 100 minutes.
+
+## Open issues / carried into Step 5
+1. **Keep the machine awake during long runs.** A lid close suspends even with the sleep
+   inhibitors. The watchdog makes such a run INVALID (exit 3). The Step 4 run lost its tail after
+   17:05 this way (see its done-check). The Step 5 runs (about 140 min) need the lid open and AC
+   connected.
+2. **Chain-batch p99 rose from 248 to 965 ms during the outage.** That is still under the 2 s
+   page, but watch it at full certification load. The likely cause is relay retries competing for
+   Postgres.
+3. **Not yet seen in a real run:** releasing a HELD top-up (Step 3 item 3), and the 429 and
+   failure-ratio warnings.
+4. **Still open:** Step 3 items 4 (compression-only timeouts), 5 (per-replica circuit) and 6.

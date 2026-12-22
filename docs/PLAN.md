@@ -113,6 +113,16 @@ open, only half-open probes are sent. When it closes, DELAYED orders become due 
 | `BATCH_DEADLINE_MS` / `BATCH_INTERNAL_RETRIES` | 20000 / 3 | Answer before the chain's 30 s |
 | `MAX_ORDERS_PER_BATCH` / `MAX_LINES_PER_ORDER` | 100 / 1000 | ≥2× stated maxima; protection only |
 | `LOG_RETENTION_DAYS` / `METRICS_RETENTION_DAYS` | 30 / 400 | See ADR decision 14 |
+| `ALERT_SCRAPE_INTERVAL_S` / `ALERT_EVALUATION_INTERVAL_S` | 5 / 5 | Real seconds; detection is measured only in the real-time window |
+| `ALERT_PAGE_CIRCUIT_FOR_S` | 60 | PAGE: circuit open or half-open in a replica for 1 min |
+| `ALERT_PAGE_OLDEST_UNCONFIRMED_S` | 300 | PAGE: oldest open non-HELD order > 5 min (virtual); customers phone at 15 |
+| `ALERT_PAGE_INTAKE_ERRORS_FOR_S` / `ALERT_PAGE_INTAKE_P99_S` / `_FOR_S` | 120 / 2 / 120 | PAGE: intake 5xx, or p99 > 2 s, for 2 min |
+| `ALERT_PAGE_INTAKE_DOWN_FOR_S` | 60 | PAGE: intake not scraped for 1 min. Also PAGE (no threshold): any DELAYED, any invariant violation |
+| `ALERT_WARN_FAILURE_RATIO` / `_WINDOW_S` / `_MIN_CALLS` | 0.2 / 300 / 20 | WARN: 503 + timeout > 20% (normal 10%) while the circuit stayed closed |
+| `ALERT_WARN_KNOWN_KEY_RATIO` / `_WINDOW_S` / `_MIN` | 0.15 / 900 / 20 | WARN: repeats of known keys; Step 3 replay measured 2.9% overall, ≤ 8.5% in any hour |
+| `ALERT_WARN_HELD_INCREASE` / `_WINDOW_S` | 5 / 900 | WARN: HELD rising (customer service needs people). Also WARN: any 429, a relay replica down, DB gauges unreadable |
+| `ALERT_PAGE_GROUP_WAIT_S` / `ALERT_WARN_GROUP_WAIT_S` / `ALERT_REPEAT_INTERVAL_H` | 5 / 30 / 4 | Alertmanager: a page goes out 5 s after it fires |
+| `CLIENT_PHONE_AFTER_MS` | 900000 | Load generator: a retailer checks an accepted order 15 min after the 202 (Step 4 evidence) |
 
 ---
 
@@ -213,7 +223,7 @@ Done-check
 Tasks
 - Metrics (no order IDs as labels; cardinality is cost): intake rate, errors, latency
   histograms per endpoint; repeat submissions of known keys; oldest unconfirmed accepted order
-  age (excluding HELD) from accepted_at; warehouse answers by class (2xx, 409, 422, 503, timeout,
+  age (excluding HELD) from accepted_at, or released_at for a released HELD order (agreed 2026-12-18); warehouse answers by class (2xx, 409, 422, 503, timeout,
   429) and latency histogram; in-flight calls vs budget; circuit state; counts by state; invariant:
   accepted orders in no valid state.
 - Structured logs with orderNo on every order line.
@@ -230,6 +240,18 @@ Tasks
 Done-check
 - In the real-time hour with the 20-minute outage: page time earlier than the first user-visible
   problem (target: page within 5 min of outage start). Both saved in `docs/evidence/`.
+
+Agreed 2026-12-21:
+- Proof run: a peak-hour run (`tools/run/peak.sh`, schedule `peak`: day 2 15:00–16:00 at speed 10,
+  16:00–17:30 real time, then speed 60; orders reaching intake 15:00–17:30; outage 16:40–17:00).
+  The full certification runs stay in Step 5.
+- "First user-visible problem" = the earlier of (a) what the load generator's users saw (intake
+  error, DELAYED when they look, not finished 15 min after the 202) and (b) the earliest moment a
+  problem was visible (first `delayed_at`, first unfulfilled `coalesce(released_at, accepted_at)` +
+  15 min, first intake error in the ledger). "The page" = the sink receiving the first PAGE.
+- Alert thresholds live in `src/config`; `npm run gen:alerts` writes `ops/` from them.
+- HELD is excluded from the 15-minute check and from "oldest unconfirmed" (visibly on hold,
+  never paged).
 
 ## Step 5 — Recovery and certification runs (20 pts + both gates)
 Tasks

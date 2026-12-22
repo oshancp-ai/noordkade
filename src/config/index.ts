@@ -71,6 +71,7 @@ export interface ClientBehaviourConfig {
   portalAnswerTimeoutMs: number;
   statusPollIntervalMs: number;
   statusFollowMs: number;
+  phoneAfterMs: number;
   portalMaxClicks: number;
 }
 
@@ -139,6 +140,32 @@ export interface RelayConfig {
   healthPort: number;
 }
 
+/** Alert thresholds and routing (Step 4). `npm run gen:alerts` writes ops/ from these. */
+export interface AlertConfig {
+  scrapeIntervalS: number;
+  evaluationIntervalS: number;
+  pageCircuitNotClosedForS: number;
+  pageOldestUnconfirmedS: number;
+  pageIntakeErrorsForS: number;
+  pageIntakeP99S: number;
+  pageIntakeP99ForS: number;
+  pageIntakeDownForS: number;
+  warnFailureRatio: number;
+  warnFailureWindowS: number;
+  warnFailureMinCalls: number;
+  warnKnownKeyRatio: number;
+  warnKnownKeyWindowS: number;
+  warnKnownKeyMinSubmissions: number;
+  warnHeldIncrease: number;
+  warnHeldWindowS: number;
+  warnDownForS: number;
+  warnForS: number;
+  pageGroupWaitS: number;
+  warnGroupWaitS: number;
+  groupIntervalS: number;
+  repeatIntervalH: number;
+}
+
 export interface Config {
   runRealStart: number;
   schedule: Schedule;
@@ -154,6 +181,9 @@ export interface Config {
   clients: ClientBehaviourConfig;
   load: LoadProfileConfig;
   customerService: { startHour: number; endHour: number; timezone: string; pollIntervalMs: number };
+  metrics: { dbTimeoutMs: number };
+  alerts: AlertConfig;
+  alertSinkPort: number;
   intakeUrl: string;
   warehouseUrl: string;
   runDir: string;
@@ -211,7 +241,7 @@ export function loadConfig(env: Env = process.env, realNowForDefault?: () => num
       circuitConsecutiveTimeouts: num(env, 'CIRCUIT_CONSECUTIVE_TIMEOUTS', 5), // normal: ~3e-7 per sequence
       circuitOpenMs: num(env, 'CIRCUIT_OPEN_MS', 30_000), // then half-open: one probe at a time per replica
       lookupTimeoutMs: num(env, 'LOOKUP_TIMEOUT_MS', 20_000),
-      healthPort: num(env, 'WORKER_HEALTH_PORT', 8081), // internal: compose healthcheck (and metrics in Step 4)
+      healthPort: num(env, 'WORKER_HEALTH_PORT', 8081), // internal: /health (compose healthcheck) and /metrics (Prometheus)
     },
     warehouse: {
       latencyMs: num(env, 'WAREHOUSE_LATENCY_MS', 8000), // client: fixed in every test
@@ -239,6 +269,7 @@ export function loadConfig(env: Env = process.env, realNowForDefault?: () => num
       portalAnswerTimeoutMs: num(env, 'CLIENT_PORTAL_ANSWER_TIMEOUT_MS', 15_000), // A8: page "hangs"
       statusPollIntervalMs: num(env, 'CLIENT_STATUS_POLL_INTERVAL_MS', 5 * 60_000), // reps/retailers look at their orders
       statusFollowMs: num(env, 'CLIENT_STATUS_FOLLOW_MS', 6 * 3_600_000), // ...for this long after the answer
+      phoneAfterMs: num(env, 'CLIENT_PHONE_AFTER_MS', 15 * 60_000), // client: retailers phone when not fulfilled 15 min after acceptance
       portalMaxClicks: num(env, 'CLIENT_PORTAL_MAX_CLICKS', 4), // A8: re-clicks while the page hangs
     },
     load: {
@@ -275,6 +306,37 @@ export function loadConfig(env: Env = process.env, realNowForDefault?: () => num
       timezone: str(env, 'CS_TIMEZONE', 'Europe/Amsterdam'),
       pollIntervalMs: num(env, 'CS_POLL_INTERVAL_MS', 5 * 60_000), // the actor looks at the HELD list this often
     },
+    metrics: {
+      dbTimeoutMs: num(env, 'METRICS_DB_TIMEOUT_MS', 2_000), // DB gauges are computed per scrape; never hang a scrape
+    },
+    // Alert windows are REAL seconds (Prometheus runs in real time); order ages are virtual.
+    // Detection results therefore count only from the real-time window (ADR, Step 4).
+    alerts: {
+      scrapeIntervalS: num(env, 'ALERT_SCRAPE_INTERVAL_S', 5),
+      evaluationIntervalS: num(env, 'ALERT_EVALUATION_INTERVAL_S', 5),
+      pageCircuitNotClosedForS: num(env, 'ALERT_PAGE_CIRCUIT_FOR_S', 60), // PLAN: circuit open > 1 min (open or half-open)
+      pageOldestUnconfirmedS: num(env, 'ALERT_PAGE_OLDEST_UNCONFIRMED_S', 300), // 5 min: 10 before customers phone at 15
+      pageIntakeErrorsForS: num(env, 'ALERT_PAGE_INTAKE_ERRORS_FOR_S', 120), // PLAN: intake errors for 2 min
+      pageIntakeP99S: num(env, 'ALERT_PAGE_INTAKE_P99_S', 2), // clients expect the answer within a couple of seconds
+      pageIntakeP99ForS: num(env, 'ALERT_PAGE_INTAKE_P99_FOR_S', 120),
+      pageIntakeDownForS: num(env, 'ALERT_PAGE_INTAKE_DOWN_FOR_S', 60), // intake unreachable = every client sees errors
+      warnFailureRatio: num(env, 'ALERT_WARN_FAILURE_RATIO', 0.2), // normal 10%; P(>20% of >=120 calls) ~ 1e-4
+      warnFailureWindowS: num(env, 'ALERT_WARN_FAILURE_WINDOW_S', 300),
+      warnFailureMinCalls: num(env, 'ALERT_WARN_FAILURE_MIN_CALLS', 20),
+      // Step 3 replay: repeats of known keys were 2.9% of keyed submissions overall, at most 8.5% in any hour.
+      warnKnownKeyRatio: num(env, 'ALERT_WARN_KNOWN_KEY_RATIO', 0.15),
+      warnKnownKeyWindowS: num(env, 'ALERT_WARN_KNOWN_KEY_WINDOW_S', 900),
+      warnKnownKeyMinSubmissions: num(env, 'ALERT_WARN_KNOWN_KEY_MIN', 20),
+      warnHeldIncrease: num(env, 'ALERT_WARN_HELD_INCREASE', 5), // HELD rising: customer service needs people
+      warnHeldWindowS: num(env, 'ALERT_WARN_HELD_WINDOW_S', 900),
+      warnDownForS: num(env, 'ALERT_WARN_DOWN_FOR_S', 60), // a relay replica or the DB gauges missing
+      warnForS: num(env, 'ALERT_WARN_FOR_S', 60), // a warning must hold this long (not a single-scrape blip)
+      pageGroupWaitS: num(env, 'ALERT_PAGE_GROUP_WAIT_S', 5),
+      warnGroupWaitS: num(env, 'ALERT_WARN_GROUP_WAIT_S', 30),
+      groupIntervalS: num(env, 'ALERT_GROUP_INTERVAL_S', 60),
+      repeatIntervalH: num(env, 'ALERT_REPEAT_INTERVAL_H', 4),
+    },
+    alertSinkPort: num(env, 'ALERT_SINK_PORT', 9095),
     intakeUrl: str(env, 'INTAKE_URL', 'http://localhost:8080'),
     warehouseUrl: str(env, 'WAREHOUSE_URL', 'http://localhost:8090'),
     runDir: str(env, 'RUN_DIR', 'runs'),

@@ -1,7 +1,7 @@
 # ADR 0001 — Order intake architecture
 
 Status: Draft — requirements final; numbers marked "estimate" are replaced with measured values in Step 6
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Context
 Quarter end triples volume (~7,000 orders in two days, 900 in the busiest hour, ~300 of them in
@@ -88,6 +88,37 @@ Throughput is modest; the hard problems are unknown outcomes and people re-enter
   429 is not counted: the slot waits Retry-After and a warning is logged.
 - Oldest first (accepted or released time). Finished outbox rows are kept (calls per order are
   measured from them).
+
+## Detection (decided in Step 4)
+- **Own instrumentation only.** `prom-client` metrics from intake and each relay replica,
+  scraped every 5 s by Prometheus; Alertmanager routes PAGE and WARN to a webhook. The warehouse
+  simulator is never scraped: the page must come from what we would have in production.
+- **Labels are bounded** (route template, source, outcome, answer class, state, kind). Never order
+  numbers, keys or client refs: series do not grow with orders (tested), so 400 days of metrics stay cheap.
+- **What pages, 24/7:** circuit open or half-open in a replica for 1 min (a failing probe flips
+  open → half-open → open, so "not closed" is the signal); oldest open non-HELD order > 5 min
+  (virtual age from `coalesce(released_at, accepted_at)`); any DELAYED order; intake 5xx or
+  p99 > 2 s for 2 min; intake unreachable for 1 min; any invariant violation (an open order with
+  no open outbox row, a HELD order with one, a finished order with one).
+  Why these numbers: customers phone at 15 min; DELAYED shows at 10; a normal quarter end confirms
+  orders in under 2 min (Step 3: max 82 s), so 5 min never fires on normal traffic; an outage
+  opens the circuit about 20 s in (5 consecutive 20 s timeouts), so the circuit page arrives about
+  1.5 min after the warehouse stops answering, long before anyone can see DELAYED.
+- **What warns (dashboard, never pages):** warehouse failures > 20% over 5 min (normal 10%) while
+  the circuit stayed closed; any 429 (our budget is wrong); repeats of known keys > 15% of keyed
+  submissions over 15 min (Step 3: 2.9% normal, ≤ 8.5% in any hour), meaning answers may not
+  reach clients; 5+ HELD in 15 min; a relay replica down; DB gauges unreadable.
+  FAILED and HELD never page: customer service works those lists.
+- **Units.** Intake latency in real seconds (our processing; the 2 s page applies to it).
+  Warehouse call duration and every order age in virtual seconds. Alert windows are real time,
+  so detection is judged only in the real-time window (accepted failure mode, test-only).
+- **DB gauges** (oldest, open by state, invariant) are one SQL statement per scrape of intake's
+  `/metrics` (one snapshot; intake and relay write order and outbox in one transaction, so a
+  correct database never shows a transient violation: tested). Only open orders are scanned
+  (partial index `orders_open`).
+- **Thresholds live in `src/config`;** `npm run gen:alerts` renders the Prometheus rules and the
+  Prometheus and Alertmanager configs; a test fails if the committed files differ; promtool unit
+  tests check each rule against synthetic series.
 
 ## Capacity and backlog numbers (estimates; measured in Steps 3–5)
 - Average warehouse slot time per attempt ≈ 0.9 × 8 s + 0.05 × 20 s (timeout) + 0.05 × ~0 s

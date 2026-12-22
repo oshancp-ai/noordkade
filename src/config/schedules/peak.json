@@ -1,0 +1,8 @@
+{
+  "name": "peak-step4-2026-12-21",
+  "segments": [
+    { "from": "2026-12-31T15:00:00+01:00", "to": "2026-12-31T16:00:00+01:00", "speed": 10, "note": "lead-in: normal traffic so Prometheus has a baseline (6 real minutes)" },
+    { "from": "2026-12-31T16:00:00+01:00", "to": "2026-12-31T17:30:00+01:00", "speed": 1, "note": "REAL TIME: peak hour, outage 16:40-17:00, recovery, drain, re-entries" },
+    { "from": "2026-12-31T17:30:00+01:00", "speed": 60, "note": "tail: customer service decides HELD orders until 18:00; run cut at 19:00" }
+  ]
+}

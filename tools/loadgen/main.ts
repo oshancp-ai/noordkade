@@ -4,8 +4,9 @@
 //   ... npm run loadgen -- --from <virtual ISO> --to <virtual ISO> [--stop-at <virtual ISO>]
 //       sends only the orders that reach intake in [from, to) and ends the run at stop-at
 //       (ledger event run-cut). Used for the intake-only run of Step 2.
-// Writes runs/<RUN_ID>/plan-summary.json and runs/<RUN_ID>/ledger.jsonl.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// Writes runs/<RUN_ID>/plan-summary.json, runs/<RUN_ID>/ledger.jsonl and
+// runs/<RUN_ID>/problems.jsonl (what users saw as a problem: intake error, DELAYED, unfulfilled at 15 min).
+import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadConfig } from '../../src/config/index.ts';
 import { clock, realNow } from '../../src/clock/index.ts';
@@ -96,6 +97,16 @@ await runPlan(
       if (noted.has(name)) return;
       noted.add(name);
       ledger.event(name, c.now(), detail);
+    },
+    problem: (kind, detail) => {
+      // Every problem to problems.jsonl (Step 4 detection evidence); the first of any kind and
+      // the first of each kind also as ledger events.
+      appendFileSync(join(dir, 'problems.jsonl'), `${JSON.stringify({ atVirtual: new Date(c.now()).toISOString(), kind, ...detail })}\n`);
+      for (const name of ['first-user-visible-problem', `first-problem-${kind}`]) {
+        if (noted.has(name)) continue;
+        noted.add(name);
+        ledger.event(name, c.now(), { kind, ...detail });
+      }
     },
   },
   plan,

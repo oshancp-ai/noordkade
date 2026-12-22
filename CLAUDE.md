@@ -89,10 +89,19 @@ Node 22.15.0 (`.nvmrc`); the host's default `node` is v12, so run `nvm use` firs
   `TEST_DATABASE_URL`).
 - One test file: `npx vitest run test/sim/warehouse.test.ts`; one test by name: `npx vitest run -t "429"`.
   Test log for evidence: `npx vitest run --reporter=verbose`. Step status and open issues: `docs/PROGRESS.md`.
-- Stack (Postgres 18, warehouse simulator :8090, intake :8080, 2 relay workers): `docker compose up -d --build`;
-  `docker compose ps` (5 containers healthy); stop `docker compose down` (`-v` also wipes Postgres and
-  the simulator journals). Intake runs migrations at start; by hand: `npm run migrate`.
-  Local processes: `npm run intake`, `npm run worker`. Worker logs: `docker compose logs worker`.
+- Stack (Postgres 18, warehouse simulator :8090, intake :8080, 2 relay workers, Prometheus :9090,
+  Alertmanager :9093, Grafana :3000 (dashboard "Noordkade order intake"; admin/noordkade), alert
+  sink): `docker compose up -d --build`; `docker compose ps` (9 containers healthy); stop
+  `docker compose down` (`-v` also wipes Postgres, Prometheus data and the simulator journals).
+  Intake runs migrations at start; by hand: `npm run migrate`. Local processes: `npm run intake`,
+  `npm run worker`, `npm run alertsink`. Worker logs: `docker compose logs worker`. Logs carry
+  real `time` and virtual `vtime`.
+- Metrics: `curl localhost:8080/metrics` (intake, incl. DB gauges: oldest unconfirmed, open by state,
+  invariant); workers on :8081/metrics inside Compose. Alerts: thresholds in `src/config` (`alerts`);
+  after changing one run `npm run gen:alerts` (rewrites `ops/prometheus/*.yml`,
+  `ops/alertmanager/alertmanager.yml`; a test fails if they are stale). Rule checks and promtool
+  unit tests: `npm run test:alerts` (Docker). Page/warn notifications: `runs/<RUN_ID>/alerts.jsonl`
+  (`RUN_ID` defaults to `dev`).
 - Order status: `curl localhost:8080/orders/<orderNo>`; lists `curl 'localhost:8080/orders?retailer=R-0001'`;
   customer service `curl 'localhost:8080/cs/orders?state=HELD&source=rep'` (FAILED | HELD | DELAYED).
 - Intake latency (p50/p95/p99): `npm run bench:intake -- --out <file>`; add
@@ -108,6 +117,13 @@ Node 22.15.0 (`.nvmrc`); the host's default `node` is v12, so run `nvm use` firs
   generator and the customer-service actor (`npm run csactor`), reconciles and writes
   `docs/evidence/step-3-<date>-{reconcile,summary}-share<N>.json`; run files in `runs/<RUN_ID>/`.
   Summary alone: `npm run run:summary -- --run-id <id>`.
+- Peak-hour detection run with the outage (Step 4 done-check, ~100 real min): `tools/run/peak.sh [share]`
+  (schedule `peak`: 15:00–16:00 ×10, 16:00–17:30 real time, outage 16:40–17:00); writes
+  `docs/evidence/step-4-<date>-{detection.json,detection.md,alerts.jsonl,reconcile-peak.json}`.
+  Report alone (same `RUN_SCHEDULE`/`RUN_REAL_START` as the run): `npm run run:detection -- --run-id <id> --out <base>`.
+  The load generator writes every user-visible problem to `runs/<id>/problems.jsonl`.
+  Run scripts block idle suspend (`tools/run/awake.sh`), but closing the lid still suspends: a
+  watchdog then aborts the run (exit 3, `runs/<id>/INVALID`). Keep the lid open and AC connected.
 - Simulator outage start/stop: `curl -X POST localhost:8090/admin/outage/start` (`/stop`);
   dump: `curl localhost:8090/admin/dump`; warehouse lookup: `curl localhost:8090/orders/<orderNo>`.
 - Load plan summary: `npm run loadgen -- --plan-only`. Run: `npm run loadgen` → `runs/<RUN_ID>/ledger.jsonl`.
@@ -119,4 +135,4 @@ Node 22.15.0 (`.nvmrc`); the host's default `node` is v12, so run `nvm use` firs
   `test/reconcile/fixtures/{planted,ok}` with `--db-file` / `--sim-file`. Without a relay (Step 2):
   `--intake-only` (no `--sim-*` needed).
 - Timer lag per speed: `npm run clock:lag`.
-- Still to come: certification run (Step 5), runbook.
+- Still to come: certification runs (Step 5), runbook.

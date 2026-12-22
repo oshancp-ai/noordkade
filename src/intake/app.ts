@@ -2,10 +2,14 @@
 // entry and answers 202 with the order number.
 import Fastify, { LogController } from 'fastify';
 import { pino, type Logger } from 'pino';
+import type { Registry } from 'prom-client';
 import type { Clock } from '../clock/index.ts';
 import type { Config } from '../config/index.ts';
 import type { Pool } from '../db/pool.ts';
 import { withTransaction } from '../db/pool.ts';
+import { dbGauges } from '../metrics/db-gauges.ts';
+import { intakeMetrics, outcomeOf } from '../metrics/intake.ts';
+import { newRegistry } from '../metrics/registry.ts';
 import { handleBatch } from './batch.ts';
 import { decideHeld } from './cs.ts';
 import { customerServiceList, getOrder, listOrders, type CsList } from './orders.ts';
@@ -18,11 +22,19 @@ export interface IntakeDeps {
   pool: Pool;
   clock: Clock;
   logger?: Logger;
+  /** Metrics registry served at /metrics; a private one when not given. */
+  registry?: Registry;
   /** Test-only fault hook; never set in production. */
   faults?: { beforeCommit?: BeforeCommit };
 }
 
 const UNAVAILABLE = { error: 'TEMPORARILY_UNAVAILABLE' } as const;
+
+/** A bounded label for an order that failed validation (its source may be missing or junk). */
+function sourceLabel(body: unknown): string {
+  const source = typeof body === 'object' && body !== null ? (body as { source?: unknown }).source : undefined;
+  return source === 'rep' || source === 'portal' ? source : 'unknown';
+}
 
 export function buildIntake(deps: IntakeDeps) {
   const { config, pool, clock } = deps;
@@ -42,6 +54,21 @@ export function buildIntake(deps: IntakeDeps) {
     chainKeyRetentionMs: config.intake.chainKeyRetentionMs,
   };
   const beforeCommit = deps.faults?.beforeCommit;
+  const registry = deps.registry ?? newRegistry();
+  const metrics = intakeMetrics(registry);
+  const gauges = dbGauges(registry, pool, clock, config.metrics.dbTimeoutMs);
+
+  // Route TEMPLATE as label (never the URL: it carries order numbers). Real seconds.
+  app.addHook('onResponse', async (req, reply) => {
+    const route = req.routeOptions.url ?? 'unmatched';
+    if (route === '/metrics') return;
+    metrics.request(route, req.method, reply.statusCode, reply.elapsedTime / 1000);
+  });
+
+  app.get('/metrics', async (_req, reply) => {
+    await gauges.refresh();
+    return reply.type(registry.contentType).send(await registry.metrics());
+  });
 
   app.setErrorHandler((err: { code?: string; statusCode?: number; message?: string }, req, reply) => {
     if (err.code === 'FST_ERR_CTP_BODY_TOO_LARGE') {
@@ -69,6 +96,7 @@ export function buildIntake(deps: IntakeDeps) {
     const v = validateSingle(req.body, limits);
     const clientRef = typeof req.headers['x-client-ref'] === 'string' ? req.headers['x-client-ref'] : null;
     if (!v.ok) {
+      metrics.order(sourceLabel(req.body), 'rejected');
       req.log.info({ clientRef, reasons: v.reasons }, 'order rejected at intake');
       return reply.status(400).send({ error: 'VALIDATION', reasons: v.reasons });
     }
@@ -89,6 +117,7 @@ export function buildIntake(deps: IntakeDeps) {
         config.intake.batchInternalRetries,
         (err, attempt) => req.log.warn({ ...logCtx, err, attempt }, 'temporary failure, retrying order'),
       );
+      metrics.order(o.source, outcomeOf(result));
       if (result.kind === 'conflict') {
         req.log.info({ ...logCtx, orderNo: result.orderNo, reasons: result.reasons }, 'key conflict');
         return reply.status(409).send({ error: 'KEY_CONFLICT', orderNo: result.orderNo, reasons: result.reasons });
@@ -113,6 +142,7 @@ export function buildIntake(deps: IntakeDeps) {
         deadlineMs: config.intake.batchDeadlineMs,
         internalRetries: config.intake.batchInternalRetries,
         log: req.log,
+        metrics,
         ...(beforeCommit ? { beforeCommit } : {}),
       },
       req.body,
@@ -152,6 +182,7 @@ export function buildIntake(deps: IntakeDeps) {
       req.log.info({ orderNo, decision, reason: result.reason }, 'customer-service decision refused');
       return reply.status(result.status).send({ error: result.status === 404 ? 'NOT_FOUND' : 'NOT_HELD', reasons: [result.reason] });
     }
+    if (decision === 'close') metrics.finished('CLOSED_DUPLICATE');
     req.log.info({ orderNo, decision, heldOf: result.order.heldOf, state: result.order.state }, `HELD order ${decision === 'release' ? 'released' : 'closed as duplicate'}`);
     return result.order;
   });

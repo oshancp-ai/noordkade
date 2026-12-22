@@ -1,4 +1,5 @@
-# Local stack: postgres, warehouse-sim, intake, worker (2 replicas). Every Node service reads the same RUN_SCHEDULE / RUN_REAL_START so all
+# Local stack: postgres, warehouse-sim, intake, worker (2 replicas), and detection: prometheus,
+# alertmanager, grafana, alertsink (ops/ files are generated from src/config: npm run gen:alerts). Every Node service reads the same RUN_SCHEDULE / RUN_REAL_START so all
 # processes share one virtual clock (containers share the host's real clock).
 #   Real time:      docker compose up -d
 #   Scheduled run:  RUN_SCHEDULE=certification RUN_REAL_START=<ISO, a few seconds ahead> RUN_ID=<id> docker compose up -d
@@ -113,6 +114,79 @@ services:
       timeout: 3s
       retries: 30
 
+  # Detection (Step 4). Prometheus scrapes intake and every worker replica, never the simulator.
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=400d # ADR 14: compare with the same quarter last year
+    volumes:
+      - ./ops/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      intake:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/ready"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml"]
+    volumes:
+      - ./ops/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+      - "9093:9093"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9093/-/ready"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Stands in for the pager: logs every notification with real and virtual time.
+  alertsink:
+    build: .
+    command: ["node", "--import", "tsx", "tools/alertsink/main.ts"]
+    environment:
+      <<: *clock-env
+      RUN_ID: ${RUN_ID:-dev}
+      RUN_DIR: /runs
+      ALERT_SINK_PORT: "9095"
+    volumes:
+      - ./runs:/runs
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9095/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  grafana:
+    image: grafana/grafana:13.3.3
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true" # local Docker only
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: noordkade # local Docker only
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
 volumes:
   pgdata:
   warehouse-data:
+  prometheus-data:

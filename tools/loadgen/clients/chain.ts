@@ -5,7 +5,7 @@ import { realNow } from '../../../src/clock/index.ts';
 import type { Answer, AttemptKind } from '../ledger.ts';
 import type { PlannedBatch, PlannedOrder } from '../plan.ts';
 import type { BatchRequest } from '../transport.ts';
-import { NO_ANSWER, recordAttempt, rngFor, writeOrder, type ClientContext } from './common.ts';
+import { NO_ANSWER, noteIfIntakeError, recordAttempt, rngFor, watchUnconfirmed, writeOrder, type ClientContext } from './common.ts';
 
 interface BatchResult {
   poNumber?: string;
@@ -70,6 +70,9 @@ export async function runChainBatch(
             : { httpStatus: status, outcome: 'rejected', reasons: r.reasons ?? [] };
       } else answer = { httpStatus: status, outcome: status === 503 ? 'unavailable' : 'error' };
       recordAttempt(ctx, o.ref, step.kind, sentAtVirtual, sentAtReal, answer, dropped, batch.batchId);
+      if (i === 0) noteIfIntakeError(ctx, `batch:${batch.batchId}`, answer, 'batch');
+      // Chain retailers see status only through customer service, but they phone at 15 min too.
+      if (!dropped && answer.outcome === 'accepted' && answer.orderNo) watchUnconfirmed(ctx, o.ref, answer.orderNo, ctx.clock.now());
     });
 
     if (results && !dropped) {

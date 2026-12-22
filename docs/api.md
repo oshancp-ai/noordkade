@@ -92,6 +92,13 @@ was already decided: a release racing a close has one winner); `404` for an unkn
 ## GET /health
 `200 { "status": "ok" }` when the database answers, else `503`.
 
+## GET /metrics
+Prometheus text format, for operations (not for clients). Request counts and latency per route
+template, order outcomes per source, repeats of known keys, and gauges read from the database on
+each scrape (oldest unconfirmed order, open orders by state, invariant violations). No label ever
+carries an order number, key or client ref. Each relay replica serves its own `/metrics` on its
+internal port 8081 (warehouse answers by class, call duration, calls in flight, circuit state).
+
 ---
 
 ## Warehouse simulator (`sim/warehouse`)

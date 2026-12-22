@@ -1,0 +1,201 @@
+{
+  "runId": "step4-peak-share0-20261221-101214",
+  "schedule": {
+    "name": "peak-step4-2026-12-21",
+    "segments": [
+      {
+        "virtualFrom": 1798725600000,
+        "virtualTo": 1798729200000,
+        "speed": 10,
+        "note": "lead-in: normal traffic so Prometheus has a baseline (6 real minutes)"
+      },
+      {
+        "virtualFrom": 1798729200000,
+        "virtualTo": 1798734600000,
+        "speed": 1,
+        "note": "REAL TIME: peak hour, outage 16:40-17:00, recovery, drain, re-entries"
+      },
+      {
+        "virtualFrom": 1798734600000,
+        "virtualTo": null,
+        "speed": 60,
+        "note": "tail: customer service decides HELD orders until 18:00; run cut at 19:00"
+      }
+    ]
+  },
+  "runRealStart": "2026-12-21T04:43:17.551Z",
+  "outage": {
+    "configuredStart": "2026-12-31T15:40:00.000Z",
+    "start": "2026-12-31T15:40:00.001Z",
+    "end": "2026-12-31T16:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-31T15:40:00.001Z",
+        "active": true,
+        "cause": "schedule"
+      },
+      {
+        "at": "2026-12-31T16:00:00.000Z",
+        "active": false,
+        "cause": "schedule"
+      }
+    ]
+  },
+  "verdict": {
+    "pass": true,
+    "pagedBeforeProblem": true,
+    "targetMet": true,
+    "firstPageAfterOutage": {
+      "at": "2026-12-31T15:42:04.417Z",
+      "what": "CircuitNotClosed"
+    },
+    "pageAfterOutageStartS": 124.416,
+    "firstSeenAfterOutage": {
+      "at": "2026-12-31T15:54:54.442Z",
+      "what": "unfulfilled-15m NK-2026-029942 (L-006231)"
+    },
+    "firstPossibleAfterOutage": {
+      "at": "2026-12-31T15:50:00.000Z",
+      "what": "delayed_at NK-2026-029942"
+    },
+    "pageLeadS": 475.583,
+    "falsePages": [],
+    "problemsBeforeOutage": [],
+    "unpagedProblemsBeforeOutage": []
+  },
+  "firstSeenByKind": {
+    "intake-error": null,
+    "delayed-seen": {
+      "at": "2026-12-31T15:54:54.452Z",
+      "orderNo": "NK-2026-029942",
+      "ref": "L-006231"
+    },
+    "unfulfilled-15m": {
+      "at": "2026-12-31T15:54:54.442Z",
+      "orderNo": "NK-2026-029942",
+      "ref": "L-006231"
+    }
+  },
+  "problemsSeen": 125,
+  "orders": {
+    "byState": {
+      "CLOSED_DUPLICATE": 11,
+      "FAILED": 11,
+      "FULFILLED": 1202
+    },
+    "delayed": 121,
+    "held_ever": 11,
+    "released": 0
+  },
+  "intakeLatency": {
+    "p99DuringOutageS": {
+      "/chain-batches": 0.9650000000000001,
+      "/orders": 0.0248485
+    },
+    "p99BeforeOutageS": {
+      "/chain-batches": 0.24819999999999998,
+      "/orders": 0.02469337016574586
+    },
+    "errors5xxDuringOutage": {
+      "all": 0
+    }
+  },
+  "alerts": [
+    {
+      "receivedAtReal": "2026-12-21T05:31:21.966Z",
+      "receivedAtVirtual": "2026-12-31T15:42:04.417Z",
+      "receiver": "page",
+      "status": "firing",
+      "alertname": "CircuitNotClosed",
+      "severity": "page",
+      "startsAt": "2026-12-21T05:31:16.95Z",
+      "startsAtVirtual": "2026-12-31T15:41:59.399Z",
+      "endsAt": null,
+      "summary": "Warehouse circuit breaker open or half-open in a relay replica for 60 s: the warehouse is not answering"
+    },
+    {
+      "receivedAtReal": "2026-12-21T05:34:21.958Z",
+      "receivedAtVirtual": "2026-12-31T15:45:04.408Z",
+      "receiver": "page",
+      "status": "firing",
+      "alertname": "OldestUnconfirmedOrder",
+      "severity": "page",
+      "startsAt": "2026-12-21T05:34:16.95Z",
+      "startsAtVirtual": "2026-12-31T15:44:59.399Z",
+      "endsAt": null,
+      "summary": "An accepted order is unconfirmed for more than 300 s (virtual); customers phone at 15 min"
+    },
+    {
+      "receivedAtReal": "2026-12-21T05:39:26.956Z",
+      "receivedAtVirtual": "2026-12-31T15:50:09.405Z",
+      "receiver": "page",
+      "status": "firing",
+      "alertname": "OrdersDelayed",
+      "severity": "page",
+      "startsAt": "2026-12-21T05:39:21.95Z",
+      "startsAtVirtual": "2026-12-31T15:50:04.399Z",
+      "endsAt": null,
+      "summary": "Orders are shown DELAYED to reps and retailers"
+    },
+    {
+      "receivedAtReal": "2026-12-21T05:48:32.651Z",
+      "receivedAtVirtual": "2026-12-31T15:59:15.100Z",
+      "receiver": "warn",
+      "status": "firing",
+      "alertname": "HeldRising",
+      "severity": "warn",
+      "startsAt": "2026-12-21T05:48:02.645Z",
+      "startsAtVirtual": "2026-12-31T15:58:45.094Z",
+      "endsAt": null,
+      "summary": "5 or more orders HELD in 15 min: customer service will need people"
+    },
+    {
+      "receivedAtReal": "2026-12-21T05:50:21.972Z",
+      "receivedAtVirtual": "2026-12-31T16:01:04.422Z",
+      "receiver": "page",
+      "status": "resolved",
+      "alertname": "CircuitNotClosed",
+      "severity": "page",
+      "startsAt": "2026-12-21T05:31:16.95Z",
+      "startsAtVirtual": "2026-12-31T15:41:59.399Z",
+      "endsAt": "2026-12-21T05:50:06.95Z",
+      "summary": "Warehouse circuit breaker open or half-open in a relay replica for 60 s: the warehouse is not answering"
+    },
+    {
+      "receivedAtReal": "2026-12-21T05:52:26.964Z",
+      "receivedAtVirtual": "2026-12-31T16:03:09.414Z",
+      "receiver": "page",
+      "status": "resolved",
+      "alertname": "OrdersDelayed",
+      "severity": "page",
+      "startsAt": "2026-12-21T05:39:21.95Z",
+      "startsAtVirtual": "2026-12-31T15:50:04.399Z",
+      "endsAt": "2026-12-21T05:52:11.95Z",
+      "summary": "Orders are shown DELAYED to reps and retailers"
+    },
+    {
+      "receivedAtReal": "2026-12-21T05:53:21.971Z",
+      "receivedAtVirtual": "2026-12-31T16:04:04.421Z",
+      "receiver": "page",
+      "status": "resolved",
+      "alertname": "OldestUnconfirmedOrder",
+      "severity": "page",
+      "startsAt": "2026-12-21T05:34:16.95Z",
+      "startsAtVirtual": "2026-12-31T15:44:59.399Z",
+      "endsAt": "2026-12-21T05:52:36.95Z",
+      "summary": "An accepted order is unconfirmed for more than 300 s (virtual); customers phone at 15 min"
+    },
+    {
+      "receivedAtReal": "2026-12-21T06:05:51.841Z",
+      "receivedAtVirtual": "2026-12-31T16:16:34.290Z",
+      "receiver": "warn",
+      "status": "resolved",
+      "alertname": "HeldRising",
+      "severity": "warn",
+      "startsAt": "2026-12-21T05:48:02.645Z",
+      "startsAtVirtual": "2026-12-31T15:58:45.094Z",
+      "endsAt": "2026-12-21T06:05:07.645Z",
+      "summary": "5 or more orders HELD in 15 min: customer service will need people"
+    }
+  ]
+}

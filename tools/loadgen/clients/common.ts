@@ -18,6 +18,47 @@ export interface ClientContext {
   spawn: (task: () => Promise<void>) => void;
   /** Clients that kept running at the end (e.g. still waiting): for the run summary. */
   notes: (name: string, detail?: Record<string, unknown>) => void;
+  /**
+   * A problem a rep or retailer can see (Step 4 detection evidence). When set, clients also check
+   * each accepted order once, phoneAfterMs after its 202, as a retailer about to phone would.
+   */
+  problem?: (kind: ProblemKind, detail: Record<string, unknown>) => void;
+}
+
+export type ProblemKind = 'intake-error' | 'delayed-seen' | 'unfulfilled-15m';
+
+/** States that are not a reason to phone: finished, or visibly with customer service. */
+const NOT_A_PROBLEM_AT_15 = new Set(['FULFILLED', 'FAILED', 'CLOSED_DUPLICATE', 'HELD']);
+const watched = new WeakMap<ClientContext, Set<string>>();
+
+/** An answer that is an intake error to the user (5xx, other error, no answer). */
+export function noteIfIntakeError(ctx: ClientContext, ref: string, answer: Answer, what: string): void {
+  if (answer.outcome === 'unavailable' || answer.outcome === 'error' || answer.outcome === 'no-answer') {
+    ctx.problem?.('intake-error', { ref, what, httpStatus: answer.httpStatus, outcome: answer.outcome });
+  }
+}
+
+/** Once per logical order: look at it phoneAfterMs after the 202 the client saw. */
+export function watchUnconfirmed(ctx: ClientContext, ref: string, orderNo: string, answeredAt: number): void {
+  if (!ctx.problem) return;
+  let seen = watched.get(ctx);
+  if (!seen) watched.set(ctx, (seen = new Set()));
+  if (seen.has(ref)) return;
+  seen.add(ref);
+  ctx.spawn(async () => {
+    await ctx.clock.sleepUntil(answeredAt + ctx.clients.phoneAfterMs);
+    let state: string | undefined;
+    try {
+      const res = await ctx.transport.getOrder(orderNo, ctx.clock.timeoutSignal(ctx.clients.repFirstWaitMs));
+      state = res.status === 200 ? (res.body as { state?: string }).state : undefined;
+      if (res.status >= 500) ctx.problem?.('intake-error', { ref, orderNo, what: 'status', httpStatus: res.status });
+    } catch {
+      ctx.problem?.('intake-error', { ref, orderNo, what: 'status', outcome: 'no-answer' });
+    }
+    if (state !== undefined && !NOT_A_PROBLEM_AT_15.has(state)) {
+      ctx.problem?.('unfulfilled-15m', { ref, orderNo, state, acceptedSeenAtVirtual: new Date(answeredAt).toISOString() });
+    }
+  });
 }
 
 const attemptCounters = new WeakMap<ClientContext, Map<string, number>>();
@@ -123,6 +164,8 @@ export async function submitOnce(
   }
   const dropped = answer.httpStatus !== null && (forceDrop || dropRng() < ctx.load.dropResponseRate);
   recordAttempt(ctx, o.ref, kind, sentAtVirtual, sentAtReal, answer, dropped);
+  noteIfIntakeError(ctx, o.ref, answer, 'order');
+  if (!dropped && answer.outcome === 'accepted' && answer.orderNo) watchUnconfirmed(ctx, o.ref, answer.orderNo, ctx.clock.now());
   return { answer, dropped };
 }
 
@@ -148,13 +191,19 @@ export async function followStatus(
     try {
       const res = await ctx.transport.getOrder(orderNo, ctx.clock.timeoutSignal(ctx.clients.repFirstWaitMs));
       state = res.status === 200 ? (res.body as { state?: string }).state : undefined;
+      if (res.status >= 500) ctx.problem?.('intake-error', { ref: o.ref, orderNo, what: 'status', httpStatus: res.status });
     } catch {
       state = undefined;
+      ctx.problem?.('intake-error', { ref: o.ref, orderNo, what: 'status', outcome: 'no-answer' });
     }
     if (!state) continue;
     if (state !== last) {
       ctx.ledger.write({ type: 'status', ref: o.ref, orderNo, state, delayed: state === 'DELAYED', atVirtual: ctx.clock.now() });
-      if (state === 'DELAYED' && last === '') ctx.notes('first-delayed-seen', { ref: o.ref, orderNo });
+      if (state === 'DELAYED') {
+        // Any change to DELAYED (it usually follows ACCEPTED), not only DELAYED as the first look.
+        ctx.notes('first-delayed-seen', { ref: o.ref, orderNo });
+        ctx.problem?.('delayed-seen', { ref: o.ref, orderNo });
+      }
       last = state;
     }
     if (TERMINAL.has(state)) return;

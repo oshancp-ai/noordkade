@@ -1,23 +1,36 @@
-// Relay replica entry point: WORKER_CONCURRENCY slots plus the DELAYED sweep.
+// Relay replica entry point: WORKER_CONCURRENCY slots plus the DELAYED sweep. Port
+// WORKER_HEALTH_PORT serves /health (compose healthcheck) and /metrics (Prometheus).
 import { createServer } from 'node:http';
-import { pino } from 'pino';
 import { clock, realNow } from '../clock/index.ts';
 import { loadConfig } from '../config/index.ts';
 import { migrate } from '../db/migrate.ts';
 import { createPool } from '../db/pool.ts';
+import { makeLogger } from '../logging.ts';
+import { newRegistry } from '../metrics/registry.ts';
+import { relayMetrics } from '../metrics/relay.ts';
 import { startDelayedSweep } from './delayed.ts';
 import { Relay } from './relay.ts';
 
 const config = loadConfig(process.env, realNow);
-const log = pino({ base: { service: 'worker', workerId: config.relay.workerId }, level: config.logLevel });
 const c = clock();
+const log = makeLogger({ service: 'worker', level: config.logLevel, clock: c, base: { workerId: config.relay.workerId } });
+const registry = newRegistry(true);
+const metrics = relayMetrics(registry, config.relay.concurrency);
 
 await migrate(config.databaseUrl); // no-op when intake already migrated (advisory lock)
 const pool = createPool(config.databaseUrl, config.relay.concurrency + 4, log);
-const relay = new Relay({ pool, clock: c, cfg: config.relay, warehouseUrl: config.warehouseUrl, log, listenUrl: config.databaseUrl });
+const relay = new Relay({ pool, clock: c, cfg: config.relay, warehouseUrl: config.warehouseUrl, log, listenUrl: config.databaseUrl, metrics });
 await relay.start();
 const stopSweep = startDelayedSweep(pool, c, config.relay.delayedSweepIntervalMs, config.delayedAfterMs, log);
 const health = createServer((req, res) => {
+  if (req.url === '/metrics') {
+    relay.circuit.state(c.now()); // let an open period that is over show as half-open
+    registry.metrics().then(
+      (body) => res.writeHead(200, { 'content-type': registry.contentType }).end(body),
+      () => res.writeHead(500).end(),
+    );
+    return;
+  }
   if (req.url !== '/health') {
     res.writeHead(404).end();
     return;
