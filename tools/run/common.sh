@@ -1,6 +1,20 @@
 # Shared parts of the scripted runs (replay.sh, peak.sh). Source after setting RUN_ID,
 # RUN_SCHEDULE and the WAREHOUSE_* variables. Needs: docker compose, node/npm on PATH.
-DB_URL=postgres://noordkade:noordkade@localhost:5432/noordkade
+# NK_STACK=1 (default) is the normal stack; NK_STACK=2 is a second, fully separate one (own Compose
+# project, containers, volumes and host ports), so two runs can go side by side (cert-pair.sh).
+NK_STACK="${NK_STACK:-1}"
+case "$NK_STACK" in
+  1) export COMPOSE_PROJECT_NAME=noordkade NK_PG_PORT=5432 NK_INTAKE_PORT=8080 NK_SIM_PORT=8090 \
+       NK_PROM_PORT=9090 NK_AM_PORT=9093 NK_GRAFANA_PORT=3000 ;;
+  2) export COMPOSE_PROJECT_NAME=noordkade2 NK_PG_PORT=15432 NK_INTAKE_PORT=18080 NK_SIM_PORT=18090 \
+       NK_PROM_PORT=19090 NK_AM_PORT=19093 NK_GRAFANA_PORT=13000 ;;
+  *) echo "NK_STACK must be 1 or 2 (got \"$NK_STACK\")" >&2; exit 2 ;;
+esac
+# Read by src/config, so every tool started from a run script talks to this stack.
+export DATABASE_URL="postgres://noordkade:noordkade@localhost:$NK_PG_PORT/noordkade"
+export INTAKE_URL="http://localhost:$NK_INTAKE_PORT"
+export WAREHOUSE_URL="http://localhost:$NK_SIM_PORT"
+PROM_URL="http://localhost:$NK_PROM_PORT"
 OUT=docs/evidence
 DAY="$(date +%F)"
 mkdir -p "runs/$RUN_ID"
@@ -8,10 +22,13 @@ LOG="runs/$RUN_ID/run.log"
 say() { echo "[$(date +%T)] $*" | tee -a "$LOG"; }
 
 # Empty the order tables and restart the given services on a clock that starts in 60 s.
-# WARNING: empties the orders/outbox/keys tables of the local Compose Postgres.
+# WARNING: empties the orders/outbox/keys tables of this stack's Postgres.
 start_stack() {
   docker compose build >>"$LOG" 2>&1 # images always match the code under test
   docker compose stop worker intake >/dev/null
+  docker compose up -d --wait postgres >>"$LOG" 2>&1
+  # A new stack has no tables yet. No RUN_SCHEDULE here: its start time is only set below.
+  env -u RUN_SCHEDULE npm run -s migrate >>"$LOG" 2>&1
   docker compose exec -T postgres psql -q -U noordkade -d noordkade -c "TRUNCATE idempotency_keys, outbox, order_lines, orders" >>"$LOG"
   RUN_REAL_START="$(node -e 'console.log(new Date(Date.now() + 60000).toISOString())')"
   export RUN_REAL_START
@@ -50,7 +67,7 @@ start_oncall() {
 
 # Scenario (c): kill a relay worker mid-call at the given virtual time, start it again 30 s later.
 start_kill_worker() {
-  setsid npm run -s run:kill-worker -- --at "$1" >"runs/$RUN_ID/kill-worker.log" 2>&1 &
+  setsid npm run -s run:kill-worker -- --at "$1" --container "$COMPOSE_PROJECT_NAME-worker-1" >"runs/$RUN_ID/kill-worker.log" 2>&1 &
   KW_PID=$!
 }
 
@@ -115,7 +132,7 @@ save_circuit_events() {
 # reconcile <report path>; sets RC to the reconciler's exit code.
 reconcile() {
   set +e
-  npm run -s reconcile -- --ledger "runs/$RUN_ID/ledger.jsonl" --db-url "$DB_URL" --sim-url http://localhost:8090 \
+  npm run -s reconcile -- --ledger "runs/$RUN_ID/ledger.jsonl" --db-url "$DATABASE_URL" --sim-url "$WAREHOUSE_URL" \
     --out "$1" | tee "runs/$RUN_ID/reconcile.txt"
   RC=${PIPESTATUS[0]}
   set -e

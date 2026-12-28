@@ -6,8 +6,10 @@
 #   tools/run/cert.sh <share 0|1>
 # Writes docs/evidence/step-5-<date>-{reconcile,summary}-share<N>.json, detection-share<N>.{json,md},
 # alerts/oncall-share<N>.jsonl and worker-kill-share<N>.json. Exit code = the reconciler's.
+# NK_STACK=2 runs it on the second stack; EVIDENCE_PREFIX (default step-5) names the evidence files.
+# Both shares side by side: tools/run/cert-pair.sh.
 # Keep the lid open and AC connected: a suspend breaks the shared clock (the watchdog aborts).
-# WARNING: empties the orders/outbox/keys tables of the local Compose Postgres.
+# WARNING: empties the orders/outbox/keys tables of the chosen stack's Postgres.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 source tools/run/awake.sh
@@ -18,10 +20,11 @@ export WAREHOUSE_TIMEOUT_RECORDED_SHARE="$SHARE"
 unset WAREHOUSE_OUTAGE_MINUTES WAREHOUSE_OUTAGE_START # defaults: day 2 16:40, 20 minutes (A1)
 export LOG_LEVEL="${LOG_LEVEL:-info}"
 source tools/run/common.sh
+EVIDENCE_PREFIX="${EVIDENCE_PREFIX:-step-5}"
 KILL_AT=2026-12-31T16:20:00+01:00
 TAG="share$SHARE"
 
-say "run $RUN_ID: schedule=$RUN_SCHEDULE share=$SHARE outage=16:40 for 20 min; worker kill at $KILL_AT"
+say "run $RUN_ID: schedule=$RUN_SCHEDULE stack=$NK_STACK share=$SHARE outage=16:40 for 20 min; worker kill at $KILL_AT"
 start_stack warehouse-sim intake worker prometheus alertmanager alertsink grafana
 start_watchdog
 start_csactor
@@ -39,14 +42,14 @@ stop_group "$CS_PID"
 stop_group "$OC_PID"
 save_circuit_events
 
-reconcile "$OUT/step-5-$DAY-reconcile-$TAG.json"
-npm run -s run:summary -- --run-id "$RUN_ID" --out "$OUT/step-5-$DAY-summary-$TAG.json" >/dev/null
-say "summary written to $OUT/step-5-$DAY-summary-$TAG.json"
+reconcile "$OUT/$EVIDENCE_PREFIX-$DAY-reconcile-$TAG.json"
+npm run -s run:summary -- --run-id "$RUN_ID" --out "$OUT/$EVIDENCE_PREFIX-$DAY-summary-$TAG.json" >/dev/null
+say "summary written to $OUT/$EVIDENCE_PREFIX-$DAY-summary-$TAG.json"
 set +e
-npm run -s run:detection -- --run-id "$RUN_ID" --out "$OUT/step-5-$DAY-detection-$TAG" | tee -a "$LOG"
+npm run -s run:detection -- --run-id "$RUN_ID" --prometheus-url "$PROM_URL" --out "$OUT/$EVIDENCE_PREFIX-$DAY-detection-$TAG" | tee -a "$LOG"
 DRC=${PIPESTATUS[0]}
 set -e
-for f in alerts oncall; do cp "runs/$RUN_ID/$f.jsonl" "$OUT/step-5-$DAY-$f-$TAG.jsonl" 2>/dev/null || say "no $f.jsonl"; done
-cp "runs/$RUN_ID/worker-kill.json" "$OUT/step-5-$DAY-worker-kill-$TAG.json" 2>/dev/null || say "no worker-kill.json"
+for f in alerts oncall; do cp "runs/$RUN_ID/$f.jsonl" "$OUT/$EVIDENCE_PREFIX-$DAY-$f-$TAG.jsonl" 2>/dev/null || say "no $f.jsonl"; done
+cp "runs/$RUN_ID/worker-kill.json" "$OUT/$EVIDENCE_PREFIX-$DAY-worker-kill-$TAG.json" 2>/dev/null || say "no worker-kill.json"
 say "reconciler exit code: $RC; detection exit code: $DRC"
 exit "$RC"

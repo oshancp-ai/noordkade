@@ -1,0 +1,14 @@
+
+> noordkade-order-intake@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/oshan/localhost/noordkade
+
+
+ Test Files  30 passed (30)
+      Tests  281 passed (281)
+   Start at  01:26:11
+   Duration  9.53s (tests 90%, import 7%, transform 3%)
+
+tests exit 0

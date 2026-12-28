@@ -68,7 +68,7 @@ Throughput is modest; the hard problems are unknown outcomes and people re-enter
 12. **Timeout 20 s.** Above the 8 s peak so slowness is not treated as failure; short enough that
     hanging calls during an outage free their slots quickly.
 13. **Shared virtual clock** for compressed replays: all components take time from one schedule,
-    so time rules behave as on real days. 16:00–17:30 on day 2 runs at real speed: the stated
+    so time rules behave as on real days. 16:00–17:15 on day 2 runs at real speed: the stated
     hour plus the outage's end at 17:00, the replay, the drain and the re-entries around it.
 14. **Retention.** Orders 13 months online, then archive up to 7 years (finance). Logs 30 days:
     incidents and customer queries are investigated within days, and the order history itself
@@ -181,7 +181,9 @@ retailer ID identifies one outlet (A7).
 - **No ordering guarantee** between orders.
 - **Test-only:** in compressed segments real processing time is stretched by the factor, and alert
   windows run in real time, so detection and peak results are taken from the real-time window
-  (day 2, 16:00–17:30).
+  (day 2, 16:00–17:15; the Step 5 gate runs used 16:00–17:30). At ×120 a large chain
+  batch can reach the 20 s batch deadline and get a 503, and clients may time out, only because of the
+  compression; they resend.
 
 ## Consequences
 - Intake latency is independent of the warehouse.

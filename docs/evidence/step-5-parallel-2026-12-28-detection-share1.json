@@ -1,0 +1,285 @@
+{
+  "runId": "step5-cert-share1-20261228-232939",
+  "schedule": {
+    "name": "certification-2026-12-28",
+    "segments": [
+      {
+        "virtualFrom": 1798606800000,
+        "virtualTo": 1798610400000,
+        "speed": 120,
+        "note": "day 1 before trading"
+      },
+      {
+        "virtualFrom": 1798610400000,
+        "virtualTo": 1798653600000,
+        "speed": 120,
+        "note": "day 1 trading"
+      },
+      {
+        "virtualFrom": 1798653600000,
+        "virtualTo": 1798696800000,
+        "speed": 600,
+        "note": "night 1"
+      },
+      {
+        "virtualFrom": 1798696800000,
+        "virtualTo": 1798729200000,
+        "speed": 120,
+        "note": "day 2 before the peak hour"
+      },
+      {
+        "virtualFrom": 1798729200000,
+        "virtualTo": 1798733700000,
+        "speed": 1,
+        "note": "REAL TIME: peak hour, outage 16:40-17:00, replay, drain, re-entries"
+      },
+      {
+        "virtualFrom": 1798733700000,
+        "virtualTo": 1798740000000,
+        "speed": 60,
+        "note": "day 2 after the peak"
+      },
+      {
+        "virtualFrom": 1798740000000,
+        "virtualTo": 1798783200000,
+        "speed": 600,
+        "note": "night 2"
+      },
+      {
+        "virtualFrom": 1798783200000,
+        "virtualTo": 1798826400000,
+        "speed": 300,
+        "note": "tail day 3: tablet replays, chain manual resends (A9), customer service"
+      },
+      {
+        "virtualFrom": 1798826400000,
+        "virtualTo": 1798869600000,
+        "speed": 600,
+        "note": "night 3"
+      },
+      {
+        "virtualFrom": 1798869600000,
+        "virtualTo": 1798912800000,
+        "speed": 300,
+        "note": "tail day 4"
+      },
+      {
+        "virtualFrom": 1798912800000,
+        "virtualTo": 1798956000000,
+        "speed": 600,
+        "note": "night 4"
+      },
+      {
+        "virtualFrom": 1798956000000,
+        "virtualTo": 1798999200000,
+        "speed": 300,
+        "note": "tail day 5: last tablet replays (3 days after day-2 creation)"
+      },
+      {
+        "virtualFrom": 1798999200000,
+        "virtualTo": 1799042400000,
+        "speed": 600,
+        "note": "night 5"
+      },
+      {
+        "virtualFrom": 1799042400000,
+        "virtualTo": null,
+        "speed": 300,
+        "note": "tail day 6: customer service decides the last HELD orders; run ends when the load generator is done"
+      }
+    ]
+  },
+  "runRealStart": "2026-12-28T18:00:42.353Z",
+  "outage": {
+    "configuredStart": "2026-12-31T15:40:00.000Z",
+    "start": "2026-12-31T15:40:00.001Z",
+    "end": "2026-12-31T16:00:00.001Z",
+    "events": [
+      {
+        "at": "2026-12-31T15:40:00.001Z",
+        "active": true,
+        "cause": "schedule"
+      },
+      {
+        "at": "2026-12-31T16:00:00.001Z",
+        "active": false,
+        "cause": "schedule"
+      }
+    ]
+  },
+  "verdict": {
+    "pass": true,
+    "pagedBeforeProblem": true,
+    "targetMet": true,
+    "firstPageAfterOutage": {
+      "at": "2026-12-31T15:42:07.609Z",
+      "what": "CircuitNotClosed"
+    },
+    "pageAfterOutageStartS": 127.608,
+    "firstSeenAfterOutage": {
+      "at": "2026-12-31T15:54:54.443Z",
+      "what": "unfulfilled-15m NK-2026-006192 (L-006231)"
+    },
+    "firstPossibleAfterOutage": {
+      "at": "2026-12-31T15:49:56.732Z",
+      "what": "delayed_at NK-2026-006192"
+    },
+    "pageLeadS": 469.123,
+    "falsePages": [],
+    "problemsBeforeOutage": [],
+    "unpagedProblemsBeforeOutage": [],
+    "realTimeWindowStart": "2026-12-31T15:00:00.000Z",
+    "beforeWindowNotJudged": {
+      "pages": [],
+      "problems": [
+        {
+          "at": "2026-12-30T14:06:57.600Z",
+          "what": "intake-error (batch:B-00102)"
+        },
+        {
+          "at": "2026-12-30T14:06:57.600Z",
+          "what": "intake unavailable (L-002032)"
+        }
+      ]
+    }
+  },
+  "firstSeenByKind": {
+    "intake-error": {
+      "at": "2026-12-30T14:06:57.600Z",
+      "orderNo": null,
+      "ref": "batch:B-00102"
+    },
+    "delayed-seen": {
+      "at": "2026-12-31T15:54:54.451Z",
+      "orderNo": "NK-2026-006192",
+      "ref": "L-006231"
+    },
+    "unfulfilled-15m": {
+      "at": "2026-12-31T15:54:54.443Z",
+      "orderNo": "NK-2026-006192",
+      "ref": "L-006231"
+    }
+  },
+  "problemsSeen": 129,
+  "orders": {
+    "byState": {
+      "CLOSED_DUPLICATE": 12,
+      "FAILED": 84,
+      "FULFILLED": 6955
+    },
+    "delayed": 121,
+    "held_ever": 16,
+    "released": 4
+  },
+  "intakeLatency": {
+    "p99DuringOutageS": {
+      "/orders": 0.024486440677966105,
+      "/chain-batches": 0.48250000000000004
+    },
+    "p99BeforeOutageS": {
+      "/orders": 0.024437500000000008,
+      "/chain-batches": 0.24699999999999997
+    },
+    "errors5xxDuringOutage": {
+      "all": 0
+    }
+  },
+  "alerts": [
+    {
+      "receivedAtReal": "2026-12-28T18:55:01.960Z",
+      "receivedAtVirtual": "2026-12-31T15:42:07.609Z",
+      "receiver": "page",
+      "status": "firing",
+      "alertname": "CircuitNotClosed",
+      "severity": "page",
+      "startsAt": "2026-12-28T18:54:56.95Z",
+      "startsAtVirtual": "2026-12-31T15:42:02.597Z",
+      "endsAt": null,
+      "summary": "Warehouse circuit breaker open or half-open in a relay replica for 60 s: the warehouse is not answering"
+    },
+    {
+      "receivedAtReal": "2026-12-28T18:58:01.958Z",
+      "receivedAtVirtual": "2026-12-31T15:45:07.606Z",
+      "receiver": "page",
+      "status": "firing",
+      "alertname": "OldestUnconfirmedOrder",
+      "severity": "page",
+      "startsAt": "2026-12-28T18:57:56.95Z",
+      "startsAtVirtual": "2026-12-31T15:45:02.597Z",
+      "endsAt": null,
+      "summary": "An accepted order is unconfirmed for more than 300 s (virtual); customers phone at 15 min"
+    },
+    {
+      "receivedAtReal": "2026-12-28T19:03:01.959Z",
+      "receivedAtVirtual": "2026-12-31T15:50:07.606Z",
+      "receiver": "page",
+      "status": "firing",
+      "alertname": "OrdersDelayed",
+      "severity": "page",
+      "startsAt": "2026-12-28T19:02:56.95Z",
+      "startsAtVirtual": "2026-12-31T15:50:02.597Z",
+      "endsAt": null,
+      "summary": "Orders are shown DELAYED to reps and retailers"
+    },
+    {
+      "receivedAtReal": "2026-12-28T19:12:12.654Z",
+      "receivedAtVirtual": "2026-12-31T15:59:18.301Z",
+      "receiver": "warn",
+      "status": "firing",
+      "alertname": "HeldRising",
+      "severity": "warn",
+      "startsAt": "2026-12-28T19:11:42.645Z",
+      "startsAtVirtual": "2026-12-31T15:58:48.292Z",
+      "endsAt": null,
+      "summary": "5 or more orders HELD in 15 min: customer service will need people"
+    },
+    {
+      "receivedAtReal": "2026-12-28T19:14:01.971Z",
+      "receivedAtVirtual": "2026-12-31T16:01:07.618Z",
+      "receiver": "page",
+      "status": "resolved",
+      "alertname": "CircuitNotClosed",
+      "severity": "page",
+      "startsAt": "2026-12-28T18:54:56.95Z",
+      "startsAtVirtual": "2026-12-31T15:42:02.597Z",
+      "endsAt": "2026-12-28T19:13:41.95Z",
+      "summary": "Warehouse circuit breaker open or half-open in a relay replica for 60 s: the warehouse is not answering"
+    },
+    {
+      "receivedAtReal": "2026-12-28T19:16:01.969Z",
+      "receivedAtVirtual": "2026-12-31T16:03:07.617Z",
+      "receiver": "page",
+      "status": "resolved",
+      "alertname": "OrdersDelayed",
+      "severity": "page",
+      "startsAt": "2026-12-28T19:02:56.95Z",
+      "startsAtVirtual": "2026-12-31T15:50:02.597Z",
+      "endsAt": "2026-12-28T19:15:51.95Z",
+      "summary": "Orders are shown DELAYED to reps and retailers"
+    },
+    {
+      "receivedAtReal": "2026-12-28T19:16:01.971Z",
+      "receivedAtVirtual": "2026-12-31T16:03:07.618Z",
+      "receiver": "page",
+      "status": "resolved",
+      "alertname": "OldestUnconfirmedOrder",
+      "severity": "page",
+      "startsAt": "2026-12-28T18:57:56.95Z",
+      "startsAtVirtual": "2026-12-31T15:45:02.597Z",
+      "endsAt": "2026-12-28T19:16:01.95Z",
+      "summary": "An accepted order is unconfirmed for more than 300 s (virtual); customers phone at 15 min"
+    },
+    {
+      "receivedAtReal": "2026-12-28T19:32:12.668Z",
+      "receivedAtVirtual": "2027-01-01T12:46:34.800Z",
+      "receiver": "warn",
+      "status": "resolved",
+      "alertname": "HeldRising",
+      "severity": "warn",
+      "startsAt": "2026-12-28T19:11:42.645Z",
+      "startsAtVirtual": "2026-12-31T15:58:48.292Z",
+      "endsAt": "2026-12-28T19:31:42.645Z",
+      "summary": "5 or more orders HELD in 15 min: customer service will need people"
+    }
+  ]
+}

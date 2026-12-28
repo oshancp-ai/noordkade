@@ -92,6 +92,24 @@ export function reconcile(ledger: LedgerEntry[], db: DbOrder[], warehouse: Wareh
   }
   const recorded = new Map(warehouse.filter((w) => w.recordedAt !== null).map((w) => [w.orderNo, w]));
 
+  /**
+   * PLAN intake rule 5: a repeat of a FAILED order is accepted, not held, so it ends FAILED like
+   * its original (the warehouse rejects the same contents again). Returns that original, or
+   * undefined unless: the original was planned as a warehouse rejection; both are one order, FAILED
+   * with the same code; the repeat was never held; and the warehouse recorded neither.
+   * Not checked here: that the original had already FAILED when the repeat came in (we store no
+   * time of failure). Both being rejected, a missed hold could not cause a second delivery.
+   */
+  const orderByRef = new Map(orders.map((o) => [o.ref, o]));
+  const originalFailedAlike = (lo: LedgerOrder, rows: DbOrder[]): DbOrder | undefined => {
+    if (!lo.relatedRef || orderByRef.get(lo.relatedRef)?.expected !== 'warehouse-reject') return undefined;
+    const originals = dbByRef.get(lo.relatedRef) ?? [];
+    const [original, repeat] = [originals[0], rows[0]];
+    if (originals.length !== 1 || rows.length !== 1 || !original || !repeat) return undefined;
+    const alike = original.state === 'FAILED' && repeat.state === 'FAILED' && !!original.failureCode && original.failureCode === repeat.failureCode;
+    return alike && !repeat.heldOf && !recorded.has(original.orderNo) && !recorded.has(repeat.orderNo) ? original : undefined;
+  };
+
   const claimedOrderNos = new Set<string>();
   const judgements: Judgement[] = orders.map((lo) => {
     const attempts = attemptsByRef.get(lo.ref) ?? [];
@@ -170,6 +188,8 @@ export function reconcile(ledger: LedgerEntry[], db: DbOrder[], warehouse: Wareh
         if (records > 0) return judge('DUPLICATED', 'the re-entry was sent to the warehouse as a second delivery');
         if (rows.every((r) => r.state === 'CLOSED_DUPLICATE')) return judge('OK', `closed as a repeat of ${rows[0]!.heldOf ?? '?'}`);
         if (rows.some((r) => OPEN_STATES.has(r.state))) return judge('UNFINISHED', `still ${base.dbStates.join(', ')} at the end of the run`);
+        const failedOriginal = originalFailedAlike(lo, rows);
+        if (failedOriginal) return judge('OK', `accepted after its original ${failedOriginal.orderNo} FAILED, then FAILED for the same reason ${failedOriginal.failureCode}`);
         return judge('UNEXPECTED', `ended ${base.dbStates.join(', ')} instead of CLOSED_DUPLICATE`);
       }
     }

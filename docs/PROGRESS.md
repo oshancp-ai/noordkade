@@ -307,10 +307,24 @@ Share 0 / share 1:
    under the 2 s page.
 3. **A 60 s Postgres stop sends no page:** `IntakeErrors` needs 120 s of 5xx answers. A longer stop
    was not tested.
-4. **No re-entry arrived after the drain** in either run, so that phase was not exercised.
-5. **The run scripts need Postgres running** before they start: `docker compose up -d postgres`.
-6. **Planned next (agreed 2026-12-22):** run share 0 and share 1 in parallel on two isolated stacks,
-   before the Step 7 rehearsal. Compare it once with a solo run for CPU contention.
+4. **Seen in the parallel pair (share 1):** a re-entry after the drain, held and closed. Neither gate
+   run had one.
+5. **Resolved 2026-12-28:** the run scripts start Postgres and migrate it themselves.
+6. **Done 2026-12-29:** both shares in parallel on two stacks (`tools/run/cert-pair.sh`), see below.
 7. **Not yet seen in a real run:** the 429 and failure-ratio warnings.
 8. **Still open:** the per-replica circuit state (Step 3 item 5) and the `accepted_at` order between
    racing identical requests (Step 2 item 4).
+
+## Parallel certification runs (2026-12-29, between Steps 5 and 6)
+Evidence: `evidence/step-5-parallel-2026-12-28-comparison.md`. The gate 1 evidence is still the solo pair.
+- **Built:** `NK_STACK` (second stack with its own ports, database and volumes), `cert-pair.sh`, and a
+  shorter `certification` schedule. Both shares take 100 min together, against 134.5 min each.
+- **Result:** share 1 OK 7,077 of 7,077. Share 0 was first NOT OK (1 UNEXPECTED): the reconciler
+  expected a repeat of a FAILED order to be closed, against intake rule 5. After correcting that
+  rule, the same saved data gives OK 7,078 of 7,078. The pair was not run again.
+- **Against the limits set before the run:** all met. The closest is chain-batch p99 in the outage at
+  share 0: 965 ms (limit 1 s).
+- **Compression-only 503s:** 53 and 13 order attempts, all accepted on resend.
+- **Tests:** 281 in total (4 new).
+- **Open:** no full run has started with the corrected reconciler rule yet; the next pair (Step 7
+  rehearsal) will be the first.

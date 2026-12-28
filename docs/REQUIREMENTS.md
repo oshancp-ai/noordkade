@@ -119,7 +119,7 @@ must show the numbers.
 - Compression must not change what the system sees: time rules (10-minute rule, client retry
   intervals, tablet replays up to 3 days later) behave as on the real days.
 - Record what was compressed and how; report peak-hour results from the real-time hour.
-  Our schedule extends real speed to 17:30, so the warehouse's return at 17:00 (A1), the
+  Our schedule extends real speed to 17:15 (17:30 until 2026-12-28), so the warehouse's return at 17:00 (A1), the
   operations replay, the drain and re-entries just after the replay also run in real time.
 - The failure test must include: portal orders with no key; a rep or retailer re-entering an
   order that could not reach the warehouse, around the time operations replays it.

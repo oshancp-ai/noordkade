@@ -30,7 +30,7 @@ Target layout is in `docs/PLAN.md` ("Repo layout"); build it step by step, not a
   JSONL ledger. `tools/reconcile` joins ledger ↔ DB ↔ simulator by identifier and exits non-zero
   on LOST / DUPLICATED / UNEXPECTED / UNFINISHED.
 - Alert windows run in real time even in compressed segments, so detection and peak results
-  count only from the real-time window (day 2, 16:00–17:30).
+  count only from the real-time window (day 2, 16:00–17:15 in `certification`).
 
 ## Must-pass invariants (never break these)
 1. Zero lost orders: every intended order ends fulfilled, or visibly finished with a reason
@@ -124,13 +124,17 @@ Node 22.15.0 (`.nvmrc`); the host's default `node` is v12, so run `nvm use` firs
   The load generator writes every user-visible problem to `runs/<id>/problems.jsonl`.
   Run scripts block idle suspend (`tools/run/awake.sh`), but closing the lid still suspends: a
   watchdog then aborts the run (exit 3, `runs/<id>/INVALID`). Keep the lid open and AC connected.
-- Certification runs (Step 5 done-check, gate 1, ~140 real min each; lid open, AC on):
+- Certification runs, both shares side by side (~100 real min; lid open, AC on, no other heavy work):
+  `tools/run/cert-pair.sh` (share 0 on stack 1, share 1 on stack 2; evidence prefix
+  `step-5-parallel`, set `EVIDENCE_PREFIX` to change it; `runs/cert-pair-<ts>/`). `NK_STACK=2` puts any
+  run script on the second stack: Compose project `noordkade2`, ports 15432, 18080, 18090, 19090,
+  19093, 13000. Remove it with `docker compose -p noordkade2 down -v`.
+- One certification run (gate 1, ~100 real min; lid open, AC on):
   `tools/run/cert.sh 0` and `tools/run/cert.sh 1` (schedule `certification`, outage 16:40–17:00,
   customer-service actor, scripted on-call, a relay worker killed mid-call at 16:20); writes
   `docs/evidence/step-5-<date>-{reconcile,summary}-share<N>.json`, `detection-share<N>.{json,md}`,
   `{alerts,oncall}-share<N>.jsonl`, `worker-kill-share<N>.json`; exit = reconciler's.
   Postgres-restart run (scenario d, not a gate, ~50 min): `tools/run/dbrestart.sh` (`DOWN_S`, default 60).
-  All run scripts need Postgres up first: `docker compose up -d postgres`.
 - Runbook: `docs/RUNBOOK.md`. Scripted on-call (automated runs): `npm run oncall` (page → one lookup
   a minute → `delayed replay` → drain; `runs/<id>/oncall.jsonl`). Kill a worker mid-call:
   `npm run run:kill-worker -- --at <virtual ISO>`. Wait for a virtual time: `npm run -s run:at -- <ISO>`.

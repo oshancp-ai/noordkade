@@ -35,7 +35,7 @@ save_circuit_events
 reconcile "$OUT/step-4-$DAY-reconcile-peak.json" # information only: Step 4 is not a gate
 cp "runs/$RUN_ID/alerts.jsonl" "$OUT/step-4-$DAY-alerts.jsonl" 2>/dev/null || say "no alerts.jsonl"
 set +e
-npm run -s run:detection -- --run-id "$RUN_ID" --out "$OUT/step-4-$DAY-detection" | tee -a "$LOG"
+npm run -s run:detection -- --run-id "$RUN_ID" --prometheus-url "$PROM_URL" --out "$OUT/step-4-$DAY-detection" | tee -a "$LOG"
 DRC=${PIPESTATUS[0]}
 set -e
 say "detection verdict exit code: $DRC (reconciler: $RC)"

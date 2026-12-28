@@ -1,0 +1,22 @@
+{
+  "container": "noordkade2-worker-1",
+  "workerId": "worker-b39b5eee3dbd-1-d6bf0e",
+  "inFlightAtKill": 1,
+  "killed": {
+    "atVirtual": "2026-12-31T15:20:46.340Z",
+    "atReal": "2026-12-28T18:33:40.693Z"
+  },
+  "started": {
+    "atVirtual": "2026-12-31T15:21:16.521Z",
+    "atReal": "2026-12-28T18:34:10.874Z"
+  },
+  "newWorkerId": "worker-b39b5eee3dbd-1-aea23e",
+  "leaseMs": 60000,
+  "leased": [
+    {
+      "orderNo": "NK-2026-005899",
+      "attemptsAtKill": 1,
+      "leaseUntil": "2026-12-31T15:21:46.005Z"
+    }
+  ]
+}

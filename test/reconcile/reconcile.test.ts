@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { readLedger, type LedgerEntry } from '../../tools/loadgen/ledger.ts';
+import { readLedger, type LedgerEntry, type LedgerOrder } from '../../tools/loadgen/ledger.ts';
 import { reconcile, type DbOrder, type WarehouseOrder } from '../../tools/reconcile/core.ts';
 import { readDbFile } from '../../tools/reconcile/read-db.ts';
 import { readSimFile } from '../../tools/reconcile/read-sim.ts';
@@ -110,6 +110,43 @@ describe('verdicts', () => {
 
   it('DUPLICATED: a re-entry released and delivered', () => {
     expect(verdictOf([lo('r', 'close-duplicate', { intent: 're-entry' }), acc('r', 'N2')], [row('N2', 'r', 'FULFILLED')], [recd('N2')])).toEqual(['DUPLICATED']);
+  });
+
+  describe('a re-entry of an order the warehouse rejects', () => {
+    const FAILED = { failureCode: 'DISCONTINUED_PRODUCT' };
+    const judged = (o: { expected?: LedgerOrder['expected']; related?: string; original?: DbOrder[]; repeat?: DbOrder[]; sim?: WarehouseOrder[] } = {}) => {
+      const ledger = [
+        lo('o', o.expected ?? 'warehouse-reject'), acc('o', 'N1'),
+        lo('r', 'close-duplicate', { intent: 're-entry', relatedRef: o.related ?? 'o' }), acc('r', 'N2'),
+      ];
+      const db = [...(o.original ?? [row('N1', 'o', 'FAILED', FAILED)]), ...(o.repeat ?? [row('N2', 'r', 'FAILED', FAILED)])];
+      return reconcile(ledger, db, o.sim ?? []).judgements[1]!;
+    };
+
+    it('OK: accepted after its original FAILED, then FAILED for the same reason', () => {
+      expect(judged()).toMatchObject({ verdict: 'OK', reason: expect.stringContaining('original N1 FAILED') });
+    });
+
+    it('UNEXPECTED: every other way to end FAILED', () => {
+      const other = { failureCode: 'PRICE_MISMATCH' };
+      expect(judged({ repeat: [row('N2', 'r', 'FAILED', other)] }).verdict).toBe('UNEXPECTED');
+      expect(judged({ original: [row('N1', 'o', 'FAILED')], repeat: [row('N2', 'r', 'FAILED')] }).verdict).toBe('UNEXPECTED'); // no reason
+      expect(judged({ original: [row('N1', 'o', 'FULFILLED')], sim: [recd('N1')] }).verdict).toBe('UNEXPECTED');
+      expect(judged({ sim: [recd('N1')] }).verdict).toBe('UNEXPECTED'); // the warehouse has the original after all
+      expect(judged({ expected: 'deliver' }).verdict).toBe('UNEXPECTED'); // the original was a valid order
+      expect(judged({ related: 'unknown' }).verdict).toBe('UNEXPECTED');
+      expect(judged({ original: [] }).verdict).toBe('UNEXPECTED');
+      expect(judged({ repeat: [row('N2', 'r', 'FAILED', { ...FAILED, heldOf: 'N1' })] }).verdict).toBe('UNEXPECTED'); // held, then released
+      expect(judged({ repeat: [row('N2', 'r', 'FAILED', FAILED), row('N3', 'r', 'FAILED', FAILED)] }).verdict).toBe('UNEXPECTED');
+    });
+
+    it('DUPLICATED: the warehouse recorded the repeat', () => {
+      expect(judged({ sim: [recd('N2')] }).verdict).toBe('DUPLICATED');
+    });
+
+    it('UNFINISHED: the repeat is still open', () => {
+      expect(judged({ repeat: [row('N2', 'r', 'RETRY_WAIT')] }).verdict).toBe('UNFINISHED');
+    });
   });
 
   it('DUPLICATED: two order numbers under one client key', () => {

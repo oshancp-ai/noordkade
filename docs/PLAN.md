@@ -130,7 +130,8 @@ open, only half-open probes are sent. When it closes, DELAYED orders become due 
 Tasks
 - `src/clock`: virtual now, sleep and timeouts from `RUN_SCHEDULE` and the real run start, the
   same in every process. Each segment has its own speed.
-- Certification schedule: day 1 and day 2 to 16:00 compressed; day-2 16:00–17:30 at speed 1
+- Certification schedule: day 1 and day 2 to 16:00 compressed; day-2 16:00–17:15 at speed 1
+  (17:30 until 2026-12-28, see Step 5)
   (the stated hour plus the warehouse's return at 17:00, the replay, the drain and the
   re-entries just after the replay); tail compressed until the last tablet replay (≤3 days after creation), chain manual resends and
   customer-service hours have played out. Pick each factor so that real p99 processing × factor
@@ -161,7 +162,8 @@ Tasks
 - Reconciler: joins ledger ↔ database ↔ simulator by identifier. Per logical order:
   OK = fulfilled with exactly one warehouse record; expected warehouse rejection → FAILED with
   reason; expected intake rejection → answered with reason; re-entry → CLOSED_DUPLICATE and its
-  original fulfilled once; top-up → released and fulfilled.
+  original fulfilled once (or, if its original had already FAILED, accepted and FAILED for the same
+  reason, intake rule 5); top-up → released and fulfilled.
   NOT OK = LOST (intended order with no warehouse record and no visible terminal state, or a
   top-up closed as duplicate), DUPLICATED (more than one warehouse record for one intended order),
   UNEXPECTED (e.g. a valid order FAILED), UNFINISHED (still accepted/delayed/held at end of run).
@@ -287,6 +289,19 @@ Agreed 2026-12-22:
   reported, not forced.
 - Detection in the certification runs is judged from the real-time window only; pages and
   problems in compressed segments are listed apart (alert windows run in real time).
+
+Agreed 2026-12-28 (after the step was committed):
+- Both certification runs can go side by side on two separate stacks (`tools/run/cert-pair.sh`,
+  `NK_STACK`).
+- Shorter `certification` schedule: trading days ×120 (was ×60), real time until 17:15 (was 17:30),
+  tail days ×300 (was ×120). A run takes about 100 min instead of 134. The Step 5 gate runs used the
+  old one.
+- Accepted: at ×120 some clients may time out and resend only because of the compression. These are
+  counted per segment. The pair showed another effect: a large chain batch can reach
+  `BATCH_DEADLINE_MS` (about 0.17 s real) and get a 503; the chain resends it.
+
+Agreed 2026-12-29: the reconciler accepts a re-entry that ended FAILED like its already FAILED
+original. It used to expect CLOSED_DUPLICATE for every re-entry, against intake rule 5.
 
 ## Step 6 — ADR, cost, reusable asset
 Tasks

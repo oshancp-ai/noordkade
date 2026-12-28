@@ -9,7 +9,7 @@ describe('schedule parsing', () => {
   it('loads the certification schedule with the real-time window at speed 1', () => {
     const realWindow = cert.segments.find((s) => s.speed === 1)!;
     expect(new Date(realWindow.virtualFrom).toISOString()).toBe('2026-12-31T15:00:00.000Z'); // 16:00 +01:00
-    expect(new Date(realWindow.virtualTo).toISOString()).toBe('2026-12-31T16:30:00.000Z'); // 17:30 +01:00
+    expect(new Date(realWindow.virtualTo).toISOString()).toBe('2026-12-31T16:15:00.000Z'); // 17:15 +01:00
     expect(cert.segments.at(-1)!.virtualTo).toBe(Infinity);
   });
 

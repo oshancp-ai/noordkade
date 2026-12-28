@@ -1,0 +1,589 @@
+{
+  "runId": "step5-cert-share0-20261228-232939",
+  "orders": {
+    "byState": {
+      "CLOSED_DUPLICATE": 12,
+      "FAILED": 85,
+      "FULFILLED": 6955
+    },
+    "bySource": {
+      "chain": 2184,
+      "portal": 1420,
+      "rep": 3448
+    }
+  },
+  "delayedEver": 121,
+  "schedule": {
+    "name": "certification-2026-12-28",
+    "realStart": "2026-12-28T18:00:42.293Z"
+  },
+  "realTimeWindow": {
+    "window": {
+      "from": "2026-12-31T15:00:00.000Z",
+      "to": "2026-12-31T16:15:00.000Z",
+      "speed": 1
+    },
+    "acceptedInPeakHour": 880,
+    "fulfilmentSecondsPeakHour": {
+      "n": 865,
+      "p50": 9.038,
+      "p95": 1043.473,
+      "p99": 1174.288,
+      "max": 1254.38
+    },
+    "largestBacklog": {
+      "orders": 366,
+      "atVirtual": "2026-12-31T15:59:50.000Z"
+    },
+    "delayedInWindow": 121,
+    "largestDelayedOpen": {
+      "orders": 106,
+      "atVirtual": "2026-12-31T16:00:10.000Z"
+    },
+    "lastDelayedOpenAtVirtual": "2026-12-31T16:03:40.000Z"
+  },
+  "operations": {
+    "timeline": [
+      {
+        "event": "page-seen",
+        "atVirtual": "2026-12-31T15:42:00.061Z",
+        "atReal": "2026-12-28T18:54:54.355Z",
+        "alertname": "CircuitNotClosed",
+        "receivedAtVirtual": "2026-12-31T15:41:57.671Z"
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:42:20.102Z",
+        "atReal": "2026-12-28T18:55:14.395Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:43:20.057Z",
+        "atReal": "2026-12-28T18:56:14.350Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:44:20.062Z",
+        "atReal": "2026-12-28T18:57:14.355Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:45:20.059Z",
+        "atReal": "2026-12-28T18:58:14.352Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:46:20.039Z",
+        "atReal": "2026-12-28T18:59:14.332Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:47:20.061Z",
+        "atReal": "2026-12-28T19:00:14.354Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:48:20.054Z",
+        "atReal": "2026-12-28T19:01:14.347Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:49:20.046Z",
+        "atReal": "2026-12-28T19:02:14.339Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:50:20.057Z",
+        "atReal": "2026-12-28T19:03:14.350Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:51:20.061Z",
+        "atReal": "2026-12-28T19:04:14.354Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:52:20.052Z",
+        "atReal": "2026-12-28T19:05:14.345Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:53:20.058Z",
+        "atReal": "2026-12-28T19:06:14.351Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:54:20.043Z",
+        "atReal": "2026-12-28T19:07:14.336Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:55:20.042Z",
+        "atReal": "2026-12-28T19:08:14.335Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:56:20.052Z",
+        "atReal": "2026-12-28T19:09:14.345Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:57:20.056Z",
+        "atReal": "2026-12-28T19:10:14.349Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:58:20.056Z",
+        "atReal": "2026-12-28T19:11:14.349Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T15:59:20.056Z",
+        "atReal": "2026-12-28T19:12:14.349Z",
+        "orderNo": "NK-2026-064000",
+        "status": "timeout",
+        "warehouseAnswers": false
+      },
+      {
+        "event": "lookup",
+        "atVirtual": "2026-12-31T16:00:08.076Z",
+        "atReal": "2026-12-28T19:13:02.369Z",
+        "orderNo": "NK-2026-064000",
+        "status": 404,
+        "warehouseAnswers": true
+      },
+      {
+        "event": "replay",
+        "atVirtual": "2026-12-31T16:00:08.081Z",
+        "atReal": "2026-12-28T19:13:02.374Z",
+        "delayedMadeDue": 3
+      },
+      {
+        "event": "drain",
+        "atVirtual": "2026-12-31T16:00:08.082Z",
+        "atReal": "2026-12-28T19:13:02.375Z",
+        "delayedOpen": 105
+      },
+      {
+        "event": "drain",
+        "atVirtual": "2026-12-31T16:01:00.020Z",
+        "atReal": "2026-12-28T19:13:54.313Z",
+        "delayedOpen": 62
+      },
+      {
+        "event": "drain",
+        "atVirtual": "2026-12-31T16:02:00.061Z",
+        "atReal": "2026-12-28T19:14:54.354Z",
+        "delayedOpen": 18
+      },
+      {
+        "event": "drain",
+        "atVirtual": "2026-12-31T16:03:00.068Z",
+        "atReal": "2026-12-28T19:15:54.361Z",
+        "delayedOpen": 4
+      },
+      {
+        "event": "drain",
+        "atVirtual": "2026-12-31T16:04:00.060Z",
+        "atReal": "2026-12-28T19:16:54.353Z",
+        "delayedOpen": 0
+      },
+      {
+        "event": "drained",
+        "atVirtual": "2026-12-31T16:04:00.060Z",
+        "atReal": "2026-12-28T19:16:54.353Z"
+      }
+    ],
+    "replayAtVirtual": "2026-12-31T16:00:08.081Z",
+    "drainedAtVirtual": "2026-12-31T16:04:00.060Z",
+    "drainSeconds": 231.979
+  },
+  "reentries": {
+    "counts": {
+      "before-replay": 7,
+      "during-drain": 6,
+      "after-drain": 0,
+      "no-replay": 0
+    },
+    "list": [
+      {
+        "ref": "L-006256-R",
+        "sentAt": 1798732616278,
+        "phase": "before-replay",
+        "sentAtVirtual": "2026-12-31T15:56:56.278Z"
+      },
+      {
+        "ref": "L-006257-R",
+        "sentAt": 1798732621972,
+        "phase": "before-replay",
+        "sentAtVirtual": "2026-12-31T15:57:01.972Z"
+      },
+      {
+        "ref": "L-006231-R",
+        "sentAt": 1798732701847,
+        "phase": "before-replay",
+        "sentAtVirtual": "2026-12-31T15:58:21.847Z"
+      },
+      {
+        "ref": "L-006246-R",
+        "sentAt": 1798732708680,
+        "phase": "before-replay",
+        "sentAtVirtual": "2026-12-31T15:58:28.680Z"
+      },
+      {
+        "ref": "L-006275-R",
+        "sentAt": 1798732721863,
+        "phase": "before-replay",
+        "sentAtVirtual": "2026-12-31T15:58:41.863Z"
+      },
+      {
+        "ref": "L-006239-R",
+        "sentAt": 1798732721944,
+        "phase": "before-replay",
+        "sentAtVirtual": "2026-12-31T15:58:41.944Z"
+      },
+      {
+        "ref": "L-006345-R",
+        "sentAt": 1798732726939,
+        "phase": "before-replay",
+        "sentAtVirtual": "2026-12-31T15:58:46.939Z"
+      },
+      {
+        "ref": "L-006313-R",
+        "sentAt": 1798732851299,
+        "phase": "during-drain",
+        "sentAtVirtual": "2026-12-31T16:00:51.299Z"
+      },
+      {
+        "ref": "L-006271-R",
+        "sentAt": 1798732873966,
+        "phase": "during-drain",
+        "sentAtVirtual": "2026-12-31T16:01:13.966Z"
+      },
+      {
+        "ref": "L-006285-R",
+        "sentAt": 1798732912812,
+        "phase": "during-drain",
+        "sentAtVirtual": "2026-12-31T16:01:52.812Z"
+      },
+      {
+        "ref": "L-006308-R",
+        "sentAt": 1798732972920,
+        "phase": "during-drain",
+        "sentAtVirtual": "2026-12-31T16:02:52.920Z"
+      },
+      {
+        "ref": "L-006301-R",
+        "sentAt": 1798733027704,
+        "phase": "during-drain",
+        "sentAtVirtual": "2026-12-31T16:03:47.704Z"
+      },
+      {
+        "ref": "L-006353-R",
+        "sentAt": 1798733039265,
+        "phase": "during-drain",
+        "sentAtVirtual": "2026-12-31T16:03:59.265Z"
+      }
+    ]
+  },
+  "heldDecisionsByIntent": {
+    "re-entry -> close 200": 12,
+    "top-up -> release 200": 4
+  },
+  "workerKill": {
+    "container": "noordkade-worker-1",
+    "workerId": "worker-cc1e6409f579-1-f3bf20",
+    "inFlightAtKill": 1,
+    "killed": {
+      "atVirtual": "2026-12-31T15:20:26.750Z",
+      "atReal": "2026-12-28T18:33:21.043Z"
+    },
+    "started": {
+      "atVirtual": "2026-12-31T15:20:56.960Z",
+      "atReal": "2026-12-28T18:33:51.253Z"
+    },
+    "newWorkerId": "worker-cc1e6409f579-1-d2a94f",
+    "leaseMs": 60000,
+    "leased": [
+      {
+        "orderNo": "NK-2026-063705",
+        "attemptsAtKill": 1,
+        "leaseUntil": "2026-12-31T15:21:25.972Z"
+      }
+    ],
+    "verification": {
+      "leased": 1,
+      "ok": true,
+      "orders": [
+        {
+          "orderNo": "NK-2026-063705",
+          "finalState": "FULFILLED",
+          "leaseUntil": "2026-12-31T15:21:25.972Z",
+          "firstResendAtVirtual": "2026-12-31T15:21:25.983Z",
+          "outcomesAfterKill": [
+            "known"
+          ],
+          "warehouseRecords": 1,
+          "resent": true,
+          "resentAfterLease": true,
+          "finished": true,
+          "recordsOk": true,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "timeouts": {
+    "segments": [
+      {
+        "from": "2026-12-30T05:00:00.000Z",
+        "to": "2026-12-30T06:00:00.000Z",
+        "speed": 120,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2026-12-30T06:00:00.000Z",
+        "to": "2026-12-30T18:00:00.000Z",
+        "speed": 120,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2026-12-30T18:00:00.000Z",
+        "to": "2026-12-31T06:00:00.000Z",
+        "speed": 600,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2026-12-31T06:00:00.000Z",
+        "to": "2026-12-31T15:00:00.000Z",
+        "speed": 120,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2026-12-31T15:00:00.000Z",
+        "to": "2026-12-31T16:15:00.000Z",
+        "speed": 1,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": false
+      },
+      {
+        "from": "2026-12-31T16:15:00.000Z",
+        "to": "2026-12-31T18:00:00.000Z",
+        "speed": 60,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2026-12-31T18:00:00.000Z",
+        "to": "2027-01-01T06:00:00.000Z",
+        "speed": 600,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2027-01-01T06:00:00.000Z",
+        "to": "2027-01-01T18:00:00.000Z",
+        "speed": 300,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2027-01-01T18:00:00.000Z",
+        "to": "2027-01-02T06:00:00.000Z",
+        "speed": 600,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2027-01-02T06:00:00.000Z",
+        "to": "2027-01-02T18:00:00.000Z",
+        "speed": 300,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2027-01-02T18:00:00.000Z",
+        "to": "2027-01-03T06:00:00.000Z",
+        "speed": 600,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2027-01-03T06:00:00.000Z",
+        "to": "2027-01-03T18:00:00.000Z",
+        "speed": 300,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2027-01-03T18:00:00.000Z",
+        "to": "2027-01-04T06:00:00.000Z",
+        "speed": 600,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2027-01-04T06:00:00.000Z",
+        "to": null,
+        "speed": 300,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      }
+    ],
+    "realTime": {
+      "clientNoAnswer": 0,
+      "relayAnsweredButResent": 0
+    },
+    "compressed": {
+      "clientNoAnswer": 0,
+      "relayAnsweredButResent": 0
+    }
+  },
+  "heldEver": 16,
+  "customerService": {
+    "decisions": {
+      "close 200": 12,
+      "release 200": 4
+    },
+    "released": 4
+  },
+  "failedByCode": {
+    "DISCONTINUED_PRODUCT": 17,
+    "UNKNOWN_PRODUCT": 20,
+    "QUANTITY_NOT_ALLOWED": 15,
+    "PRICE_MISMATCH": 22,
+    "PROMOTION_INVALID": 11
+  },
+  "fulfilmentSeconds": {
+    "n": 6955,
+    "p50": 10.2,
+    "p95": 225.841,
+    "p99": 876.798,
+    "max": 1254.38
+  },
+  "warehouseCallsPerOrder": {
+    "outboxRows": 7040,
+    "mean": 1.1248579545454545,
+    "distribution": {
+      "1": 6317,
+      "2": 630,
+      "3": 75,
+      "4": 14,
+      "10": 1,
+      "13": 1,
+      "19": 2
+    }
+  },
+  "warehouse": {
+    "callsByOutcome": {
+      "rejected": 85,
+      "recorded": 6955,
+      "hang": 422,
+      "unavailable": 390,
+      "known": 1,
+      "outage": 66
+    },
+    "ordersRecorded": 6955,
+    "lateRecordNoops": 0,
+    "outageEvents": 2
+  },
+  "ledger": {
+    "logicalOrders": 7078,
+    "byIntent": {
+      "new": 7000,
+      "top-up": 39,
+      "corrected": 26,
+      "re-entry": 13
+    },
+    "byExpected": {
+      "warehouse-reject": 84,
+      "deliver": 6955,
+      "intake-reject": 26,
+      "close-duplicate": 13
+    },
+    "clientAnswers": {
+      "202 accepted": 5069,
+      "200 accepted": 2225,
+      "200 rejected": 26,
+      "503 unavailable": 53
+    },
+    "events": [
+      "run-started",
+      "first-user-visible-problem",
+      "first-problem-intake-error",
+      "first-problem-unfulfilled-15m",
+      "first-delayed-seen",
+      "first-problem-delayed-seen",
+      "run-finished"
+    ]
+  }
+}

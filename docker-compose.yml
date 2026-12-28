@@ -3,6 +3,8 @@
 # processes share one virtual clock (containers share the host's real clock).
 #   Real time:      docker compose up -d
 #   Scheduled run:  RUN_SCHEDULE=certification RUN_REAL_START=<ISO, a few seconds ahead> RUN_ID=<id> docker compose up -d
+#   Second stack:   tools/run/common.sh sets COMPOSE_PROJECT_NAME and the NK_*_PORT host ports from
+#                   NK_STACK, so two scheduled runs can go side by side (tools/run/cert-pair.sh).
 
 x-clock-env: &clock-env
   RUN_SCHEDULE: ${RUN_SCHEDULE:-realtime}
@@ -20,7 +22,7 @@ services:
       POSTGRES_PASSWORD: noordkade # local Docker only
       POSTGRES_DB: noordkade
     ports:
-      - "5432:5432"
+      - "${NK_PG_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
@@ -46,7 +48,7 @@ services:
       WAREHOUSE_OUTAGE_START: ${WAREHOUSE_OUTAGE_START:-}
       WAREHOUSE_OUTAGE_MINUTES: ${WAREHOUSE_OUTAGE_MINUTES:-}
     ports:
-      - "8090:8090"
+      - "${NK_SIM_PORT:-8090}:8090"
     volumes:
       - warehouse-data:/data
     healthcheck:
@@ -71,7 +73,7 @@ services:
       BATCH_INTERNAL_RETRIES: ${BATCH_INTERNAL_RETRIES:-}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     ports:
-      - "8080:8080"
+      - "${NK_INTAKE_PORT:-8080}:8080"
     depends_on:
       postgres:
         condition: service_healthy
@@ -125,7 +127,7 @@ services:
       - ./ops/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
       - prometheus-data:/prometheus
     ports:
-      - "9090:9090"
+      - "${NK_PROM_PORT:-9090}:9090"
     depends_on:
       intake:
         condition: service_healthy
@@ -141,7 +143,7 @@ services:
     volumes:
       - ./ops/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
     ports:
-      - "9093:9093"
+      - "${NK_AM_PORT:-9093}:9093"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9093/-/ready"]
       interval: 2s
@@ -176,7 +178,7 @@ services:
       - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro
     ports:
-      - "3000:3000"
+      - "${NK_GRAFANA_PORT:-3000}:3000"
     depends_on:
       prometheus:
         condition: service_healthy
