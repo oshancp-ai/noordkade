@@ -1,0 +1,6559 @@
+{
+  "inputs": {
+    "mode": "full",
+    "ledger": "runs/step5-dbrestart-20261228-210547/ledger.jsonl",
+    "database": "postgres",
+    "warehouse": "http://localhost:8090"
+  },
+  "verdictCounts": {
+    "OK": 407,
+    "LOST": 1,
+    "DUPLICATED": 0,
+    "UNEXPECTED": 0,
+    "UNFINISHED": 0
+  },
+  "logicalOrders": 408,
+  "notOk": [
+    {
+      "ref": "L-005857",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-08-000054",
+      "orderNos": [],
+      "warehouseRecords": 0,
+      "dbStates": [],
+      "verdict": "LOST",
+      "reason": "no order in the database and no rejection answer"
+    }
+  ],
+  "findings": [],
+  "judgements": [
+    {
+      "ref": "L-005660",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-26-000045",
+      "orderNos": [
+        "NK-2026-056996"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005662",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-40-000045",
+      "orderNos": [
+        "NK-2026-056997"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005663",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-12-000055",
+      "orderNos": [
+        "NK-2026-056998"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005664",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-38-000055",
+      "orderNos": [
+        "NK-2026-056999"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005668",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-19-000045",
+      "orderNos": [
+        "NK-2026-057000"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005670",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-03-000049",
+      "orderNos": [
+        "NK-2026-057001"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005671",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-27-000038",
+      "orderNos": [
+        "NK-2026-057002"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005672",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-08-000051",
+      "orderNos": [
+        "NK-2026-057003"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005674",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-60-000050",
+      "orderNos": [
+        "NK-2026-057004"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005675",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-48-000043",
+      "orderNos": [
+        "NK-2026-057005"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005510",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000197",
+      "orderNos": [
+        "NK-2026-057006"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005524",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000198",
+      "orderNos": [
+        "NK-2026-057007"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005564",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000199",
+      "orderNos": [
+        "NK-2026-057008"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005572",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000200",
+      "orderNos": [
+        "NK-2026-057009"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005575",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000201",
+      "orderNos": [
+        "NK-2026-057010"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005602",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000202",
+      "orderNos": [
+        "NK-2026-057011"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005607",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000203",
+      "orderNos": [
+        "NK-2026-057012"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005608",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000204",
+      "orderNos": [
+        "NK-2026-057013"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005644",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000205",
+      "orderNos": [
+        "NK-2026-057014"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005650",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000206",
+      "orderNos": [
+        "NK-2026-057015"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005676",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-7-PO-000207",
+      "orderNos": [
+        "NK-2026-057016"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005521",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000207",
+      "orderNos": [
+        "NK-2026-057017"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005577",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000208",
+      "orderNos": [
+        "NK-2026-057018"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005617",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000209",
+      "orderNos": [
+        "NK-2026-057019"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005625",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000210",
+      "orderNos": [
+        "NK-2026-057020"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005649",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000211",
+      "orderNos": [
+        "NK-2026-057021"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005659",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000212",
+      "orderNos": [
+        "NK-2026-057022"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005669",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000213",
+      "orderNos": [
+        "NK-2026-057023"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005677",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000214",
+      "orderNos": [
+        "NK-2026-057024"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005678",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057025"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005679",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-10-000044",
+      "orderNos": [
+        "NK-2026-057026"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005680",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-18-000055",
+      "orderNos": [
+        "NK-2026-057027"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005681",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-36-000056",
+      "orderNos": [
+        "NK-2026-057028"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005682",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057029"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005683",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-09-000048",
+      "orderNos": [
+        "NK-2026-057030"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005684",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-28-000041",
+      "orderNos": [
+        "NK-2026-057031"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005685",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-25-000045",
+      "orderNos": [
+        "NK-2026-057032"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005686",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-03-000050",
+      "orderNos": [
+        "NK-2026-057033"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005687",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-04-000050",
+      "orderNos": [
+        "NK-2026-057034"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005689",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057035"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005690",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057036"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005691",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-32-000043",
+      "orderNos": [
+        "NK-2026-057037"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005692",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-16-000050",
+      "orderNos": [
+        "NK-2026-057038"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005528",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000218",
+      "orderNos": [
+        "NK-2026-057039"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005541",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000219",
+      "orderNos": [
+        "NK-2026-057040"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005553",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000220",
+      "orderNos": [
+        "NK-2026-057041"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005584",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000221",
+      "orderNos": [
+        "NK-2026-057042"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005623",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000222",
+      "orderNos": [
+        "NK-2026-057043"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005635",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000223",
+      "orderNos": [
+        "NK-2026-057044"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005636",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000224",
+      "orderNos": [
+        "NK-2026-057045"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005637",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000225",
+      "orderNos": [
+        "NK-2026-057046"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005639",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000226",
+      "orderNos": [
+        "NK-2026-057047"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005666",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000227",
+      "orderNos": [
+        "NK-2026-057048"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005667",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000228",
+      "orderNos": [
+        "NK-2026-057049"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005696",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000229",
+      "orderNos": [
+        "NK-2026-057050"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005699",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057051"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005700",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-14-000055",
+      "orderNos": [
+        "NK-2026-057052"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005702",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-57-000053",
+      "orderNos": [
+        "NK-2026-057053"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005706",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-54-000039",
+      "orderNos": [
+        "NK-2026-057054"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005707",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057055"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005711",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-53-000044",
+      "orderNos": [
+        "NK-2026-057056"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005712",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-53-000045",
+      "orderNos": [
+        "NK-2026-057057"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005713",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-35-000050",
+      "orderNos": [
+        "NK-2026-057058"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005714",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-45-000049",
+      "orderNos": [
+        "NK-2026-057059"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005715",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-39-000049",
+      "orderNos": [
+        "NK-2026-057060"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005716",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057061"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005552",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-2-PO-000210",
+      "orderNos": [
+        "NK-2026-057062"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005565",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-2-PO-000211",
+      "orderNos": [
+        "NK-2026-057063"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005589",
+      "source": "chain",
+      "intent": "new",
+      "expected": "warehouse-reject",
+      "clientKey": "CH-2-PO-000212",
+      "orderNos": [
+        "NK-2026-057064"
+      ],
+      "warehouseRecords": 0,
+      "dbStates": [
+        "FAILED"
+      ],
+      "verdict": "OK",
+      "reason": "FAILED with the warehouse's reason UNKNOWN_PRODUCT"
+    },
+    {
+      "ref": "L-005603",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-2-PO-000213",
+      "orderNos": [
+        "NK-2026-057065"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005646",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-2-PO-000214",
+      "orderNos": [
+        "NK-2026-057066"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005665",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-2-PO-000215",
+      "orderNos": [
+        "NK-2026-057067"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005688",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-2-PO-000216",
+      "orderNos": [
+        "NK-2026-057068"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005693",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-2-PO-000217",
+      "orderNos": [
+        "NK-2026-057069"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005695",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-2-PO-000218",
+      "orderNos": [
+        "NK-2026-057070"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005703",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-2-PO-000219",
+      "orderNos": [
+        "NK-2026-057071"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005717",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-2-PO-000220",
+      "orderNos": [
+        "NK-2026-057072"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005718",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057073"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005720",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057074"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005722",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057075"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005724",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057076"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005729",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-30-000041",
+      "orderNos": [
+        "NK-2026-057077"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005730",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-50-000051",
+      "orderNos": [
+        "NK-2026-057078"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005734",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-59-000043",
+      "orderNos": [
+        "NK-2026-057079"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005735",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-02-000046",
+      "orderNos": [
+        "NK-2026-057080"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005736",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-45-000050",
+      "orderNos": [
+        "NK-2026-057081"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005737",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-26-000046",
+      "orderNos": [
+        "NK-2026-057082"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005738",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057083"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005593",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-1-PO-000212",
+      "orderNos": [
+        "NK-2026-057084"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005595",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-1-PO-000213",
+      "orderNos": [
+        "NK-2026-057085"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005619",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-1-PO-000214",
+      "orderNos": [
+        "NK-2026-057086"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005673",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-1-PO-000215",
+      "orderNos": [
+        "NK-2026-057087"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005708",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-1-PO-000216",
+      "orderNos": [
+        "NK-2026-057088"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005709",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-1-PO-000217",
+      "orderNos": [
+        "NK-2026-057089"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005728",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-1-PO-000218",
+      "orderNos": [
+        "NK-2026-057090"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005732",
+      "source": "chain",
+      "intent": "new",
+      "expected": "intake-reject",
+      "clientKey": "CH-1-PO-000219",
+      "orderNos": [],
+      "warehouseRecords": 0,
+      "dbStates": [],
+      "verdict": "OK",
+      "reason": "rejected at intake: line 87: product code is missing"
+    },
+    {
+      "ref": "L-005740",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-1-PO-000221",
+      "orderNos": [
+        "NK-2026-057091"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005741",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-56-000067",
+      "orderNos": [
+        "NK-2026-057092"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005743",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-49-000040",
+      "orderNos": [
+        "NK-2026-057093"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005744",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-02-000047",
+      "orderNos": [
+        "NK-2026-057094"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005746",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-30-000042",
+      "orderNos": [
+        "NK-2026-057095"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005747",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057096"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005748",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057097"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005749",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057098"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005750",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-29-000057",
+      "orderNos": [
+        "NK-2026-057099"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005751",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057100"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005752",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-19-000046",
+      "orderNos": [
+        "NK-2026-057101"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005753",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-47-000038",
+      "orderNos": [
+        "NK-2026-057102"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005754",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-49-000041",
+      "orderNos": [
+        "NK-2026-057103"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005755",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-16-000051",
+      "orderNos": [
+        "NK-2026-057104"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005756",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-18-000056",
+      "orderNos": [
+        "NK-2026-057105"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005757",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-57-000054",
+      "orderNos": [
+        "NK-2026-057106"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005758",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-09-000049",
+      "orderNos": [
+        "NK-2026-057107"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005760",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-12-000056",
+      "orderNos": [
+        "NK-2026-057108"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005762",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-54-000040",
+      "orderNos": [
+        "NK-2026-057109"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005763",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-34-000055",
+      "orderNos": [
+        "NK-2026-057110"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005764",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-07-000055",
+      "orderNos": [
+        "NK-2026-057111"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005767",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-15-000052",
+      "orderNos": [
+        "NK-2026-057112"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005768",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-33-000047",
+      "orderNos": [
+        "NK-2026-057113"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005771",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057114"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005772",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-37-000036",
+      "orderNos": [
+        "NK-2026-057115"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005773",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057116"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005774",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-53-000046",
+      "orderNos": [
+        "NK-2026-057117"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005775",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-17-000038",
+      "orderNos": [
+        "NK-2026-057118"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005776",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-58-000042",
+      "orderNos": [
+        "NK-2026-057119"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005777",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-10-000045",
+      "orderNos": [
+        "NK-2026-057120"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005778",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-23-000050",
+      "orderNos": [
+        "NK-2026-057121"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005566",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-8-PO-000220",
+      "orderNos": [
+        "NK-2026-057122"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005573",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-8-PO-000221",
+      "orderNos": [
+        "NK-2026-057123"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005576",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-8-PO-000222",
+      "orderNos": [
+        "NK-2026-057124"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005626",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-8-PO-000223",
+      "orderNos": [
+        "NK-2026-057125"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005694",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-8-PO-000224",
+      "orderNos": [
+        "NK-2026-057126"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005704",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-8-PO-000225",
+      "orderNos": [
+        "NK-2026-057127"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005766",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-8-PO-000226",
+      "orderNos": [
+        "NK-2026-057128"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005779",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-8-PO-000227",
+      "orderNos": [
+        "NK-2026-057129"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005780",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-08-000052",
+      "orderNos": [
+        "NK-2026-057130"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005784",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-38-000056",
+      "orderNos": [
+        "NK-2026-057131"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005785",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-25-000046",
+      "orderNos": [
+        "NK-2026-057132"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005786",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-34-000056",
+      "orderNos": [
+        "NK-2026-057133"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005788",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-19-000047",
+      "orderNos": [
+        "NK-2026-057134"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005789",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-12-000057",
+      "orderNos": [
+        "NK-2026-057135"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005790",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057136"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005791",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-49-000042",
+      "orderNos": [
+        "NK-2026-057137"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005792",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-39-000050",
+      "orderNos": [
+        "NK-2026-057138"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005795",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-46-000047",
+      "orderNos": [
+        "NK-2026-057139"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005797",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-23-000051",
+      "orderNos": [
+        "NK-2026-057140"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005798",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-04-000051",
+      "orderNos": [
+        "NK-2026-057141"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005799",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-12-000058",
+      "orderNos": [
+        "NK-2026-057142"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005801",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-12-000059",
+      "orderNos": [
+        "NK-2026-057143"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005802",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057144"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005804",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-53-000047",
+      "orderNos": [
+        "NK-2026-057145"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005805",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-10-000046",
+      "orderNos": [
+        "NK-2026-057146"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005807",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057147"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005808",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-46-000048",
+      "orderNos": [
+        "NK-2026-057148"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005812",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-04-000052",
+      "orderNos": [
+        "NK-2026-057149"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005814",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-11-000045",
+      "orderNos": [
+        "NK-2026-057150"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005815",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-04-000053",
+      "orderNos": [
+        "NK-2026-057151"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005583",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-3-PO-000215",
+      "orderNos": [
+        "NK-2026-057152"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005645",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-3-PO-000216",
+      "orderNos": [
+        "NK-2026-057153"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005661",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-3-PO-000217",
+      "orderNos": [
+        "NK-2026-057154"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005723",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-3-PO-000218",
+      "orderNos": [
+        "NK-2026-057155"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005725",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-3-PO-000219",
+      "orderNos": [
+        "NK-2026-057156"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005765",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-3-PO-000220",
+      "orderNos": [
+        "NK-2026-057157"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005800",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-3-PO-000221",
+      "orderNos": [
+        "NK-2026-057158"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005809",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-3-PO-000222",
+      "orderNos": [
+        "NK-2026-057159"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005813",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-3-PO-000223",
+      "orderNos": [
+        "NK-2026-057160"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005817",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-3-PO-000224",
+      "orderNos": [
+        "NK-2026-057161"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005818",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-25-000047",
+      "orderNos": [
+        "NK-2026-057162"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005821",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-56-000068",
+      "orderNos": [
+        "NK-2026-057163"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005822",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-59-000044",
+      "orderNos": [
+        "NK-2026-057164"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005823",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-12-000060",
+      "orderNos": [
+        "NK-2026-057165"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005825",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-05-000053",
+      "orderNos": [
+        "NK-2026-057166"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005827",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-15-000053",
+      "orderNos": [
+        "NK-2026-057167"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005828",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057168"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005829",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-08-000053",
+      "orderNos": [
+        "NK-2026-057169"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005830",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-14-000057",
+      "orderNos": [
+        "NK-2026-057170"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005831",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-04-000054",
+      "orderNos": [
+        "NK-2026-057171"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005832",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057172"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005833",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057173"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005835",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-19-000048",
+      "orderNos": [
+        "NK-2026-057174"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005836",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-28-000042",
+      "orderNos": [
+        "NK-2026-057175"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005838",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-58-000043",
+      "orderNos": [
+        "NK-2026-057176"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005839",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-43-000045",
+      "orderNos": [
+        "NK-2026-057177"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005840",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057178"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005841",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057179"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005843",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-29-000058",
+      "orderNos": [
+        "NK-2026-057180"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005844",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-21-000053",
+      "orderNos": [
+        "NK-2026-057187"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005845",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-11-000046",
+      "orderNos": [
+        "NK-2026-057188"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005846",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-28-000043",
+      "orderNos": [
+        "NK-2026-057189"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005848",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-06-000050",
+      "orderNos": [
+        "NK-2026-057191"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-007056",
+      "source": "rep",
+      "intent": "top-up",
+      "expected": "deliver",
+      "clientKey": "T-REP-02-000065",
+      "orderNos": [
+        "NK-2026-057193"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005849",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-01-000038",
+      "orderNos": [
+        "NK-2026-057194"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005850",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-29-000059",
+      "orderNos": [
+        "NK-2026-057197"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005851",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-53-000048",
+      "orderNos": [
+        "NK-2026-057198"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005854",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-06-000051",
+      "orderNos": [
+        "NK-2026-057182"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005855",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-37-000037",
+      "orderNos": [
+        "NK-2026-057183"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005857",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-08-000054",
+      "orderNos": [],
+      "warehouseRecords": 0,
+      "dbStates": [],
+      "verdict": "LOST",
+      "reason": "no order in the database and no rejection answer"
+    },
+    {
+      "ref": "L-005858",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057181"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005859",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057184"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005860",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057185"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005861",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-09-000050",
+      "orderNos": [
+        "NK-2026-057186"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005863",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057190"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005864",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-09-000051",
+      "orderNos": [
+        "NK-2026-057192"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005867",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-60-000051",
+      "orderNos": [
+        "NK-2026-057195"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005868",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-59-000045",
+      "orderNos": [
+        "NK-2026-057196"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005869",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-53-000049",
+      "orderNos": [
+        "NK-2026-057199"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005870",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-16-000052",
+      "orderNos": [
+        "NK-2026-057200"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005871",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057201"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005872",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-18-000057",
+      "orderNos": [
+        "NK-2026-057202"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005873",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-60-000052",
+      "orderNos": [
+        "NK-2026-057203"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005874",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057204"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005877",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-29-000060",
+      "orderNos": [
+        "NK-2026-057205"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005878",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-13-000038",
+      "orderNos": [
+        "NK-2026-057206"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005879",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-18-000058",
+      "orderNos": [
+        "NK-2026-057207"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005880",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-40-000046",
+      "orderNos": [
+        "NK-2026-057208"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005881",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-08-000055",
+      "orderNos": [
+        "NK-2026-057209"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005882",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-05-000054",
+      "orderNos": [
+        "NK-2026-057210"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005883",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-24-000040",
+      "orderNos": [
+        "NK-2026-057211"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005885",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-02-000048",
+      "orderNos": [
+        "NK-2026-057212"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005887",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-55-000052",
+      "orderNos": [
+        "NK-2026-057213"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005889",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-13-000039",
+      "orderNos": [
+        "NK-2026-057214"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005890",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-33-000048",
+      "orderNos": [
+        "NK-2026-057215"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005891",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057216"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005892",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-04-000055",
+      "orderNos": [
+        "NK-2026-057217"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005893",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-55-000053",
+      "orderNos": [
+        "NK-2026-057218"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005895",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057219"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005898",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057220"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005899",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-28-000044",
+      "orderNos": [
+        "NK-2026-057221"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005900",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-14-000058",
+      "orderNos": [
+        "NK-2026-057222"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005901",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-11-000047",
+      "orderNos": [
+        "NK-2026-057223"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005902",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-59-000046",
+      "orderNos": [
+        "NK-2026-057224"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005903",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057225"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005904",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-01-000039",
+      "orderNos": [
+        "NK-2026-057226"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005906",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-53-000050",
+      "orderNos": [
+        "NK-2026-057227"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005907",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057228"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005908",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057229"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005909",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057230"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005912",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-32-000044",
+      "orderNos": [
+        "NK-2026-057231"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005913",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-15-000054",
+      "orderNos": [
+        "NK-2026-057232"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005915",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-14-000059",
+      "orderNos": [
+        "NK-2026-057233"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005917",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-51-000053",
+      "orderNos": [
+        "NK-2026-057234"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005918",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-08-000056",
+      "orderNos": [
+        "NK-2026-057235"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005919",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-10-000047",
+      "orderNos": [
+        "NK-2026-057236"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005920",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-04-000056",
+      "orderNos": [
+        "NK-2026-057237"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005921",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057238"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005922",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-32-000045",
+      "orderNos": [
+        "NK-2026-057239"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005923",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-47-000039",
+      "orderNos": [
+        "NK-2026-057240"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005924",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-35-000051",
+      "orderNos": [
+        "NK-2026-057241"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005925",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057242"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005926",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-03-000051",
+      "orderNos": [
+        "NK-2026-057243"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005927",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057244"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005929",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057245"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005930",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-46-000049",
+      "orderNos": [
+        "NK-2026-057246"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005931",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-05-000055",
+      "orderNos": [
+        "NK-2026-057247"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005932",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057248"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005935",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-48-000044",
+      "orderNos": [
+        "NK-2026-057249"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005936",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-44-000041",
+      "orderNos": [
+        "NK-2026-057250"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005937",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-58-000044",
+      "orderNos": [
+        "NK-2026-057251"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005938",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-59-000047",
+      "orderNos": [
+        "NK-2026-057252"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005940",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-17-000039",
+      "orderNos": [
+        "NK-2026-057253"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005941",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-36-000057",
+      "orderNos": [
+        "NK-2026-057254"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005942",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-22-000050",
+      "orderNos": [
+        "NK-2026-057255"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005943",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057256"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005946",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-46-000050",
+      "orderNos": [
+        "NK-2026-057257"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005947",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057258"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005948",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-05-000056",
+      "orderNos": [
+        "NK-2026-057259"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005951",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057260"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005953",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-11-000048",
+      "orderNos": [
+        "NK-2026-057261"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005954",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-60-000053",
+      "orderNos": [
+        "NK-2026-057262"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005955",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-08-000057",
+      "orderNos": [
+        "NK-2026-057263"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005956",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-22-000051",
+      "orderNos": [
+        "NK-2026-057264"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005958",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-44-000042",
+      "orderNos": [
+        "NK-2026-057265"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005959",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-33-000049",
+      "orderNos": [
+        "NK-2026-057266"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005962",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-40-000047",
+      "orderNos": [
+        "NK-2026-057267"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005963",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-05-000057",
+      "orderNos": [
+        "NK-2026-057268"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005964",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-22-000052",
+      "orderNos": [
+        "NK-2026-057269"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005969",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057270"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005971",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-28-000045",
+      "orderNos": [
+        "NK-2026-057271"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005973",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-40-000048",
+      "orderNos": [
+        "NK-2026-057272"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005975",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057273"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005976",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-48-000045",
+      "orderNos": [
+        "NK-2026-057274"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005979",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-54-000042",
+      "orderNos": [
+        "NK-2026-057275"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005982",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-01-000040",
+      "orderNos": [
+        "NK-2026-057276"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005984",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-19-000049",
+      "orderNos": [
+        "NK-2026-057277"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005985",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-44-000043",
+      "orderNos": [
+        "NK-2026-057278"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005987",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-58-000045",
+      "orderNos": [
+        "NK-2026-057279"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005988",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057280"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005989",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057281"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005990",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057282"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005991",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057283"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005992",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-47-000040",
+      "orderNos": [
+        "NK-2026-057284"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005993",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057285"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005994",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-11-000049",
+      "orderNos": [
+        "NK-2026-057286"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005995",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057287"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005997",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057288"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006000",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-15-000055",
+      "orderNos": [
+        "NK-2026-057289"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006001",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-21-000054",
+      "orderNos": [
+        "NK-2026-057290"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006002",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057291"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006003",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-44-000044",
+      "orderNos": [
+        "NK-2026-057292"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006004",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-60-000054",
+      "orderNos": [
+        "NK-2026-057293"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006005",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-15-000056",
+      "orderNos": [
+        "NK-2026-057294"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006006",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-59-000048",
+      "orderNos": [
+        "NK-2026-057295"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006008",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057296"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006010",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-57-000055",
+      "orderNos": [
+        "NK-2026-057297"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006011",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057298"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006012",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057299"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006013",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-16-000053",
+      "orderNos": [
+        "NK-2026-057300"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006014",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-26-000047",
+      "orderNos": [
+        "NK-2026-057301"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006015",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-33-000050",
+      "orderNos": [
+        "NK-2026-057302"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006017",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-01-000041",
+      "orderNos": [
+        "NK-2026-057303"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006018",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-24-000041",
+      "orderNos": [
+        "NK-2026-057304"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006019",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-38-000057",
+      "orderNos": [
+        "NK-2026-057305"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006020",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057306"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005697",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000205",
+      "orderNos": [
+        "NK-2026-057307"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005698",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000206",
+      "orderNos": [
+        "NK-2026-057308"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005710",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000207",
+      "orderNos": [
+        "NK-2026-057309"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005721",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000208",
+      "orderNos": [
+        "NK-2026-057310"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005865",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000209",
+      "orderNos": [
+        "NK-2026-057311"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005949",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000210",
+      "orderNos": [
+        "NK-2026-057312"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005957",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000211",
+      "orderNos": [
+        "NK-2026-057313"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005967",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000212",
+      "orderNos": [
+        "NK-2026-057314"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005968",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000213",
+      "orderNos": [
+        "NK-2026-057315"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005972",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000214",
+      "orderNos": [
+        "NK-2026-057316"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005974",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000215",
+      "orderNos": [
+        "NK-2026-057317"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005981",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000216",
+      "orderNos": [
+        "NK-2026-057318"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006021",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-6-PO-000217",
+      "orderNos": [
+        "NK-2026-057319"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005705",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000215",
+      "orderNos": [
+        "NK-2026-057320"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005726",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000216",
+      "orderNos": [
+        "NK-2026-057321"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005742",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000217",
+      "orderNos": [
+        "NK-2026-057322"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005759",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000218",
+      "orderNos": [
+        "NK-2026-057323"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005782",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000219",
+      "orderNos": [
+        "NK-2026-057324"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005810",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000220",
+      "orderNos": [
+        "NK-2026-057325"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005819",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000221",
+      "orderNos": [
+        "NK-2026-057326"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005847",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000222",
+      "orderNos": [
+        "NK-2026-057327"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005852",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000223",
+      "orderNos": [
+        "NK-2026-057328"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005853",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000224",
+      "orderNos": [
+        "NK-2026-057329"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005884",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000225",
+      "orderNos": [
+        "NK-2026-057330"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005905",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000226",
+      "orderNos": [
+        "NK-2026-057331"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005910",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000227",
+      "orderNos": [
+        "NK-2026-057332"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005911",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000228",
+      "orderNos": [
+        "NK-2026-057333"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005944",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000229",
+      "orderNos": [
+        "NK-2026-057334"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005945",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000230",
+      "orderNos": [
+        "NK-2026-057335"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005950",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000231",
+      "orderNos": [
+        "NK-2026-057336"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005986",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000232",
+      "orderNos": [
+        "NK-2026-057337"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006022",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-5-PO-000233",
+      "orderNos": [
+        "NK-2026-057338"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006023",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-53-000051",
+      "orderNos": [
+        "NK-2026-057339"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006024",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-55-000054",
+      "orderNos": [
+        "NK-2026-057340"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006025",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057341"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006026",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057342"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006027",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-50-000052",
+      "orderNos": [
+        "NK-2026-057343"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006028",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-23-000052",
+      "orderNos": [
+        "NK-2026-057344"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006029",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-54-000043",
+      "orderNos": [
+        "NK-2026-057345"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006030",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057346"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006031",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-45-000051",
+      "orderNos": [
+        "NK-2026-057347"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006032",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057348"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006033",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-02-000049",
+      "orderNos": [
+        "NK-2026-057349"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006035",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057350"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006036",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057351"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006037",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-11-000050",
+      "orderNos": [
+        "NK-2026-057352"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006038",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-22-000053",
+      "orderNos": [
+        "NK-2026-057353"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006039",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057354"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006040",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057355"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006042",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057356"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006043",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-02-000050",
+      "orderNos": [
+        "NK-2026-057357"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006046",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-44-000045",
+      "orderNos": [
+        "NK-2026-057358"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006048",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-15-000057",
+      "orderNos": [
+        "NK-2026-057359"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006049",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-08-000058",
+      "orderNos": [
+        "NK-2026-057360"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006050",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-47-000041",
+      "orderNos": [
+        "NK-2026-057361"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006052",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-58-000046",
+      "orderNos": [
+        "NK-2026-057362"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006053",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057363"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006056",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-45-000052",
+      "orderNos": [
+        "NK-2026-057364"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006057",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057365"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006058",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-33-000051",
+      "orderNos": [
+        "NK-2026-057366"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006062",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057367"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006063",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-17-000040",
+      "orderNos": [
+        "NK-2026-057368"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006064",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-02-000051",
+      "orderNos": [
+        "NK-2026-057369"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005719",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000230",
+      "orderNos": [
+        "NK-2026-057370"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005745",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000231",
+      "orderNos": [
+        "NK-2026-057371"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005761",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000232",
+      "orderNos": [
+        "NK-2026-057372"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005787",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000233",
+      "orderNos": [
+        "NK-2026-057373"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005796",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000234",
+      "orderNos": [
+        "NK-2026-057374"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005834",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000235",
+      "orderNos": [
+        "NK-2026-057375"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005928",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000236",
+      "orderNos": [
+        "NK-2026-057376"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005961",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000237",
+      "orderNos": [
+        "NK-2026-057377"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005996",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000238",
+      "orderNos": [
+        "NK-2026-057378"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006016",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000239",
+      "orderNos": [
+        "NK-2026-057379"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006047",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000240",
+      "orderNos": [
+        "NK-2026-057380"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006065",
+      "source": "chain",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "CH-4-PO-000241",
+      "orderNos": [
+        "NK-2026-057381"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006066",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-02-000052",
+      "orderNos": [
+        "NK-2026-057382"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006068",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057383"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006069",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057384"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006071",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057385"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006073",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-49-000043",
+      "orderNos": [
+        "NK-2026-057386"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006074",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-26-000048",
+      "orderNos": [
+        "NK-2026-057387"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006076",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057388"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006077",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-02-000053",
+      "orderNos": [
+        "NK-2026-057389"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006078",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-49-000044",
+      "orderNos": [
+        "NK-2026-057390"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006080",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-28-000046",
+      "orderNos": [
+        "NK-2026-057391"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006081",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057392"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006083",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-12-000061",
+      "orderNos": [
+        "NK-2026-057393"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006084",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057394"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006086",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-42-000059",
+      "orderNos": [
+        "NK-2026-057395"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006087",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057396"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006091",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057397"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006094",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057398"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006096",
+      "source": "portal",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": null,
+      "orderNos": [
+        "NK-2026-057399"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-006097",
+      "source": "rep",
+      "intent": "new",
+      "expected": "deliver",
+      "clientKey": "T-REP-17-000041",
+      "orderNos": [
+        "NK-2026-057400"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    },
+    {
+      "ref": "L-005733",
+      "source": "chain",
+      "intent": "corrected",
+      "expected": "deliver",
+      "clientKey": "CH-1-PO-000220",
+      "orderNos": [
+        "NK-2026-057401"
+      ],
+      "warehouseRecords": 1,
+      "dbStates": [
+        "FULFILLED"
+      ],
+      "verdict": "OK",
+      "reason": "fulfilled, one warehouse record"
+    }
+  ],
+  "totals": {
+    "intendedDeliveries": 406,
+    "warehouseRecords": 405,
+    "dbOrders": 406
+  },
+  "ok": false
+}

@@ -1,5 +1,5 @@
 {
-  "name": "certification-provisional-2026-12-17",
+  "name": "certification-2026-12-18",
   "segments": [
     { "from": "2026-12-30T06:00:00+01:00", "to": "2026-12-30T07:00:00+01:00", "speed": 120, "note": "day 1 before trading" },
     { "from": "2026-12-30T07:00:00+01:00", "to": "2026-12-30T19:00:00+01:00", "speed": 60, "note": "day 1 trading" },

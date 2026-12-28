@@ -41,6 +41,26 @@ export async function listDelayed(pool: Pool, now: number): Promise<DelayedRow[]
   }));
 }
 
+/**
+ * The oldest open order that is not HELD (the one the age page is about), or null. The runbook
+ * looks this one up to see whether the warehouse answers again.
+ */
+export async function oldestOpenOrder(pool: Pool): Promise<string | null> {
+  const { rows } = await pool.query<{ order_no: string }>(
+    `SELECT order_no FROM orders WHERE state IN ('RECEIVED', 'SUBMITTING', 'RETRY_WAIT')
+      ORDER BY coalesce(released_at, accepted_at), order_no LIMIT 1`,
+  );
+  return rows[0]?.order_no ?? null;
+}
+
+/** How many orders are DELAYED and still open (the drain is done at 0). */
+export async function countDelayed(pool: Pool): Promise<number> {
+  const { rows } = await pool.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM orders WHERE delayed_at IS NOT NULL AND state IN ('RECEIVED', 'SUBMITTING', 'RETRY_WAIT')`,
+  );
+  return rows[0]!.n;
+}
+
 /** Force a replay: every DELAYED order is due now; the relay sends them within its budget. */
 export async function replayDelayed(pool: Pool, now: number): Promise<number> {
   return makeDelayedDue(pool, now);

@@ -272,6 +272,22 @@ Done-check
   once with 1: reconciler OK for every order. Peak-hour results reported from the real-time hour;
   schedule and compression recorded in `docs/evidence/`.
 
+Agreed 2026-12-22:
+- Operations replay in automated runs: a scripted on-call actor (`tools/oncall`, `npm run oncall`)
+  follows `docs/RUNBOOK.md`: on the first PAGE, one warehouse lookup at a time, once a minute;
+  when the lookup answers (200/404), `ops delayed replay` once; watch the drain to 0 DELAYED.
+- Scenario (c) in both certification runs: at 16:20 a relay worker with calls in flight is
+  SIGKILLed and started again 30 s later (`npm run run:kill-worker`); every order it held a lease
+  on must be sent again only after the lease ran out and end finished with at most one record.
+- Scenario (d) is a separate short run after the gate runs (`tools/run/dbrestart.sh`, schedule
+  `dbrestart`: day 2 15:50–16:00 ×10, 16:00–16:30 real time, then ×60; Postgres down 60 s at
+  16:10, no warehouse outage). Not part of the gate. It stops at 1 Jan 07:00 (changed 2026-12-28),
+  after the last offline tablet that got a 503 has resent its order.
+- Re-entries before / during / after the replay are reported as measured; an empty phase is
+  reported, not forced.
+- Detection in the certification runs is judged from the real-time window only; pages and
+  problems in compressed segments are listed apart (alert windows run in real time).
+
 ## Step 6 — ADR, cost, reusable asset
 Tasks
 - Finalise the ADR with measured numbers.

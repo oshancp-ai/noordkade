@@ -39,4 +39,22 @@ describe('detection verdict', () => {
     expect(v.unpagedProblemsBeforeOutage).toEqual([s(-1200, 'intake-error')]);
     expect(v.pass).toBe(false);
   });
+  it('judges only from the real-time window: earlier pages and problems (compressed segments) are listed, not judged', () => {
+    const windowStart = base.outageStart - 40 * 60_000; // 16:00 for an outage at 16:40
+    const v = judge({
+      ...base,
+      windowStart,
+      pages: [s(-3 * 3600, 'OldestUnconfirmedOrder'), s(90, 'CircuitNotClosed')],
+      seen: [s(-3 * 3600 - 60, 'intake-error')],
+      possible: [s(590, 'delayed_at')],
+    });
+    expect(v.falsePages).toEqual([]);
+    expect(v.problemsBeforeOutage).toEqual([]);
+    expect(v.beforeWindow).toEqual({ pages: [s(-3 * 3600, 'OldestUnconfirmedOrder')], problems: [s(-3 * 3600 - 60, 'intake-error')] });
+    expect(v.pass).toBe(true);
+    // A page before the window never covers a problem inside it.
+    const w = judge({ ...base, windowStart, pages: [s(-3 * 3600, 'IntakeErrors'), s(90, 'CircuitNotClosed')], seen: [s(-600, 'intake-error')], possible: [] });
+    expect(w.unpagedProblemsBeforeOutage).toEqual([s(-600, 'intake-error')]);
+    expect(w.pass).toBe(false);
+  });
 });

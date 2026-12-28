@@ -1,7 +1,7 @@
 # ADR 0001 — Order intake architecture
 
 Status: Draft — requirements final; numbers marked "estimate" are replaced with measured values in Step 6
-Last updated: 2026-12-21
+Last updated: 2026-12-28
 
 ## Context
 Quarter end triples volume (~7,000 orders in two days, 900 in the busiest hour, ~300 of them in
@@ -120,7 +120,20 @@ Throughput is modest; the hard problems are unknown outcomes and people re-enter
   Prometheus and Alertmanager configs; a test fails if the committed files differ; promtool unit
   tests check each rule against synthetic series.
 
-## Capacity and backlog numbers (estimates; measured in Steps 3–5)
+## Recovery (decided in Step 5)
+- **The runbook (`docs/RUNBOOK.md`) is the recovery path.** During a warehouse outage nothing is
+  needed for correctness: confirm with one lookup at a time, at most once a minute (the
+  diagnostics share of the 20 calls), then force-replay DELAYED once the lookup answers, watch the
+  drain, verify. Automated runs use a scripted on-call actor that follows the same steps
+  (`tools/oncall`); the live demo uses a person and `npm run ops`.
+- **A worker crash needs no action:** its leases expire after 60 s and the orders are claimed
+  again with the same number. Each process start has its own lease-owner id (a restarted
+  container keeps its hostname and PID 1), so a restarted worker never shares a lease owner with
+  the process that died.
+- **A lost LISTEN connection (Postgres restart) is re-established** on the next idle-poll
+  interval; meanwhile slots poll, so no order waits on it.
+
+## Capacity and backlog numbers (estimates, with the Step 5 measurements)
 - Average warehouse slot time per attempt ≈ 0.9 × 8 s + 0.05 × 20 s (timeout) + 0.05 × ~0 s
   (503) ≈ 8.2 s, assuming half the failures are timeouts (A2).
 - Busiest 15 minutes: 20 orders/min ≈ 0.33/s × ~1.1 attempts per order × 8.2 s ≈ 3 calls in
@@ -131,6 +144,16 @@ Throughput is modest; the hard problems are unknown outcomes and people re-enter
 - Orders accepted in roughly the first 6 minutes of the outage (~80–90) cannot be confirmed within
   15 minutes under any design. They see DELAYED at 10 minutes; on-call is paged within minutes of
   the outage starting.
+- **Measured in the two certification runs** (recorded share 0 / 1, both reconciled OK;
+  `docs/evidence/step-5-2026-12-28-certification.md`):
+  - Largest backlog: 366 / 366 orders (estimate ≈ 370).
+  - DELAYED: 121 / 121 orders, at most 106 open at once (estimate ~170).
+  - Drain from the replay to no DELAYED left: 292 s / 352 s (estimate ≈ 3.5 min). In the share 1
+    run all but one were done within 3 min.
+  - Orders users saw unfulfilled after 15 minutes: 71 / 69 (estimate ~80–90).
+  - First page: 122.6 s / 119.4 s after the outage started, 474.8 s / 477.5 s before the first
+    problem a user could see.
+  - Intake p99 during the outage: 25 ms for `/orders`, 483 ms for `/chain-batches`, no 5xx.
 
 ## Assumptions
 See `REQUIREMENTS.md` §7 (A1–A13). Most relevant here: outage placement (A1), timeout/503 split

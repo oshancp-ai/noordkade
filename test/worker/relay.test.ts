@@ -121,3 +121,23 @@ describe('ops lookup', () => {
     expect((await lookup(h.sim.url, orderNo, h.sim.clock, h.config.relay.lookupTimeoutMs)).status).toBe('timeout');
   });
 });
+
+describe('relay: LISTEN connection', () => {
+  it('is restored after Postgres drops it (restart), and orders still go through', async () => {
+    h = await startRelayHarness();
+    await h.startRelay({ concurrency: 1 });
+    const listeners = async () =>
+      (await h!.db.pool.query<{ pid: number }>(`SELECT pid FROM pg_stat_activity WHERE datname = current_database() AND query = 'LISTEN outbox_due'`)).rows.map((r) => r.pid);
+    await h.waitFor('LISTEN connection', async () => (await listeners()).length === 1);
+    const [before] = await listeners();
+    await h.db.pool.query(`SELECT pg_terminate_backend($1)`, [before]);
+    await h.waitFor('LISTEN restored', async () => h!.logs.some((l) => l.msg === 'LISTEN connection restored'));
+    expect(h.logs.some((l) => l.level === 'warn' && /LISTEN connection failed/.test(l.msg))).toBe(true);
+    const after = await listeners();
+    expect(after).toHaveLength(1);
+    expect(after[0]).not.toBe(before);
+    const { orderNo } = await h.order('R-L1');
+    await fulfilled(h, orderNo);
+    expect(h.records(orderNo)).toBe(1);
+  });
+});

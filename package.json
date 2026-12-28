@@ -19,10 +19,13 @@
     "worker": "tsx src/worker/main.ts",
     "ops": "tsx tools/ops/main.ts",
     "csactor": "tsx tools/csactor/main.ts",
+    "oncall": "tsx tools/oncall/main.ts",
     "run:summary": "tsx tools/run/summary.ts",
     "gen:alerts": "tsx tools/ops/gen-alerts.ts",
     "alertsink": "tsx tools/alertsink/main.ts",
     "run:detection": "tsx tools/run/detection.ts",
+    "run:kill-worker": "tsx tools/run/kill-worker.ts",
+    "run:at": "tsx tools/run/at.ts",
     "test:alerts": "docker run --rm -v \"$PWD/ops:/ops:ro\" --entrypoint /bin/sh prom/prometheus:v3.17.0 -c \"promtool check rules /ops/prometheus/alerts.yml && promtool test rules /ops/prometheus/alerts.test.yml\" && docker run --rm -v \"$PWD/ops:/ops:ro\" --entrypoint amtool prom/alertmanager:v0.35.1 check-config /ops/alertmanager/alertmanager.yml"
   },
   "dependencies": {

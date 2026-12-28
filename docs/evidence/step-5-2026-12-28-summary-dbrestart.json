@@ -1,0 +1,159 @@
+{
+  "runId": "step5-dbrestart-20261228-214141",
+  "orders": {
+    "byState": {
+      "FAILED": 1,
+      "FULFILLED": 406
+    },
+    "bySource": {
+      "chain": 113,
+      "portal": 83,
+      "rep": 211
+    }
+  },
+  "delayedEver": 0,
+  "schedule": {
+    "name": "dbrestart-step5-2026-12-22",
+    "realStart": "2026-12-28T16:12:44.582Z"
+  },
+  "realTimeWindow": {
+    "window": {
+      "from": "2026-12-31T15:00:00.000Z",
+      "to": "2026-12-31T15:30:00.000Z",
+      "speed": 1
+    },
+    "acceptedInPeakHour": 346,
+    "fulfilmentSecondsPeakHour": {
+      "n": 345,
+      "p50": 8.021,
+      "p95": 30.808,
+      "p99": 33.027,
+      "max": 94.905
+    },
+    "largestBacklog": {
+      "orders": 21,
+      "atVirtual": "2026-12-31T15:25:20.000Z"
+    },
+    "delayedInWindow": 0,
+    "largestDelayedOpen": {
+      "orders": 0,
+      "atVirtual": "2026-12-31T15:00:00.000Z"
+    },
+    "lastDelayedOpenAtVirtual": null
+  },
+  "operations": {
+    "timeline": [],
+    "replayAtVirtual": null,
+    "drainedAtVirtual": null,
+    "drainSeconds": null
+  },
+  "reentries": {
+    "counts": {
+      "before-replay": 0,
+      "during-drain": 0,
+      "after-drain": 0,
+      "no-replay": 0
+    },
+    "list": []
+  },
+  "heldDecisionsByIntent": {},
+  "workerKill": null,
+  "timeouts": {
+    "segments": [
+      {
+        "from": "2026-12-31T14:50:00.000Z",
+        "to": "2026-12-31T15:00:00.000Z",
+        "speed": 10,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      },
+      {
+        "from": "2026-12-31T15:00:00.000Z",
+        "to": "2026-12-31T15:30:00.000Z",
+        "speed": 1,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 1,
+        "compressionOnly": false
+      },
+      {
+        "from": "2026-12-31T15:30:00.000Z",
+        "to": null,
+        "speed": 60,
+        "clientNoAnswer": 0,
+        "relayAnsweredButResent": 0,
+        "compressionOnly": true
+      }
+    ],
+    "realTime": {
+      "clientNoAnswer": 0,
+      "relayAnsweredButResent": 1
+    },
+    "compressed": {
+      "clientNoAnswer": 0,
+      "relayAnsweredButResent": 0
+    }
+  },
+  "heldEver": 0,
+  "customerService": {
+    "decisions": {},
+    "released": 0
+  },
+  "failedByCode": {
+    "UNKNOWN_PRODUCT": 1
+  },
+  "fulfilmentSeconds": {
+    "n": 406,
+    "p50": 8.023,
+    "p95": 30.99,
+    "p99": 33.027,
+    "max": 94.905
+  },
+  "warehouseCallsPerOrder": {
+    "outboxRows": 407,
+    "mean": 1.1154791154791155,
+    "distribution": {
+      "1": 364,
+      "2": 40,
+      "3": 2,
+      "4": 1
+    }
+  },
+  "warehouse": {
+    "callsByOutcome": {
+      "recorded": 406,
+      "hang": 26,
+      "unavailable": 20,
+      "rejected": 1,
+      "known": 1
+    },
+    "ordersRecorded": 406,
+    "lateRecordNoops": 0,
+    "outageEvents": 0
+  },
+  "ledger": {
+    "logicalOrders": 408,
+    "byIntent": {
+      "new": 406,
+      "top-up": 1,
+      "corrected": 1
+    },
+    "byExpected": {
+      "deliver": 406,
+      "warehouse-reject": 1,
+      "intake-reject": 1
+    },
+    "clientAnswers": {
+      "202 accepted": 301,
+      "200 accepted": 113,
+      "200 rejected": 1,
+      "503 unavailable": 19
+    },
+    "events": [
+      "run-started",
+      "first-user-visible-problem",
+      "first-problem-intake-error",
+      "run-cut"
+    ]
+  }
+}

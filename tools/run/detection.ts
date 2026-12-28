@@ -103,7 +103,11 @@ const intakeLatency = {
   errors5xxDuringOutage: await promScalarByRoute(`sum(increase(nk_http_requests_total{code=~"5.."}[${outageSeconds}s]))`, outageEnd),
 };
 
-const verdict = judge({ outageStart, pages, seen, possible: uniq(possible), targetMs: 5 * 60_000 });
+// Judge only inside the real-time window (the speed-1 segment that holds the outage): alert
+// windows run in real time, so compressed segments are reported apart (ADR, test-only).
+const rtSeg = config.schedule.segments.find((sg) => sg.speed === 1 && sg.virtualFrom <= outageStart && outageStart < sg.virtualTo);
+const windowStart = rtSeg?.virtualFrom;
+const verdict = judge({ outageStart, pages, seen, possible: uniq(possible), targetMs: 5 * 60_000, ...(windowStart !== undefined ? { windowStart } : {}) });
 const report = {
   runId,
   schedule: config.schedule,
@@ -121,6 +125,11 @@ const report = {
     falsePages: verdict.falsePages.map((p) => ({ ...p, at: iso(p.at) })),
     problemsBeforeOutage: verdict.problemsBeforeOutage.map((p) => ({ ...p, at: iso(p.at) })),
     unpagedProblemsBeforeOutage: verdict.unpagedProblemsBeforeOutage.map((p) => ({ ...p, at: iso(p.at) })),
+    realTimeWindowStart: windowStart === undefined ? null : iso(windowStart),
+    beforeWindowNotJudged: {
+      pages: verdict.beforeWindow.pages.map((p) => ({ ...p, at: iso(p.at) })),
+      problems: verdict.beforeWindow.problems.map((p) => ({ ...p, at: iso(p.at) })),
+    },
   },
   firstSeenByKind: Object.fromEntries(
     ['intake-error', 'delayed-seen', 'unfulfilled-15m'].map((k) => {
@@ -156,6 +165,7 @@ In 16:00–17:30 virtual time equals real time (schedule \`${config.schedule.nam
 
 - PAGEs before the outage (false pages): ${verdict.falsePages.length ? verdict.falsePages.map((p) => `${local(p.at)} ${p.what}`).join('; ') : 'none'}.
 - User-visible problems before the outage: ${verdict.problemsBeforeOutage.length ? verdict.problemsBeforeOutage.map((p) => `${local(p.at)} ${p.what}`).join('; ') : 'none'}.
+- Judged from ${windowStart === undefined ? 'the whole run' : `the real-time window (${local(windowStart)})`}. Before it (compressed segments, not judged, alert windows run in real time): ${verdict.beforeWindow.pages.length} PAGE(s)${verdict.beforeWindow.pages.length ? ` (${verdict.beforeWindow.pages.map((p) => `${iso(p.at)} ${p.what}`).join('; ')})` : ''}, ${verdict.beforeWindow.problems.length} user-visible problem(s)${verdict.beforeWindow.problems.length ? ` (first ${iso(verdict.beforeWindow.problems[0]!.at)} ${verdict.beforeWindow.problems[0]!.what})` : ''}.
 - First of each kind the load generator's users saw: ${Object.entries(report.firstSeenByKind).map(([k, v]) => `${k} ${v ? local(at(v.at)) : 'none'}`).join(', ')} (${problems.length} problem sightings in all).
 - Orders: ${JSON.stringify(report.orders.byState)}; ever DELAYED ${counts.delayed}, ever HELD ${counts.held_ever}, released ${counts.released}.
 - Intake p99 (s) by route, 16:00 to the outage: ${JSON.stringify(intakeLatency.p99BeforeOutageS)}; during the outage: ${JSON.stringify(intakeLatency.p99DuringOutageS)}; 5xx during the outage: ${JSON.stringify(intakeLatency.errors5xxDuringOutage)}.

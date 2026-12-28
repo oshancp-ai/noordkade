@@ -7,7 +7,8 @@
 | 2: Intake (gate 2) | **done** (2026-12-18) | `evidence/step-2-2026-12-18-done-check.md` (+ tests log, latency JSON, intake-only reconcile report) |
 | 3: Relay (gate 1) | **done** (2026-12-20) | `evidence/step-3-2026-12-20-done-check.md`, `evidence/step-3-2026-12-20-replays.md` (+ 2 reconcile reports, 2 run summaries, tests log) |
 | 4: Detection | **done** (2026-12-22) | `evidence/step-4-2026-12-22-done-check.md`, `evidence/step-4-2026-12-21-detection.{md,json}` (+ alerts JSONL, schedule, reconcile report, tests log, alert-rules log) |
-| 5: Certification runs | next | n/a |
+| 5: Recovery and certification runs (both gates) | **done** (2026-12-28) | `evidence/step-5-2026-12-28-done-check.md`, `evidence/step-5-2026-12-28-certification.md` (+ reconcile, summary, detection, alerts, on-call and worker-kill files per share, Postgres-restart files, schedule, tests log, alert-rules log) |
+| 6: ADR, cost, reusable asset | next | n/a |
 
 ## Step 1: what was built
 - **Toolchain:** Node 22.15.0 (`.nvmrc`), TypeScript 7.0.2, Vitest 5.1.2, Fastify 5.12.10,
@@ -256,7 +257,7 @@ Still open from Step 1:
   - reconcile OK 1,227 of 1,227 (information only; the run was cut short).
 - **Real duration of a peak run:** about 100 minutes.
 
-## Open issues / carried into Step 5
+## Step 4 open issues (status after Step 5 is at the end)
 1. **Keep the machine awake during long runs.** A lid close suspends even with the sleep
    inhibitors. The watchdog makes such a run INVALID (exit 3). The Step 4 run lost its tail after
    17:05 this way (see its done-check). The Step 5 runs (about 140 min) need the lid open and AC
@@ -267,3 +268,49 @@ Still open from Step 1:
 3. **Not yet seen in a real run:** releasing a HELD top-up (Step 3 item 3), and the 429 and
    failure-ratio warnings.
 4. **Still open:** Step 3 items 4 (compression-only timeouts), 5 (per-replica circuit) and 6.
+
+## Step 5: what was built
+- **Decisions agreed 2026-12-22**, recorded in PLAN.md and the ADR ("Recovery (decided in Step 5)").
+  REQUIREMENTS.md is unchanged: no requirement-driven default moved.
+- **`docs/RUNBOOK.md`:** warehouse outage, HELD and FAILED, worker crash, intake/Postgres restart,
+  warnings and paging policy.
+- **`tools/oncall`:** a scripted on-call that follows the runbook in automated runs.
+- **Relay fixes:**
+  - each process start has its own lease-owner id (a restarted container used to reuse the old one);
+  - a lost LISTEN connection is restored.
+- **Run tooling:**
+  - `cert.sh`, `dbrestart.sh`, `kill-worker.ts` and `at.ts`;
+  - `awake.sh` now also blocks the lid-close suspend;
+  - the summary has the real-time window, re-entry phases, the worker-kill check and timeouts per
+    segment; detection is judged only inside the real-time window.
+- **Tests:** 277 in total (15 new).
+
+## Measured numbers (Step 5; for the ADR / COST.md / later steps)
+Share 0 / share 1:
+- **Reconcile:** OK 7,078 of 7,078 / OK 7,077 of 7,077. FULFILLED 6,955 and FAILED 84 in both.
+- **Real duration:** 134.5 min each.
+- **Detection:** first page 122.6 s / 119.4 s after the outage started; lead 474.8 s / 477.5 s; no
+  false pages.
+- **Outage:** largest backlog 366 / 366; DELAYED 121 / 121; drain 292 s / 352 s; 71 / 69 orders
+  seen unfulfilled after 15 minutes.
+- **Peak-hour fulfilment age:** p50 9.0 s / 8.1 s; p99 1,177 s / 1,181 s; max 1,224 s / 1,239 s.
+- **Intake p99 during the outage:** `/orders` 25 ms and `/chain-batches` 483 ms in both; no 5xx.
+- **Warehouse calls per order:** 1.13 / 1.13. Share 1 had 202 resends answered 409, with no duplicate.
+- **HELD:** 17 / 16, of which 13 / 12 re-entries closed and 4 / 4 top-ups released.
+- **Postgres stopped for 60 s:** 11 orders got a 503 and all were accepted later; both workers
+  reconnected at 16:11:05; reconcile OK 408 of 408.
+
+## Open issues after Step 5
+1. **Resolved in Step 5:** keeping the laptop awake (lid close is blocked); releasing a HELD top-up
+   in a real run; compression-only timeouts (0 in both runs).
+2. **Chain-batch p99 during the outage** was 483 ms in both runs, against 965 ms in Step 4. Both are
+   under the 2 s page.
+3. **A 60 s Postgres stop sends no page:** `IntakeErrors` needs 120 s of 5xx answers. A longer stop
+   was not tested.
+4. **No re-entry arrived after the drain** in either run, so that phase was not exercised.
+5. **The run scripts need Postgres running** before they start: `docker compose up -d postgres`.
+6. **Planned next (agreed 2026-12-22):** run share 0 and share 1 in parallel on two isolated stacks,
+   before the Step 7 rehearsal. Compare it once with a solo run for CPU contention.
+7. **Not yet seen in a real run:** the 429 and failure-ratio warnings.
+8. **Still open:** the per-replica circuit state (Step 3 item 5) and the `accepted_at` order between
+   racing identical requests (Step 2 item 4).

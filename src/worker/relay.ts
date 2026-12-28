@@ -87,12 +87,35 @@ export class Relay {
     const client = new pg.Client({ connectionString: url });
     client.on('notification', () => this.wakeAll());
     client.on('error', (err) => {
-      this.d.log.warn({ err }, 'LISTEN connection failed; idle slots fall back to polling');
+      if (this.listener !== client) return;
+      this.d.log.warn({ err }, 'LISTEN connection failed; idle slots fall back to polling until it is back');
       this.listener = null;
+      void client.end().catch(() => undefined);
+      void this.relisten(url);
     });
-    await client.connect();
-    await client.query('LISTEN outbox_due');
+    try {
+      await client.connect();
+      await client.query('LISTEN outbox_due');
+    } catch (err) {
+      await client.end().catch(() => undefined);
+      throw err;
+    }
     this.listener = client;
+  }
+
+  /** After a lost LISTEN connection (e.g. Postgres restarted): try again every idle-poll interval. */
+  private async relisten(url: string): Promise<void> {
+    while (!this.stopped && !this.listener) {
+      await this.idle(this.fallbackMs(), false);
+      if (this.stopped) return;
+      try {
+        await this.listen(url);
+        this.d.log.info({}, 'LISTEN connection restored');
+        this.wakeAll(); // notifications sent while it was down are lost: look now
+      } catch {
+        // still down; polling covers it
+      }
+    }
   }
 
   /** Idle wait in virtual time, never shorter than idleMinRealMs of real time at this speed. */

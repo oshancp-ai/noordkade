@@ -124,6 +124,16 @@ Node 22.15.0 (`.nvmrc`); the host's default `node` is v12, so run `nvm use` firs
   The load generator writes every user-visible problem to `runs/<id>/problems.jsonl`.
   Run scripts block idle suspend (`tools/run/awake.sh`), but closing the lid still suspends: a
   watchdog then aborts the run (exit 3, `runs/<id>/INVALID`). Keep the lid open and AC connected.
+- Certification runs (Step 5 done-check, gate 1, ~140 real min each; lid open, AC on):
+  `tools/run/cert.sh 0` and `tools/run/cert.sh 1` (schedule `certification`, outage 16:40–17:00,
+  customer-service actor, scripted on-call, a relay worker killed mid-call at 16:20); writes
+  `docs/evidence/step-5-<date>-{reconcile,summary}-share<N>.json`, `detection-share<N>.{json,md}`,
+  `{alerts,oncall}-share<N>.jsonl`, `worker-kill-share<N>.json`; exit = reconciler's.
+  Postgres-restart run (scenario d, not a gate, ~50 min): `tools/run/dbrestart.sh` (`DOWN_S`, default 60).
+  All run scripts need Postgres up first: `docker compose up -d postgres`.
+- Runbook: `docs/RUNBOOK.md`. Scripted on-call (automated runs): `npm run oncall` (page → one lookup
+  a minute → `delayed replay` → drain; `runs/<id>/oncall.jsonl`). Kill a worker mid-call:
+  `npm run run:kill-worker -- --at <virtual ISO>`. Wait for a virtual time: `npm run -s run:at -- <ISO>`.
 - Simulator outage start/stop: `curl -X POST localhost:8090/admin/outage/start` (`/stop`);
   dump: `curl localhost:8090/admin/dump`; warehouse lookup: `curl localhost:8090/orders/<orderNo>`.
 - Load plan summary: `npm run loadgen -- --plan-only`. Run: `npm run loadgen` → `runs/<RUN_ID>/ledger.jsonl`.
@@ -135,4 +145,4 @@ Node 22.15.0 (`.nvmrc`); the host's default `node` is v12, so run `nvm use` firs
   `test/reconcile/fixtures/{planted,ok}` with `--db-file` / `--sim-file`. Without a relay (Step 2):
   `--intake-only` (no `--sim-*` needed).
 - Timer lag per speed: `npm run clock:lag`.
-- Still to come: certification runs (Step 5), runbook.
+- Still to come: Step 6 (ADR numbers, COST.md), Step 7 rehearsal.

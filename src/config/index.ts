@@ -1,6 +1,7 @@
 // Single config module: every tunable lives here (env var + default).
 // Defaults with a requirement behind them cite their source; changing one needs the matching
 // update in docs/REQUIREMENTS.md and the ADR.
+import { randomBytes } from 'node:crypto';
 import { loadSchedule, type Schedule } from './schedule.ts';
 
 type Env = Record<string, string | undefined>;
@@ -181,6 +182,8 @@ export interface Config {
   clients: ClientBehaviourConfig;
   load: LoadProfileConfig;
   customerService: { startHour: number; endHour: number; timezone: string; pollIntervalMs: number };
+  /** Scripted on-call (automated runs, RUNBOOK.md): how often it looks; virtual ms. */
+  onCall: { pollIntervalMs: number };
   metrics: { dbTimeoutMs: number };
   alerts: AlertConfig;
   alertSinkPort: number;
@@ -223,7 +226,9 @@ export function loadConfig(env: Env = process.env, realNowForDefault?: () => num
       orderListLimit: num(env, 'ORDER_LIST_LIMIT', 200),
     },
     relay: {
-      workerId: str(env, 'WORKER_ID', `worker-${env.HOSTNAME ?? 'local'}-${process.pid}`),
+      // Unique per process start: a restarted container keeps its hostname and PID 1, and must not
+      // share a lease owner with the process that died.
+      workerId: str(env, 'WORKER_ID', `worker-${env.HOSTNAME ?? 'local'}-${process.pid}-${randomBytes(3).toString('hex')}`),
       replicas: num(env, 'WORKER_REPLICAS', 2), // 2 x 8 = 16 calls <= 20; 4 left for lookups (ADR 8)
       concurrency: num(env, 'WORKER_CONCURRENCY', 8),
       callTimeoutMs: num(env, 'WAREHOUSE_CALL_TIMEOUT_MS', 20_000), // above the 8 s latency; frees slots in an outage (ADR 12)
@@ -305,6 +310,10 @@ export function loadConfig(env: Env = process.env, realNowForDefault?: () => num
       endHour: num(env, 'CS_END_HOUR', 18),
       timezone: str(env, 'CS_TIMEZONE', 'Europe/Amsterdam'),
       pollIntervalMs: num(env, 'CS_POLL_INTERVAL_MS', 5 * 60_000), // the actor looks at the HELD list this often
+    },
+    onCall: {
+      // Once a minute: one warehouse lookup at a time (A4: lookups use the 4 diagnostic calls).
+      pollIntervalMs: num(env, 'ONCALL_POLL_INTERVAL_MS', 60_000),
     },
     metrics: {
       dbTimeoutMs: num(env, 'METRICS_DB_TIMEOUT_MS', 2_000), // DB gauges are computed per scrape; never hang a scrape

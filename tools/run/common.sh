@@ -25,10 +25,14 @@ start_stack() {
 CS_PID=""
 LG_PID=""
 WD_PID=""
+OC_PID=""
+KW_PID=""
 stop_group() { [ -n "$1" ] && kill -TERM -- "-$1" 2>/dev/null || true; }
 cleanup() {
   stop_group "$CS_PID"
   stop_group "$LG_PID"
+  stop_group "$OC_PID"
+  stop_group "$KW_PID"
   [ -n "$WD_PID" ] && kill "$WD_PID" 2>/dev/null || true
 }
 trap cleanup EXIT
@@ -36,6 +40,18 @@ trap cleanup EXIT
 start_csactor() {
   setsid npm run -s csactor >"runs/$RUN_ID/csactor.log" 2>&1 &
   CS_PID=$!
+}
+
+# Scripted on-call (RUNBOOK.md): page -> lookup -> replay -> drain, logged to runs/<id>/oncall.jsonl.
+start_oncall() {
+  setsid npm run -s oncall >"runs/$RUN_ID/oncall.log" 2>&1 &
+  OC_PID=$!
+}
+
+# Scenario (c): kill a relay worker mid-call at the given virtual time, start it again 30 s later.
+start_kill_worker() {
+  setsid npm run -s run:kill-worker -- --at "$1" >"runs/$RUN_ID/kill-worker.log" 2>&1 &
+  KW_PID=$!
 }
 
 # Run the load generator (args passed through) in its own group and wait for it. If the
