@@ -1,0 +1,367 @@
+{
+  "note": "Quarter end: the certification pair of 2026-12-28, read on 2026-12-30. Idle and normal day: tools/cost/measure.sh, step6-measure-20261230-140406. Bytes are read after the runs.",
+  "quarterEnd": [
+    {
+      "share": 0,
+      "runId": "step5-cert-share0-20261228-232939",
+      "orders": {
+        "orders": 7052,
+        "lines": 315852,
+        "open": 0,
+        "outbox": {
+          "rows": 7040,
+          "calls": 7919
+        },
+        "tables": {
+          "orders": {
+            "rows": 7052,
+            "bytes": 3538944,
+            "indexBytes": 1982464
+          },
+          "order_lines": {
+            "rows": 315852,
+            "bytes": 37322752,
+            "indexBytes": 12877824
+          },
+          "outbox": {
+            "rows": 7040,
+            "bytes": 1228800,
+            "indexBytes": 360448
+          },
+          "idempotency_keys": {
+            "rows": 2210,
+            "bytes": 1769472,
+            "indexBytes": 720896
+          }
+        },
+        "keys": [
+          {
+            "scope": "chain",
+            "n": 2210
+          }
+        ],
+        "bySource": [
+          {
+            "source": "chain",
+            "orders": 2184,
+            "linesPerOrder": 101.88782051282051
+          },
+          {
+            "source": "portal",
+            "orders": 1420,
+            "linesPerOrder": 13.033802816901408
+          },
+          {
+            "source": "rep",
+            "orders": 3448,
+            "linesPerOrder": 21.699825986078885
+          }
+        ],
+        "logs": {
+          "intake-1": {
+            "lines": 7458,
+            "bytes": 2225214
+          },
+          "worker-1": {
+            "lines": 4258,
+            "bytes": 1159939
+          },
+          "worker-2": {
+            "lines": 3898,
+            "bytes": 1064036
+          },
+          "postgres-1": {
+            "lines": 1143,
+            "bytes": 209163
+          }
+        }
+      },
+      "peakHourOrders": 880,
+      "peakHour": {
+        "from": "2026-12-28T18:12:54Z",
+        "to": "2026-12-28T19:12:54Z",
+        "seconds": 3600,
+        "processCpuSeconds": {
+          "worker@172.20.0.8:8081": 34.623515215577235,
+          "worker@172.20.0.9:8081": 34.180381257195684,
+          "intake@intake:8080": 26.835109986091833
+        },
+        "processMaxRssBytes": {
+          "worker@172.20.0.8:8081": 166416384,
+          "worker@172.20.0.9:8081": 169885696,
+          "intake@intake:8080": 131821568
+        },
+        "seriesPerScrape": {
+          "worker@172.20.0.8:8081": 174.625,
+          "worker@172.20.0.9:8081": 153.08823529411765,
+          "intake@intake:8080": 203.01388888888889
+        },
+        "containerCpuPercent": {
+          "intake-1": {
+            "samples": 297,
+            "mean": 6.295622895622893,
+            "max": 16.87
+          },
+          "worker-1": {
+            "samples": 294,
+            "mean": 6.548809523809524,
+            "max": 21.63
+          },
+          "worker-2": {
+            "samples": 297,
+            "mean": 6.244646464646461,
+            "max": 25.08
+          },
+          "postgres-1": {
+            "samples": 297,
+            "mean": 5.060303030303028,
+            "max": 31.07
+          }
+        }
+      }
+    },
+    {
+      "share": 1,
+      "runId": "step5-cert-share1-20261228-232939",
+      "orders": {
+        "orders": 7051,
+        "lines": 315835,
+        "open": 0,
+        "outbox": {
+          "rows": 7039,
+          "calls": 7921
+        },
+        "tables": {
+          "orders": {
+            "rows": 7051,
+            "bytes": 3555328,
+            "indexBytes": 2015232
+          },
+          "order_lines": {
+            "rows": 315835,
+            "bytes": 37281792,
+            "indexBytes": 12853248
+          },
+          "outbox": {
+            "rows": 7039,
+            "bytes": 1155072,
+            "indexBytes": 352256
+          },
+          "idempotency_keys": {
+            "rows": 4754,
+            "bytes": 1736704,
+            "indexBytes": 688128
+          }
+        },
+        "keys": [
+          {
+            "scope": "chain",
+            "n": 2210
+          },
+          {
+            "scope": "rep",
+            "n": 2544
+          }
+        ],
+        "bySource": [
+          {
+            "source": "chain",
+            "orders": 2184,
+            "linesPerOrder": 101.88782051282051
+          },
+          {
+            "source": "portal",
+            "orders": 1419,
+            "linesPerOrder": 13.031007751937985
+          },
+          {
+            "source": "rep",
+            "orders": 3448,
+            "linesPerOrder": 21.699825986078885
+          }
+        ],
+        "logs": {
+          "intake-1": {
+            "lines": 7372,
+            "bytes": 2209733
+          },
+          "worker-1": {
+            "lines": 4203,
+            "bytes": 1124094
+          },
+          "worker-2": {
+            "lines": 3941,
+            "bytes": 1051937
+          },
+          "postgres-1": {
+            "lines": 116,
+            "bytes": 12750
+          }
+        }
+      },
+      "peakHourOrders": 880,
+      "peakHour": {
+        "from": "2026-12-28T18:12:54Z",
+        "to": "2026-12-28T19:12:54Z",
+        "seconds": 3600,
+        "processCpuSeconds": {
+          "worker@172.21.0.8:8081": 34.42285552155774,
+          "worker@172.21.0.9:8081": 34.707828317107186,
+          "intake@intake:8080": 27.733474714881712
+        },
+        "processMaxRssBytes": {
+          "worker@172.21.0.8:8081": 169418752,
+          "worker@172.21.0.9:8081": 168480768,
+          "intake@intake:8080": 132628480
+        },
+        "seriesPerScrape": {
+          "worker@172.21.0.8:8081": 173.99159663865547,
+          "worker@172.21.0.9:8081": 180,
+          "intake@intake:8080": 203.00555555555556
+        },
+        "containerCpuPercent": {
+          "intake-1": {
+            "samples": 297,
+            "mean": 6.1247474747474735,
+            "max": 18.76
+          },
+          "worker-1": {
+            "samples": 295,
+            "mean": 6.463118644067797,
+            "max": 21.52
+          },
+          "worker-2": {
+            "samples": 297,
+            "mean": 6.320067340067336,
+            "max": 21.19
+          },
+          "postgres-1": {
+            "samples": 297,
+            "mean": 5.177609427609422,
+            "max": 37.18
+          }
+        }
+      }
+    }
+  ],
+  "idle": {
+    "from": "2026-12-30T08:35:24Z",
+    "to": "2026-12-30T08:45:24Z",
+    "seconds": 600,
+    "processCpuSeconds": {
+      "intake@intake:8080": 3.9038510924369794,
+      "worker@172.20.0.8:8081": 5.307908571428573,
+      "worker@172.20.0.9:8081": 5.383952268907566
+    },
+    "processMaxRssBytes": {
+      "intake@intake:8080": 106106880,
+      "worker@172.20.0.8:8081": 109158400,
+      "worker@172.20.0.9:8081": 103854080
+    },
+    "seriesPerScrape": {
+      "intake@intake:8080": 139,
+      "worker@172.20.0.8:8081": 105,
+      "worker@172.20.0.9:8081": 105
+    },
+    "containerCpuSeconds": {
+      "intake-1": 28.980041000000003,
+      "worker-1": 29.571408999999996,
+      "worker-2": 29.673112000000003,
+      "postgres-1": 16.363049999999987
+    },
+    "containerMemoryBytes": {
+      "intake-1": 67768320,
+      "worker-1": 60358656,
+      "worker-2": 69431296,
+      "postgres-1": 109408256
+    },
+    "logBytes": {
+      "intake-1": 0,
+      "worker-1": 0,
+      "worker-2": 0,
+      "postgres-1": 377
+    },
+    "ruleQuerySamples": 449062,
+    "snapshotSeconds": 600.865,
+    "loadAverage": [
+      3.26,
+      1.85
+    ]
+  },
+  "normal": {
+    "orders": 2182,
+    "lines": 90516,
+    "open": 0,
+    "outbox": {
+      "rows": 2182,
+      "calls": 2424
+    },
+    "tables": {
+      "orders": {
+        "rows": 2182,
+        "bytes": 1220608,
+        "indexBytes": 720896
+      },
+      "order_lines": {
+        "rows": 90516,
+        "bytes": 10756096,
+        "indexBytes": 3702784
+      },
+      "outbox": {
+        "rows": 2182,
+        "bytes": 409600,
+        "indexBytes": 122880
+      },
+      "idempotency_keys": {
+        "rows": 1734,
+        "bytes": 589824,
+        "indexBytes": 245760
+      }
+    },
+    "keys": [
+      {
+        "scope": "chain",
+        "n": 648
+      },
+      {
+        "scope": "rep",
+        "n": 1086
+      }
+    ],
+    "bySource": [
+      {
+        "source": "chain",
+        "orders": 637,
+        "linesPerOrder": 96.25902668759812
+      },
+      {
+        "source": "portal",
+        "orders": 459,
+        "linesPerOrder": 12.688453159041394
+      },
+      {
+        "source": "rep",
+        "orders": 1086,
+        "linesPerOrder": 21.523941068139962
+      }
+    ],
+    "logs": {
+      "intake-1": {
+        "lines": 2276,
+        "bytes": 681870
+      },
+      "worker-1": {
+        "lines": 1139,
+        "bytes": 303025
+      },
+      "worker-2": {
+        "lines": 1287,
+        "bytes": 342686
+      },
+      "postgres-1": {
+        "lines": 1153,
+        "bytes": 211061
+      }
+    }
+  }
+}

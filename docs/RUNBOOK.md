@@ -2,6 +2,7 @@
 
 For the on-call engineer (operations) and customer service. Each scenario tells you what you see,
 what to run, and how you know it is done.
+Another team can start from [RUNBOOK-TEMPLATE.md](RUNBOOK-TEMPLATE.md); this is its worked example.
 
 **Rules that hold in every scenario:**
 - An accepted order is never lost. It is committed together with its outbox row, and the relay

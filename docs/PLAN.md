@@ -3,13 +3,13 @@
 Seven steps, done in order. Each step ends with a done-check that must pass before moving on.
 One-week schedule: Step 1 Day 1, Step 2 Day 2, Step 3 Day 3, Step 4 Day 4, Steps 5–6 Day 5,
 Step 7 Days 6–7. Step 1 is the heaviest (virtual clock); if it overruns, take time from Step 7.
-All requirements are final (see `REQUIREMENTS.md`); open points are assumptions A1–A13 there.
+All requirements are final (see `REQUIREMENTS.md`); open points are assumptions A1–A15 there.
 
 ## Repo layout
 ```
 CLAUDE.md
 docker-compose.yml
-docs/            brief.pdf, REQUIREMENTS.md, PLAN.md, RUNBOOK.md, COST.md, adr/, evidence/
+docs/            brief.pdf, REQUIREMENTS.md, PLAN.md, RUNBOOK.md, RUNBOOK-TEMPLATE.md, COST.md, adr/, evidence/
 src/clock/       shared virtual clock (service, worker, simulator, load generator, tools)
 src/config/      single config module (env vars + defaults) and run-schedule loader
 src/intake/      Fastify API: single orders, chain batches, status, customer-service lists
@@ -22,6 +22,7 @@ tools/loadgen/   load generator (writes the ledger)
 tools/reconcile/ reconciler
 tools/ops/       runbook commands
 tools/csactor/   scripted customer-service actor for automated runs
+tools/cost/      measurements, price lookup and cost model for COST.md
 ops/             prometheus.yml, alert rules, alertmanager.yml, grafana dashboards
 test/            Vitest unit and integration tests
 ```
@@ -325,6 +326,13 @@ Tasks
 Done-check
 - Every price names eu-central-1 with URL and date; both per-1,000 figures present; every
   accepted failure mode and assumption in the ADR.
+
+Agreed 2026-12-30:
+- The database is priced in two zones (RDS Multi-AZ), because one zone could lose accepted orders.
+- The reusable asset is `docs/RUNBOOK-TEMPLATE.md`; `RUNBOOK.md` is its worked example.
+- The stack is always on at peak size. Normal = one day's cost ÷ 2.2 plus cost per order; quarter end =
+  two days' cost ÷ 7 plus cost per order. A month is 730 hours.
+- Average lines per order is assumption A15. The archive job is priced but not built.
 
 ## Step 7 — Rehearsal for the unseen change (25 pts)
 - Change one setting at a time (failure rate, timeout share, recorded share, latency, outage

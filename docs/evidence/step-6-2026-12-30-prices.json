@@ -1,0 +1,222 @@
+[
+  {
+    "id": "fargateVcpuHour",
+    "usd": 0.04656,
+    "unit": "hours",
+    "what": "AWS Fargate - vCPU - EU (Frankfurt)",
+    "sku": "CVZB3RCF48N5AH4A",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/eu-central-1/index.csv",
+    "published": "2026-12-10",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "fargateGbHour",
+    "usd": 0.00511,
+    "unit": "hours",
+    "what": "AWS Fargate - Memory - EU (Frankfurt)",
+    "sku": "X7HM34A7GZK89N7Y",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/eu-central-1/index.csv",
+    "published": "2026-12-10",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "rdsTwoZonesHour",
+    "usd": 0.074,
+    "unit": "Hrs",
+    "what": "$ 0.074 per RDS db.t4g.small Multi-AZ instance hour (or partial hour) running PostgreSQL",
+    "sku": "FUFQ92X3CPTNDE4G",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/eu-central-1/index.csv",
+    "published": "2026-12-18",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "rdsOneZoneHour",
+    "usd": 0.037,
+    "unit": "Hrs",
+    "what": "$ 0.037 per RDS db.t4g.small Single-AZ instance hour (or partial hour) running PostgreSQL",
+    "sku": "NGGDEX2H83AGNVX3",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/eu-central-1/index.csv",
+    "published": "2026-12-18",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "rdsStorageTwoZones",
+    "usd": 0.274,
+    "unit": "GB-Mo",
+    "what": "$0.274 per GB-month of provisioned GP3 storage for Multi-AZ deployments running PostgreSQL",
+    "sku": "6TQECZDJQGPDX8VF",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/eu-central-1/index.csv",
+    "published": "2026-12-18",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "rdsStorageOneZone",
+    "usd": 0.137,
+    "unit": "GB-Mo",
+    "what": "$0.137 per GB-month of provisioned GP3 storage running PostgreSQL",
+    "sku": "JN8MTUNBMV3GFTFY",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/eu-central-1/index.csv",
+    "published": "2026-12-18",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "albHour",
+    "usd": 0.027,
+    "unit": "Hrs",
+    "what": "$0.027 per Application LoadBalancer-hour (or partial hour)",
+    "sku": "UZQQFKE5Z4MCF9D5",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/eu-central-1/index.csv",
+    "published": "2026-12-10",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "albLcuHour",
+    "usd": 0.008,
+    "unit": "LCU-Hrs",
+    "what": "$0.008 per used Application load balancer capacity unit-hour (or partial hour)",
+    "sku": "9H4URPBEA563JK89",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/eu-central-1/index.csv",
+    "published": "2026-12-10",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "ipv4Hour",
+    "usd": 0.005,
+    "unit": "Hrs",
+    "what": "$0.005 per In-use public IPv4 address per hour",
+    "sku": "P6D6UQPC87KFKK3N",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/eu-central-1/index.csv",
+    "published": "2026-12-14",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "metricSample",
+    "usd": 9e-8,
+    "unit": "Metric Datapoints",
+    "what": "$0.90 per 10M metric samples up to 2B metric samples in EU (Frankfurt)",
+    "sku": "5J8WRFHFY36QE4ZF",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonPrometheus/current/eu-central-1/index.csv",
+    "published": "2026-10-14",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "metricStorageGb",
+    "usd": 0.03,
+    "unit": "GB-Mo",
+    "what": "$0.03 per GB-Mo for storage above 10GB in EU (Frankfurt)",
+    "sku": "BYW2YHPSUK9E2U7W",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonPrometheus/current/eu-central-1/index.csv",
+    "published": "2026-10-14",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "metricQuerySample",
+    "usd": 1e-10,
+    "unit": "Metric Datapoints",
+    "what": "$0.10 per 1B query samples processed in EU (Frankfurt)",
+    "sku": "JEGTAATZ5QB8B8Y8",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonPrometheus/current/eu-central-1/index.csv",
+    "published": "2026-10-14",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "grafanaEditor",
+    "usd": 9,
+    "unit": "Users",
+    "what": "$9 per Editor per month for EU (Frankfurt)",
+    "sku": "MXVVC487XD72RK33",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonGrafana/current/eu-central-1/index.csv",
+    "published": "2026-09-11",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "logIngestGb",
+    "usd": 0.63,
+    "unit": "GB",
+    "what": "$0.63 per GB custom log data ingested in Standard log class - EU (Frankfurt)",
+    "sku": "XAE7GPNAZR6AWCQK",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/eu-central-1/index.csv",
+    "published": "2026-12-17",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "logStorageGb",
+    "usd": 0.0324,
+    "unit": "GB-Mo",
+    "what": "$0.0324 per GB-mo of log storage - EU (Frankfurt)",
+    "sku": "4V9YKJHUP3C55Q2R",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/eu-central-1/index.csv",
+    "published": "2026-12-17",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "archiveGb",
+    "usd": 0.0018,
+    "unit": "GB-Mo",
+    "what": "$0.0018 per GB-Month for storage used in Glacier Deep Archive in EU (Frankfurt)",
+    "sku": "T67U64QFKSB2WKQH",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3GlacierDeepArchive/current/eu-central-1/index.csv",
+    "published": "2026-12-10",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "imageGb",
+    "usd": 0.1,
+    "unit": "GB-Mo",
+    "what": "$0.10 per GB-month of data storage",
+    "sku": "KPPKF422KZMGD8DQ",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECR/current/eu-central-1/index.csv",
+    "published": "2026-12-10",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "secret",
+    "usd": 0.4,
+    "unit": "Secrets",
+    "what": "$0.40 per Secret",
+    "sku": "N7A3USAT9EUMXNZ4",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/current/eu-central-1/index.csv",
+    "published": "2026-12-10",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "transferOutGb",
+    "usd": 0.09,
+    "unit": "GB",
+    "what": "$0.090 per GB - first 10 TB / month data transfer out beyond the global free tier",
+    "sku": "F62Y6TKR8NC6Q2ZB",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/eu-central-1/index.csv",
+    "published": "2026-12-16",
+    "lookedUp": "2026-12-30"
+  },
+  {
+    "id": "pageNotification",
+    "usd": 0,
+    "unit": "Notifications",
+    "what": "First 100,000 Amazon SNS HTTP/HTTPS Notifications per month are free",
+    "sku": "DJXD7EEFNJ8EV2JW",
+    "region": "eu-central-1",
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSNS/current/eu-central-1/index.csv",
+    "published": "2026-12-15",
+    "lookedUp": "2026-12-30"
+  }
+]

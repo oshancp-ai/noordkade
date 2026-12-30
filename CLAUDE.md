@@ -10,7 +10,7 @@ Client brief: `docs/brief.pdf`. Requirements are final: no further questions to 
 
 ## Read before working
 - `docs/PLAN.md`: steps in order, each with a done-check. Work on ONE step at a time.
-- `docs/REQUIREMENTS.md`: brief, all client answers, assumptions A1–A13.
+- `docs/REQUIREMENTS.md`: brief, all client answers, assumptions A1–A15.
 - `docs/adr/0001-order-intake-architecture.md`: decisions, numbers, accepted failure modes.
 
 ## Architecture (big picture)
@@ -149,4 +149,9 @@ Node 22.15.0 (`.nvmrc`); the host's default `node` is v12, so run `nvm use` firs
   `test/reconcile/fixtures/{planted,ok}` with `--db-file` / `--sim-file`. Without a relay (Step 2):
   `--intake-only` (no `--sim-*` needed).
 - Timer lag per speed: `npm run clock:lag`.
-- Still to come: Step 6 (ADR numbers, COST.md), Step 7 rehearsal.
+- Cost (`docs/COST.md`): `npm run cost` rewrites its tables from the newest
+  `docs/evidence/step-6-*-{measurements,prices}.json` (a test fails if they are stale; the prose around
+  them is by hand). `npm run cost:prices` looks the prices up again. Measurement run, ~27 real min, empties
+  stack 1's order tables: `tools/cost/measure.sh`. Sizes and assumptions: `CHOICES` in `tools/cost/model.ts`.
+- Run `npm test` without a stack or other heavy work alongside: some tests run at ×100 and fail on delays.
+- Still to come: Step 7 rehearsal.

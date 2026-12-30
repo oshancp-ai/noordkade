@@ -1,7 +1,7 @@
 # ADR 0001 — Order intake architecture
 
-Status: Draft — requirements final; numbers marked "estimate" are replaced with measured values in Step 6
-Last updated: 2026-12-28
+Status: Accepted (2026-12-30). Numbers are measured, or labelled as calculated
+Last updated: 2026-12-30
 
 ## Context
 Quarter end triples volume (~7,000 orders in two days, 900 in the busiest hour, ~300 of them in
@@ -74,6 +74,16 @@ Throughput is modest; the hard problems are unknown outcomes and people re-enter
     incidents and customer queries are investigated within days, and the order history itself
     lives in the database. Metrics 400 days: compare each quarter end with the same quarter last
     year; metrics carry no order IDs, so this stays cheap. All data in eu-central-1 (EU residency).
+15. **On AWS, the database runs in two zones** (RDS Multi-AZ; agreed 2026-12-30). Every commit is also on
+    the standby, so losing a zone or its disk loses no accepted order. With one zone we would restore
+    a backup, which can miss the last minutes of accepted orders, against "zero lost orders". It
+    doubles the database price (`docs/COST.md` shows both). The local stack has one Postgres.
+16. **AWS services:** Fargate for intake and the relay, RDS for PostgreSQL, S3 Glacier Deep Archive, the
+    managed services for Prometheus and Grafana, CloudWatch Logs. Reasons and prices are in
+    `docs/COST.md`. Nothing has been deployed there; every measurement is from local Docker. One thing
+    to set on day one: a new managed Prometheus workspace evaluates rules
+    [60 s late by default](https://docs.aws.amazon.com/prometheus/latest/userguide/AMP-workspace-configuration.html),
+    which would delay every page by a minute.
 
 ## Relay numbers (decided in Step 3)
 - Call timeout 20 s; lease 60 s (call + writes with 3× margin, so a slow write never causes a
@@ -133,32 +143,54 @@ Throughput is modest; the hard problems are unknown outcomes and people re-enter
 - **A lost LISTEN connection (Postgres restart) is re-established** on the next idle-poll
   interval; meanwhile slots poll, so no order waits on it.
 
-## Capacity and backlog numbers (estimates, with the Step 5 measurements)
-- Average warehouse slot time per attempt ≈ 0.9 × 8 s + 0.05 × 20 s (timeout) + 0.05 × ~0 s
-  (503) ≈ 8.2 s, assuming half the failures are timeouts (A2).
-- Busiest 15 minutes: 20 orders/min ≈ 0.33/s × ~1.1 attempts per order × 8.2 s ≈ 3 calls in
-  flight. Budget 16 → ≈ 16 / 8.2 × 0.9 ≈ 1.75 orders/s ≈ 105 orders/min, about 5× the burst.
-- 20-minute outage at 16:40–17:00 (A1): ~67 orders (16:40–16:45) + ~300 (final 15 min) ≈ 370
-  queued; ~170 of them show DELAYED before 17:00. Drain at ~105/min ≈ 3.5 min after the
-  warehouse answers.
-- Orders accepted in roughly the first 6 minutes of the outage (~80–90) cannot be confirmed within
-  15 minutes under any design. They see DELAYED at 10 minutes; on-call is paged within minutes of
-  the outage starting.
-- **Measured in the two certification runs** (recorded share 0 / 1, both reconciled OK;
-  `docs/evidence/step-5-2026-12-28-certification.md`):
-  - Largest backlog: 366 / 366 orders (estimate ≈ 370).
-  - DELAYED: 121 / 121 orders, at most 106 open at once (estimate ~170).
-  - Drain from the replay to no DELAYED left: 292 s / 352 s (estimate ≈ 3.5 min). In the share 1
-    run all but one were done within 3 min.
-  - Orders users saw unfulfilled after 15 minutes: 71 / 69 (estimate ~80–90).
-  - First page: 122.6 s / 119.4 s after the outage started, 474.8 s / 477.5 s before the first
-    problem a user could see.
-  - Intake p99 during the outage: 25 ms for `/orders`, 483 ms for `/chain-batches`, no 5xx.
+## Capacity and backlog numbers
+**Calculated** (assumes half the failures are timeouts, A2):
+- Average time a call slot is busy per attempt: 0.9 × 8 s + 0.05 × 20 s (timeout) + 0.05 × ~0 s (503)
+  ≈ 8.2 s.
+- Busiest 15 minutes: 20 orders/min × ~1.1 attempts × 8.2 s ≈ 3 calls in flight.
+- Capacity: 16 slots ÷ 8.2 s × 0.9 ≈ 1.75 orders/s ≈ 105 orders/min, about 5× that burst.
+- Orders accepted in roughly the first 6 minutes of a 20-minute outage can't be confirmed within
+  15 minutes under any design. They see DELAYED at 10 minutes, and on-call is paged before that.
+
+**Measured** in four certification runs: the two gate runs, one at a time (Step 5), and the pair of
+28 December side by side. Recorded share 0 / 1 each. All reconciled OK; share 0 of the pair only after a
+reconciler rule was corrected (`docs/evidence/step-5-parallel-2026-12-28-comparison.md`).
+
+| | Gate runs | Pair |
+|---|---|---|
+| Largest backlog (orders) | 366 / 366 | 366 / 366 |
+| Ever DELAYED; most open at once | 121 / 121; 106 / 106 | 121 / 121; 106 / 106 |
+| Replay → on-call sees no DELAYED (looks once a minute) | 292 / 352 s | 232 / 172 s |
+| First page after the outage starts | 122.6 / 119.4 s | 117.7 / 127.6 s |
+| Page before the first problem a user could see | 474.8 / 477.5 s | 479.5 / 469.1 s |
+| Intake p99 in the outage: `/orders` | 25 / 25 ms | 25 / 24 ms |
+| Intake p99 in the outage: `/chain-batches` | 483 / 483 ms | 965 / 483 ms |
+| Intake 5xx in the outage | 0 / 0 | 0 / 0 |
+| Warehouse calls per order sent | 1.125 / 1.125 | 1.125 / 1.125 |
+
+- Orders that users saw unfulfilled after 15 minutes: 71 / 69 in the gate runs.
+- A 60 s Postgres stop: 11 orders got a 503, and all were accepted later (separate run).
 
 ## Assumptions
-See `REQUIREMENTS.md` §7 (A1–A13). Most relevant here: outage placement (A1), timeout/503 split
-(A2), lookups count toward the 20 (A4), reps' app retries after an error response (A6), a
-retailer ID identifies one outlet (A7).
+All of them; the reasons are in `REQUIREMENTS.md` §7.
+
+| # | We assume | If it is wrong |
+|---|---|---|
+| A1 | The 20-minute outage runs 16:40–17:00, over the final burst | An outage at another time gives a smaller backlog; a longer one, more DELAYED |
+| A2 | Half of the random failures are timeouts, half 503s | More timeouts keep slots busy for longer: lower capacity (16 slots leave about 5×) |
+| A3 | Timed-out calls may or may not have recorded the order: tested at 0% and 100% | Nothing: both extremes reconciled |
+| A4 | Lookups count towards the 20 concurrent calls | Nothing: we would have 4 more calls |
+| A5 | A call we gave up on no longer counts towards the 20 | 429s: the relay waits and warns |
+| A6 | The reps' app treats an error like no answer and retries every minute | Orders wait on the tablet until the rep resends |
+| A7 | A retailer ID is one outlet; a batch never has two identical orders for it | A genuine order is HELD and costs a phone call, not an order |
+| A8 | Portal re-clicks come while the page hangs, within 10 minutes | A later click can be delivered twice (accepted failure mode below) |
+| A9 | Chain staff resend by hand within the run (e.g. the next morning) | Nothing within 13 months: the keys are kept |
+| A10 | The ~7,000 orders are counted by creation time; some tablet replays arrive later | Only the length of the test runs |
+| A11 | No weekends; customer service works every simulated day | HELD orders wait over a weekend; cost per order shifts slightly |
+| A12 | Logging in is outside this assignment | The API needs it before real use |
+| A13 | The spread of orders outside the peak hour is our own profile | Compressed hours look different; the peak hour is as the client stated |
+| A14 | Source mix, population and client behaviour rates are load-generator settings | More or fewer HELD orders and repeats |
+| A15 | About 45 lines per order on average | Storage and its cost; see `COST.md` |
 
 ## Failure modes we deliberately accept
 - **Portal re-click more than 10 minutes after the first submit, after the original was already
@@ -176,7 +208,21 @@ retailer ID identifies one outlet (A7).
 - **Outage longer than the chain's resend window (~7 min) for intake itself** (our database down):
   chain orders are not accepted until chain staff resend manually; they received no success, so
   nothing is silently lost. Reps retry for 3 days; portal users click again.
-- **Single Postgres instance** is a single point of failure for intake.
+- **One database for everything.** Intake stops while Postgres is away. On AWS a failover
+  [typically takes 60–120 s](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html);
+  clients get a 503 and resend. Accepted orders are safe.
+- **A short database stop sends no page.** `IntakeErrors` needs 120 s of 5xx answers. In the 60 s test
+  nobody was paged, and every order was accepted later.
+- **One intake process.** While it restarts, clients get no answer and resend: reps for 3 days, chains for
+  about 7 min, portal users by clicking again. `COST.md` shows the price of a second one.
+- **Each relay replica learns on its own that the warehouse is down.** The circuit state is in memory, so
+  after a restart a replica makes a few calls that time out before it stops. It costs time, not orders.
+- **Racing identical requests can get `accepted_at` in the wrong order,** by milliseconds: the time is read
+  before the lock. The hold and merge decisions are still right (tested).
+- **Orders are not archived yet.** The job that moves them out after 13 months is outside this
+  assignment. Until it exists they stay in the database, which has room.
+- **Some warnings have only been seen in tests:** 429 and "failures above normal" never fired in a full run,
+  because neither situation occurred. No page depends on them.
 - **Orders accepted early in a long warehouse outage** miss the 15-minute window (see numbers).
 - **No ordering guarantee** between orders.
 - **Test-only:** in compressed segments real processing time is stretched by the factor, and alert

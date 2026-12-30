@@ -156,6 +156,7 @@ must show the numbers.
 | A12 | Authentication of reps and retailers is outside this assignment | Not mentioned in the brief | API |
 | A13 | Rest of day 1 and day 2 order distribution is a recorded, configurable profile | Only the peak hour was specified | Load generator |
 | A14 | Source mix and population: reps 50%, chains 30%, portal 20% of orders; 1,400 retailers, of which ~300 outlets belong to 8 chains; 60 reps. Client behaviour rates (re-entries, top-ups, structurally invalid orders, dropped responses, offline replays) are load-generator settings recorded with each run | Not specified; all configurable in `src/config` | Load generator |
+| A15 | An order has about 45 lines on average: chains about 100, reps about 20, portal about 13. It is a load-generator setting | The client gave a maximum of ~500 and no average | Database size and its cost (`COST.md` shows twice as many, and 500 for every order) |
 
 ## 8. Elicitation log
 Record the actual send and answer dates when submitting.
